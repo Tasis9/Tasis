@@ -15,13 +15,13 @@ const catLabel: Record<string, string> = {
 };
 
 const trends = [
-  { slug: 'gta-6-shorts', name: { nl: 'Geld verdienen aan de GTA 6-hype', en: 'Making money from the GTA 6 hype' }, cat: { nl: 'Creators', en: 'Creators' }, score: 92, growth: '+148%', phase: { nl: 'Vroege groei', en: 'Early growth' }, hook: { nl: 'Shortskanaal vanaf nul opbouwen', en: 'Building a Shorts channel from zero' }, exclusive: true, freshness: '2026-12', tag: 'new' },
-  { slug: 'ai-video-verkopen', name: { nl: 'AI-videos verkopen aan lokale bedrijven', en: 'Selling AI videos to local businesses' }, cat: { nl: 'Technologie', en: 'Technologie' }, score: 88, growth: '+121%', phase: { nl: 'Groeiend', en: 'Growing' }, hook: { nl: 'EUR 200 tot 400 per video', en: 'EUR 200 to 400 per video' }, exclusive: true, freshness: '2026-12', tag: 'fastest' },
-  { slug: 'tiktok-shop-europa', name: { nl: 'Verkopen via TikTok Shop in Europa', en: 'Selling through TikTok Shop in Europe' }, cat: { nl: 'E-commerce', en: 'E-commerce' }, score: 86, growth: '+76%', phase: { nl: 'Vroege groei', en: 'Early growth' }, hook: { nl: 'Commissie van 9 tot 18 procent per verkoop', en: 'Commission of 9 to 18 percent per sale' }, exclusive: true, freshness: '2026-11', tag: 'new' },
-  { slug: 'tweedehands-mode', name: { nl: 'Tweedehands mode inkopen en verkopen', en: 'Buying and selling pre-owned fashion' }, cat: { nl: 'Duurzaamheid', en: 'Duurzaamheid' }, score: 84, growth: '+18%', phase: { nl: 'Groeiend', en: 'Growing' }, hook: { nl: 'Britse verkoper: EUR 2.380 netto per maand', en: 'UK reseller: EUR 2,380 net per month' }, exclusive: true, freshness: '2026-07', tag: 'popular' },
-  { slug: 'hervulbare-schoonmaak', name: { nl: 'Hervulbare schoonmaakproducten verkopen', en: 'Selling refillable cleaning products' }, cat: { nl: 'Duurzaamheid', en: 'Duurzaamheid' }, score: 81, growth: '+10,4%', phase: { nl: 'Groeiend', en: 'Growing' }, hook: { nl: 'Duitsland groeit 14,5 procent per jaar', en: 'Germany growing 14.5 percent a year' }, exclusive: false, freshness: '2026-09', tag: 'popular' },
-  { slug: 'refurbished-inkopen', name: { nl: 'Refurbished toestellen inkopen en doorverkopen', en: 'Buying and reselling refurbished devices' }, cat: { nl: 'E-commerce', en: 'E-commerce' }, score: 79, growth: '+42%', phase: { nl: 'Verzadigd', en: 'Saturated' }, hook: { nl: 'Brutomarge rond 38 procent', en: 'Gross margin around 38 percent' }, exclusive: false, freshness: '2026-10', tag: 'popular' },
-  { slug: 'somatische-wellness', name: { nl: 'Somatische en traditionele wellness verkopen', en: 'Selling somatic and traditional wellness' }, cat: { nl: 'Wellness', en: 'Wellness' }, score: 76, growth: '+64%', phase: { nl: 'Vroege groei', en: 'Early growth' }, hook: { nl: 'Menselijke content verslaat AI-content', en: 'Human content beats AI content' }, exclusive: false, freshness: '2026-12', tag: 'fastest' },
+  { slug: 'gta-6-shorts', name: { nl: 'GTA 6 Shortskanaal', en: 'GTA 6 Shorts channel' }, cat: { nl: 'Creators', en: 'Creators' }, score: 92, hook: { nl: 'EUR 500 tot 2.500 per maand na zes maanden', en: 'EUR 500 to 2,500 per month after six months' }, exclusive: true, sources: 4, freshness: 'dec 2026', tag: 'new' },
+  { slug: 'ai-video-verkopen', name: { nl: 'AI-video als dienst', en: 'AI video as a service' }, cat: { nl: 'Technologie', en: 'Technologie' }, score: 88, hook: { nl: 'EUR 200 tot 400 per video', en: 'EUR 200 to 400 per video' }, exclusive: true, sources: 12, freshness: 'dec 2026', tag: 'fastest' },
+  { slug: 'tiktok-shop-europa', name: { nl: 'TikTok Shop verkopen', en: 'Selling on TikTok Shop' }, cat: { nl: 'E-commerce', en: 'E-commerce' }, score: 86, hook: { nl: 'Commissie van 9 tot 18 procent', en: 'Commission of 9 to 18 percent' }, exclusive: true, sources: 6, freshness: 'nov 2026', tag: 'new' },
+  { slug: 'tweedehands-mode', name: { nl: 'Tweedehands mode', en: 'Pre-owned fashion' }, cat: { nl: 'Duurzaamheid', en: 'Duurzaamheid' }, score: 84, hook: { nl: 'EUR 2.380 netto per maand', en: 'EUR 2,380 net per month' }, exclusive: true, sources: 8, freshness: 'jul 2026', tag: 'popular' },
+  { slug: 'hervulbare-schoonmaak', name: { nl: 'Hervulbare schoonmaak', en: 'Refillable cleaning' }, cat: { nl: 'Duurzaamheid', en: 'Duurzaamheid' }, score: 81, hook: { nl: 'Duitsland groeit 14,5 procent per jaar', en: 'Germany grows 14.5 percent a year' }, exclusive: false, sources: 5, freshness: 'sep 2026', tag: 'popular' },
+  { slug: 'refurbished-inkopen', name: { nl: 'Refurbished doorverkopen', en: 'Reselling refurbished' }, cat: { nl: 'E-commerce', en: 'E-commerce' }, score: 79, hook: { nl: 'Brutomarge rond 38 procent', en: 'Gross margin around 38 percent' }, exclusive: false, sources: 7, freshness: 'okt 2026', tag: 'popular' },
+  { slug: 'somatische-wellness', name: { nl: 'Somatische wellness', en: 'Somatic wellness' }, cat: { nl: 'Wellness', en: 'Wellness' }, score: 76, hook: { nl: 'EUR 60 tot 120 per sessie', en: 'EUR 60 to 120 per session' }, exclusive: false, sources: 4, freshness: 'dec 2026', tag: 'fastest' },
 ];
 
 const ui = {
@@ -40,9 +40,10 @@ const ui = {
     onlyPro: 'Alleen premium',
     none: 'Geen kansen gevonden met deze filters.',
     reset: 'Filters wissen',
-    scoreLabel: 'Opportunity Score',
+    scoreLabel: 'Score',
     tiers: { high: 'Sterk', mid: 'Gemiddeld', low: 'Zwak' },
-    updated: 'Bijgewerkt',
+    sourcesWord: 'bronnen',
+    updated: 'bijgewerkt',
     open: 'Bekijk kans',
   },
   en: {
@@ -60,9 +61,10 @@ const ui = {
     onlyPro: 'Premium only',
     none: 'No opportunities match these filters.',
     reset: 'Clear filters',
-    scoreLabel: 'Opportunity Score',
+    scoreLabel: 'Score',
     tiers: { high: 'Strong', mid: 'Average', low: 'Weak' },
-    updated: 'Updated',
+    sourcesWord: 'sources',
+    updated: 'updated',
     open: 'View opportunity',
   },
 };
@@ -82,7 +84,6 @@ export default function TrendsPage() {
   }, []);
 
   const t = ui[lang];
-  const nl = lang === 'nl';
   const muted = 'text-slate-500 dark:text-slate-400';
   const card =
     'group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/5 transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-xl dark:border-slate-700 dark:bg-slate-900 dark:shadow-none';
@@ -116,12 +117,6 @@ export default function TrendsPage() {
       );
     }
     if (sort === 'score') list.sort((a, b) => b.score - a.score);
-    if (sort === 'growth')
-      list.sort(
-        (a, b) =>
-          parseFloat(b.growth.replace(/[^0-9,.]/g, '').replace(',', '.')) -
-          parseFloat(a.growth.replace(/[^0-9,.]/g, '').replace(',', '.'))
-      );
     return list;
   }, [filter, view, onlyPro, minScore, query, sort]);
 
@@ -232,57 +227,51 @@ export default function TrendsPage() {
               tr.score >= 75 ? t.tiers.high : tr.score >= 50 ? t.tiers.mid : t.tiers.low;
             return (
               <Link key={tr.slug} href={`/trends/${tr.slug}`} className={card}>
-                <div className="flex items-center justify-between">
-                  <span
-                    className={`rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${
-                      catLabel[tr.cat.nl] || 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
-                    }`}
-                  >
-                    {tr.cat[lang]}
-                  </span>
-                  {tr.exclusive ? (
-                    <span className={badgeGold}>Pro</span>
-                  ) : (
-                    <span className={badgeGreen}>Free</span>
-                  )}
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex flex-col gap-2">
+                    <span
+                      className={`self-start rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${
+                        catLabel[tr.cat.nl] || 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                      }`}
+                    >
+                      {tr.cat[lang]}
+                    </span>
+                    {tr.exclusive ? (
+                      <span className={`self-start ${badgeGold}`}>Pro</span>
+                    ) : (
+                      <span className={`self-start ${badgeGreen}`}>Free</span>
+                    )}
+                  </div>
+
+                  <div className="flex flex-col items-center">
+                    <div
+                      className="flex h-14 w-14 items-center justify-center rounded-full border-4"
+                      style={{ borderColor: tier.color, color: tier.color }}
+                    >
+                      <span className="text-lg font-bold">{tr.score}</span>
+                    </div>
+                    <span
+                      className="mt-1 text-xs font-semibold"
+                      style={{ color: tier.color }}
+                    >
+                      {tierLabel}
+                    </span>
+                  </div>
                 </div>
 
-                <h2 className="mt-4 text-lg font-semibold leading-snug">
+                <h2 className="mt-5 text-xl font-bold leading-snug tracking-tight">
                   {tr.name[lang]}
                 </h2>
 
-                <p className="mt-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+                <p className="mt-2 text-base font-medium text-emerald-700 dark:text-emerald-400">
                   {tr.hook[lang]}
                 </p>
 
-                <div className="mt-5 flex items-center justify-between text-sm">
-                  <span className={muted}>
-                    {t.scoreLabel}{' '}
-                    <span className="font-bold text-slate-900 dark:text-white">
-                      {tr.score}
-                    </span>
-                  </span>
-                  <span
-                    className="rounded-full px-2 py-1 text-xs font-semibold"
-                    style={{ backgroundColor: tier.color + '22', color: tier.color }}
-                  >
-                    {tierLabel}
-                  </span>
-                </div>
-
-                <div className="mt-2 h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700">
-                  <div
-                    className="h-1.5 rounded-full"
-                    style={{ width: `${tr.score}%`, backgroundColor: tier.color }}
-                  />
-                </div>
-
-                <div className={`mt-5 flex items-center justify-between text-xs ${muted}`}>
+                <div
+                  className={`mt-5 flex items-center justify-between border-t border-slate-200 pt-4 text-xs dark:border-slate-700 ${muted}`}
+                >
                   <span>
-                    {tr.phase[lang]}
-                    <span className="ml-2 opacity-70">
-                      &middot; {t.updated} {tr.freshness}
-                    </span>
+                    {tr.sources} {t.sourcesWord} &middot; {t.updated} {tr.freshness}
                   </span>
                   <span className="font-semibold text-emerald-600 opacity-0 transition group-hover:opacity-100 dark:text-emerald-400">
                     {t.open} &rarr;
