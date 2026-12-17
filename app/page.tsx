@@ -20,7 +20,6 @@ function scoreBar(score: number) {
 const catColor: Record<string, string> = {
   Creators: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
   Technologie: 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
-  Technology: 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
   'E-commerce': 'bg-violet-500/10 text-violet-700 dark:text-violet-300',
 };
 
@@ -42,12 +41,12 @@ const trends = [
     exclusive: true,
   },
   {
-    slug: 'ai-video-social',
+    slug: 'ai-video-verkopen',
     name: {
-      nl: 'AI-video als dienst aan bedrijven',
-      en: 'AI video as a service for businesses',
+      nl: 'AI-videos verkopen aan lokale bedrijven',
+      en: 'Selling AI videos to local businesses',
     },
-    cat: { nl: 'Technologie', en: 'Technology' },
+    cat: { nl: 'Technologie', en: 'Technologie' },
     score: 88,
     growth: '+121%',
     phase: { nl: 'Groeiend', en: 'Growing' },
@@ -58,10 +57,10 @@ const trends = [
     exclusive: true,
   },
   {
-    slug: 'refurbished',
+    slug: 'refurbished-inkopen',
     name: {
-      nl: 'Refurbished toestellen doorverkopen',
-      en: 'Reselling refurbished devices',
+      nl: 'Refurbished toestellen inkopen en doorverkopen',
+      en: 'Buying and reselling refurbished devices',
     },
     cat: { nl: 'E-commerce', en: 'E-commerce' },
     score: 79,
@@ -136,7 +135,7 @@ export default function Home() {
               <div className="flex items-center justify-between">
                 <span
                   className={`rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${
-                    catColor[tr.cat.en] || 'bg-slate-500/10'
+                    catColor[tr.cat.nl] || 'bg-slate-500/10'
                   }`}
                 >
                   {tr.cat[lang]}
@@ -158,7 +157,7 @@ export default function Home() {
 
               <div className="mt-5 flex items-center justify-between text-sm">
                 <span className={muted}>
-                  {nl ? 'Score' : 'Score'}{' '}
+                  Score{' '}
                   <span className={`font-bold ${scoreColor(tr.score)}`}>
                     {tr.score}
                   </span>
