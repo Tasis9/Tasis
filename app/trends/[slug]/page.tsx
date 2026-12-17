@@ -1,192 +1,274 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useParams } from 'next/navigation';
 import Link from 'next/link';
 
 type Lang = 'nl' | 'en';
-type Theme = 'light' | 'dark' | 'system';
 
-const trends = [
-  {
-    slug: 'gta-6-shorts',
-    name: { nl: 'GTA 6 Shorts-content', en: 'GTA 6 Shorts content' },
-    cat: { nl: 'Creators', en: 'Creators' },
+const trendData: Record<string, any> = {
+  'gta-6-shorts': {
     score: 92,
     growth: '+148%',
-    exclusive: true,
+    phase: { nl: 'Vroege groei', en: 'Early growth' },
+    name: { nl: 'GTA 6 Shorts-content', en: 'GTA 6 Shorts content' },
+    summary: {
+      nl: 'Korte videos over GTA 6 op YouTube Shorts, TikTok en Instagram Reels trekken massaal kijkers, terwijl het aanbod aan goede kanalen nog klein is.',
+      en: 'Short videos about GTA 6 on YouTube Shorts, TikTok and Instagram Reels attract huge audiences, while the supply of good channels is still small.',
+    },
+    why: {
+      nl: [
+        'De game is aangekondigd en de zoekinteresse groeit maanden voor de release.',
+        'Shorts-algoritmes belonen nieuwe onderwerpen met veel kijkers.',
+        'Er zijn nog weinig kanalen die zich volledig op dit onderwerp richten.',
+      ],
+      en: [
+        'The game is announced and search interest grows months before release.',
+        'Shorts algorithms reward new topics with high reach.',
+        'Few channels focus entirely on this topic yet.',
+      ],
+    },
+    audience: {
+      nl: 'Gamers van 16 tot 34 jaar, en creators die snel willen groeien op korte video.',
+      en: 'Gamers aged 16 to 34, and creators who want fast growth on short video.',
+    },
+    money: {
+      nl: [
+        {
+          model: 'YouTube Shorts-kanaal',
+          difficulty: 'Easy',
+          time: 'Enkele weken',
+          cost: 'EUR 0',
+          potential: 'EUR 150 - 2.000 per maand',
+          tools: ['CapCut', 'YouTube Studio'],
+          steps: [
+            'Maak een kanaal met een duidelijke naam rond GTA 6.',
+            'Publiceer dagelijks 2 tot 3 Shorts van 20 tot 40 seconden.',
+            'Gebruik herkenbare beelden en een sterke eerste seconde.',
+            'Monetiseer via advertenties, affiliate en sponsoring.',
+          ],
+        },
+        {
+          model: 'Templates en presets verkopen',
+          difficulty: 'Medium',
+          time: 'Enkele weken',
+          cost: 'EUR 20 - 50',
+          potential: 'EUR 200 - 1.500 per maand',
+          tools: ['Gumroad', 'Canva', 'CapCut'],
+          steps: [
+            'Maak een pakket met overlays, geluiden en ondertitels voor gameclips.',
+            'Verkoop het via Gumroad of je eigen pagina.',
+            'Promoot het in je eigen Shorts en in gamecommunities.',
+          ],
+        },
+      ],
+      en: [
+        {
+          model: 'YouTube Shorts channel',
+          difficulty: 'Easy',
+          time: 'A few weeks',
+          cost: 'EUR 0',
+          potential: 'EUR 150 - 2,000 per month',
+          tools: ['CapCut', 'YouTube Studio'],
+          steps: [
+            'Create a channel with a clear GTA 6 name.',
+            'Publish 2 to 3 Shorts of 20 to 40 seconds daily.',
+            'Use recognisable footage and a strong first second.',
+            'Monetise through ads, affiliate and sponsorship.',
+          ],
+        },
+        {
+          model: 'Selling templates and presets',
+          difficulty: 'Medium',
+          time: 'A few weeks',
+          cost: 'EUR 20 - 50',
+          potential: 'EUR 200 - 1,500 per month',
+          tools: ['Gumroad', 'Canva', 'CapCut'],
+          steps: [
+            'Build a pack with overlays, sounds and captions for game clips.',
+            'Sell it through Gumroad or your own page.',
+            'Promote it in your own Shorts and in gaming communities.',
+          ],
+        },
+      ],
+    },
+    risks: {
+      nl: [
+        'Concurrentie neemt snel toe rond de release.',
+        'Beelden kunnen auteursrechtelijk beschermd zijn.',
+        'Het onderwerp kan na de hype snel wegzakken.',
+      ],
+      en: [
+        'Competition rises fast around release.',
+        'Footage may be protected by copyright.',
+        'Interest may fade quickly after the hype.',
+      ],
+    },
   },
-  {
-    slug: 'ai-video-social',
-    name: { nl: 'AI-video voor social media', en: 'AI video for social media' },
-    cat: { nl: 'Technologie', en: 'Technology' },
-    score: 88,
-    growth: '+121%',
-    exclusive: true,
-  },
-  {
-    slug: 'refurbished',
-    name: { nl: 'Refurbished elektronica', en: 'Refurbished electronics' },
-    cat: { nl: 'E-commerce', en: 'E-commerce' },
-    score: 79,
-    growth: '+42%',
-    exclusive: false,
-  },
-];
+};
 
-export default function Home() {
+const ui = {
+  nl: {
+    back: 'Terug',
+    score: 'Trendscore',
+    growth: 'Groei',
+    phase: 'Fase',
+    why: 'Waarom deze trend groeit',
+    audience: 'Doelgroep',
+    money: 'Hoe je hiermee geld verdient',
+    difficulty: 'Moeilijkheid',
+    time: 'Tijd tot eerste euro',
+    cost: 'Startkosten',
+    potential: 'Opbrengstpotentieel',
+    tools: 'Tools',
+    steps: 'Stappenplan',
+    risks: 'Risicos',
+    estimate: 'Alle bedragen zijn schattingen, geen garantie.',
+    demo: 'Alle cijfers op deze pagina zijn demodata.',
+  },
+  en: {
+    back: 'Back',
+    score: 'Trend score',
+    growth: 'Growth',
+    phase: 'Phase',
+    why: 'Why this trend is growing',
+    audience: 'Audience',
+    money: 'How to make money with this',
+    difficulty: 'Difficulty',
+    time: 'Time to first euro',
+    cost: 'Startup cost',
+    potential: 'Money potential',
+    tools: 'Tools',
+    steps: 'Playbook',
+    risks: 'Risks',
+    estimate: 'All amounts are estimates, not a guarantee.',
+    demo: 'All figures on this page are demo data.',
+  },
+};
+
+export default function TrendDetail() {
+  const params = useParams();
+  const slug = typeof params?.slug === 'string' ? params.slug : '';
   const [lang, setLang] = useState<Lang>('en');
-  const [theme, setTheme] = useState<Theme>('system');
-  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const l = localStorage.getItem('tasis-lang') as Lang | null;
-    const th = localStorage.getItem('tasis-theme') as Theme | null;
-    if (l) setLang(l);
-    if (th) setTheme(th);
-    setReady(true);
+    const saved = localStorage.getItem('tasis-lang') as Lang | null;
+    if (saved) setLang(saved);
   }, []);
 
-  useEffect(() => {
-    if (!ready) return;
-    localStorage.setItem('tasis-lang', lang);
-  }, [lang, ready]);
+  const trend = trendData[slug];
 
-  useEffect(() => {
-    if (!ready) return;
-    localStorage.setItem('tasis-theme', theme);
-    const dark =
-      theme === 'dark' ||
-      (theme === 'system' &&
-        window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.classList.toggle('dark', dark);
-  }, [theme, ready]);
+  if (!trend) {
+    return (
+      <div className="min-h-screen bg-slate-50 px-6 py-20 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+        <Link href="/" className="text-emerald-500 underline">
+          Tasis
+        </Link>
+        <p className="mt-6">Trend niet gevonden / Trend not found.</p>
+      </div>
+    );
+  }
 
+  const t = ui[lang];
   const nl = lang === 'nl';
   const card =
-    'block rounded-xl border border-slate-200 bg-white p-6 hover:border-emerald-500 dark:border-slate-700 dark:bg-slate-900';
+    'rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900';
   const muted = 'text-slate-500 dark:text-slate-400';
-  const btn =
-    'rounded-lg border border-slate-200 px-3 py-2 text-sm dark:border-slate-700';
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      <header className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-6">
-        <div>
-          <p className="text-xl font-bold">Tasis</p>
-          <p className={`text-sm ${muted}`}>
-            {nl ? 'Zie wat morgen groeit.' : 'See what grows tomorrow.'}
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <select
-            aria-label="Language"
-            value={lang}
-            onChange={(e) => setLang(e.target.value as Lang)}
-            className={btn}
-          >
-            <option value="nl">NL</option>
-            <option value="en">EN</option>
-          </select>
-          <select
-            aria-label="Theme"
-            value={theme}
-            onChange={(e) => setTheme(e.target.value as Theme)}
-            className={btn}
-          >
-            <option value="light">{nl ? 'Licht' : 'Light'}</option>
-            <option value="dark">{nl ? 'Donker' : 'Dark'}</option>
-            <option value="system">{nl ? 'Systeem' : 'System'}</option>
-          </select>
-        </div>
-      </header>
+      <div className="mx-auto max-w-4xl px-6 py-10">
+        <Link href="/" className="text-sm text-emerald-500 underline">
+          {t.back}
+        </Link>
 
-      <main className="mx-auto max-w-5xl px-6 pb-24">
-        <section className="pt-10">
-          <h1 className="text-4xl font-bold md:text-5xl">
-            {nl
-              ? 'Ontdek trends voordat ze mainstream worden.'
-              : 'Spot trends before they go mainstream.'}
-          </h1>
-          <p className={`mt-6 max-w-2xl text-lg ${muted}`}>
-            {nl
-              ? 'Tasis brengt vroeg groeiende marktsignalen, commerciele kansen en het verdienmodel erachter samen.'
-              : 'Tasis brings early market signals, commercial opportunities and the business model behind them together.'}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <a
-              href="#trends"
-              className="rounded-lg bg-emerald-500 px-5 py-3 font-semibold text-white"
-            >
-              {nl ? 'Bekijk trends' : 'View trends'}
-            </a>
-            <a href="#" className="rounded-lg border border-slate-200 px-5 py-3 font-semibold dark:border-slate-700">
-              {nl ? 'Probeer gratis' : 'Try for free'}
-            </a>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <h1 className="text-3xl font-bold">{trend.name[lang]}</h1>
+          <span className="rounded bg-amber-500/20 px-2 py-1 text-xs font-semibold tracking-wide text-amber-700 dark:text-amber-300">
+            {nl ? 'Premium' : 'Premium'}
+          </span>
+        </div>
+
+        <p className={`mt-4 text-lg ${muted}`}>{trend.summary[lang]}</p>
+
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          <div className={card}>
+            <p className={`text-xs uppercase ${muted}`}>{t.score}</p>
+            <p className="mt-1 text-3xl font-bold">{trend.score}/100</p>
           </div>
-          <p className={`mt-6 text-sm ${muted}`}>
-            {nl
-              ? 'Demo: alle getoonde cijfers zijn fictief en alleen ter illustratie.'
-              : 'Demo: all figures shown are fictional and for illustration only.'}
-          </p>
+          <div className={card}>
+            <p className={`text-xs uppercase ${muted}`}>{t.growth}</p>
+            <p className="mt-1 text-3xl font-bold">{trend.growth}</p>
+          </div>
+          <div className={card}>
+            <p className={`text-xs uppercase ${muted}`}>{t.phase}</p>
+            <p className="mt-1 text-3xl font-bold">{trend.phase[lang]}</p>
+          </div>
+        </div>
+
+        <section className="mt-12">
+          <h2 className="text-xl font-bold">{t.why}</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-6">
+            {trend.why[lang].map((w: string) => (
+              <li key={w}>{w}</li>
+            ))}
+          </ul>
         </section>
 
-        <section id="trends" className="mt-20">
-          <h2 className="text-2xl font-bold">
-            {nl ? 'Trending deze week' : 'Trending this week'}
-          </h2>
-          <div className="mt-6 grid gap-5 md:grid-cols-3">
-            {trends.map((tr) => (
-              <Link key={tr.slug} href={`/trends/${tr.slug}`} className={card}>
-                <div className="flex items-center justify-between">
-                  <span className={`text-xs uppercase tracking-wide ${muted}`}>
-                    {tr.cat[lang]}
-                  </span>
-                  {tr.exclusive && (
-                    <span className="rounded bg-emerald-500 px-2 py-1 text-xs font-semibold text-white">
-                      {nl ? 'Exclusief' : 'Exclusive'}
-                    </span>
-                  )}
-                </div>
-                <h3 className="mt-3 text-lg font-semibold">{tr.name[lang]}</h3>
-                <p className="mt-2 text-3xl font-bold">{tr.score}</p>
-                <p className={`text-sm ${muted}`}>{tr.growth}</p>
-              </Link>
+        <section className="mt-10">
+          <h2 className="text-xl font-bold">{t.audience}</h2>
+          <p className="mt-3">{trend.audience[lang]}</p>
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-xl font-bold">{t.money}</h2>
+          <p className={`mt-2 text-sm ${muted}`}>{t.estimate}</p>
+          <div className="mt-5 space-y-5">
+            {trend.money[lang].map((m: any) => (
+              <div key={m.model} className={card}>
+                <h3 className="text-lg font-semibold">{m.model}</h3>
+                <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <dt className={`text-xs uppercase ${muted}`}>{t.difficulty}</dt>
+                    <dd className="font-medium">{m.difficulty}</dd>
+                  </div>
+                  <div>
+                    <dt className={`text-xs uppercase ${muted}`}>{t.time}</dt>
+                    <dd className="font-medium">{m.time}</dd>
+                  </div>
+                  <div>
+                    <dt className={`text-xs uppercase ${muted}`}>{t.cost}</dt>
+                    <dd className="font-medium">{m.cost}</dd>
+                  </div>
+                  <div>
+                    <dt className={`text-xs uppercase ${muted}`}>{t.potential}</dt>
+                    <dd className="font-medium">{m.potential}</dd>
+                  </div>
+                </dl>
+                <p className={`mt-4 text-xs uppercase ${muted}`}>{t.tools}</p>
+                <p className="text-sm">{m.tools.join(', ')}</p>
+                <p className={`mt-4 text-xs uppercase ${muted}`}>{t.steps}</p>
+                <ol className="mt-2 list-decimal space-y-1 pl-6 text-sm">
+                  {m.steps.map((s: string) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ol>
+              </div>
             ))}
           </div>
         </section>
 
-        <section className="mt-20">
-          <h2 className="text-2xl font-bold">
-            {nl ? 'Zo werkt het' : 'How it works'}
-          </h2>
-          <div className="mt-6 grid gap-5 md:grid-cols-3">
-            <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
-              <p className="text-2xl font-bold text-emerald-500">1</p>
-              <p className="mt-2 text-sm">
-                {nl
-                  ? 'Signalen verzamelen uit Europese bronnen, marktplaatsen en communities.'
-                  : 'Signals collected from European sources, marketplaces and communities.'}
-              </p>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
-              <p className="text-2xl font-bold text-emerald-500">2</p>
-              <p className="mt-2 text-sm">
-                {nl
-                  ? 'Trends scoren op groei, versnelling, nieuwheid en betrouwbaarheid.'
-                  : 'Trends scored on growth, acceleration, novelty and reliability.'}
-              </p>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
-              <p className="text-2xl font-bold text-emerald-500">3</p>
-              <p className="mt-2 text-sm">
-                {nl
-                  ? 'Per trend zie je het verdienmodel: businessmodel, kosten en opbrengstpotentieel.'
-                  : 'Each trend shows the money side: business model, costs and earning potential.'}
-              </p>
-            </div>
-          </div>
+        <section className="mt-12">
+          <h2 className="text-xl font-bold">{t.risks}</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-6">
+            {trend.risks[lang].map((r: string) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
         </section>
-      </main>
+
+        <p className={`mt-12 text-sm ${muted}`}>{t.demo}</p>
+      </div>
     </div>
   );
 }
