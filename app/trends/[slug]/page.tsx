@@ -14,7 +14,12 @@ function scoreColor(score: number) {
 }
 
 function scoreBar(score: number) {
-  function phaseColor(phase: string) {
+  if (score >= 75) return 'bg-emerald-500';
+  if (score >= 50) return 'bg-amber-500';
+  return 'bg-slate-400';
+}
+
+function phaseColor(phase: string) {
   const p = phase.toLowerCase();
   if (p.includes('vroege') || p.includes('early'))
     return 'text-emerald-600 dark:text-emerald-400';
@@ -23,11 +28,6 @@ function scoreBar(score: number) {
   if (p.includes('verzadigd') || p.includes('saturated'))
     return 'text-amber-600 dark:text-amber-400';
   return 'text-slate-500 dark:text-slate-400';
-}
-
-  if (score >= 75) return 'bg-emerald-500';
-  if (score >= 50) return 'bg-amber-500';
-  return 'bg-slate-400';
 }
 
 const catLabel: Record<string, string> = {
