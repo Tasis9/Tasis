@@ -6,23 +6,23 @@ import Link from 'next/link';
 type Lang = 'nl' | 'en';
 
 function scoreColor(score: number) {
-  if (score >= 75) return 'text-emerald-600 dark:text-emerald-400';
-  if (score >= 50) return 'text-amber-600 dark:text-amber-400';
-  return 'text-slate-500 dark:text-slate-400';
+  if (score >= 75) return 'text-emerald-400';
+  if (score >= 50) return 'text-amber-400';
+  return 'text-slate-400';
 }
 
 function scoreBar(score: number) {
   if (score >= 75) return 'bg-emerald-500';
   if (score >= 50) return 'bg-amber-500';
-  return 'bg-slate-400';
+  return 'bg-slate-500';
 }
 
 const catLabel: Record<string, string> = {
-  Creators: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300',
-  Technologie: 'bg-sky-500/15 text-sky-800 dark:text-sky-300',
-  'E-commerce': 'bg-violet-500/15 text-violet-800 dark:text-violet-300',
-  Duurzaamheid: 'bg-teal-500/15 text-teal-800 dark:text-teal-300',
-  Wellness: 'bg-rose-500/15 text-rose-800 dark:text-rose-300',
+  Creators: 'bg-slate-800 text-emerald-300',
+  Technologie: 'bg-slate-800 text-sky-300',
+  'E-commerce': 'bg-slate-800 text-violet-300',
+  Duurzaamheid: 'bg-slate-800 text-teal-300',
+  Wellness: 'bg-slate-800 text-rose-300',
 };
 
 const trends = [
@@ -149,12 +149,11 @@ export default function Home() {
   }, []);
 
   const nl = lang === 'nl';
-  const muted = 'text-slate-500 dark:text-slate-400';
+  const muted = 'text-slate-600 dark:text-slate-400';
   const card =
-    'group flex flex-col rounded-xl border border-slate-800 bg-slate-900 p-6 text-slate-100 transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900';
-  const cardLabel = 'text-white';
+    'group flex flex-col rounded-2xl border border-slate-700/40 bg-gradient-to-b from-slate-900 to-slate-950 p-6 text-slate-100 shadow-xl shadow-slate-900/10 ring-1 ring-slate-900/5 transition hover:-translate-y-0.5 hover:border-emerald-500/60 hover:shadow-2xl dark:border-slate-700 dark:shadow-none';
   const badgeGold =
-    'rounded border border-amber-500/60 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-700 dark:border-amber-400/60 dark:text-amber-300';
+    'rounded border border-amber-500/60 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-300';
   const badgeGreen =
     'rounded bg-emerald-500 px-2 py-1 text-xs font-semibold text-white';
 
@@ -202,7 +201,7 @@ export default function Home() {
               <div className="flex items-center justify-between">
                 <span
                   className={`rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${
-                    catLabel[tr.cat.nl] || 'bg-slate-500/15 text-slate-800'
+                    catLabel[tr.cat.nl] || 'bg-slate-800 text-slate-300'
                   }`}
                 >
                   {tr.cat[lang]}
@@ -214,11 +213,11 @@ export default function Home() {
                 )}
               </div>
 
-              <h3 className={`mt-4 text-lg font-semibold leading-snug ${cardLabel}`}>
+              <h3 className="mt-4 text-lg font-semibold leading-snug text-white">
                 {tr.name[lang]}
               </h3>
 
-              <p className="mt-2 text-sm font-medium text-emerald-400">
+              <p className="mt-2 text-sm font-medium text-emerald-300">
                 {tr.hook[lang]}
               </p>
 
@@ -229,7 +228,7 @@ export default function Home() {
                     {tr.score}
                   </span>
                 </span>
-                <span className="rounded-full bg-emerald-500/20 px-2 py-1 text-xs font-semibold text-emerald-300">
+                <span className="rounded-full bg-slate-800 px-2 py-1 text-xs font-semibold text-emerald-300">
                   {tr.growth}
                 </span>
               </div>
@@ -257,7 +256,7 @@ export default function Home() {
           {nl ? 'Zo werkt het' : 'How it works'}
         </h2>
         <div className="mt-6 grid gap-5 md:grid-cols-3">
-          <div className="rounded-xl border border-slate-800 bg-slate-900 p-6 text-slate-100">
+          <div className="rounded-2xl border border-slate-700/40 bg-gradient-to-b from-slate-900 to-slate-950 p-6 text-slate-100 shadow-xl shadow-slate-900/10 ring-1 ring-slate-900/5 dark:border-slate-700 dark:shadow-none">
             <p className="text-2xl font-bold text-emerald-400">1</p>
             <p className="mt-2 text-sm text-slate-300">
               {nl
@@ -265,7 +264,7 @@ export default function Home() {
                 : 'Signals collected from European sources, marketplaces and communities.'}
             </p>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-900 p-6 text-slate-100">
+          <div className="rounded-2xl border border-slate-700/40 bg-gradient-to-b from-slate-900 to-slate-950 p-6 text-slate-100 shadow-xl shadow-slate-900/10 ring-1 ring-slate-900/5 dark:border-slate-700 dark:shadow-none">
             <p className="text-2xl font-bold text-emerald-400">2</p>
             <p className="mt-2 text-sm text-slate-300">
               {nl
@@ -273,7 +272,7 @@ export default function Home() {
                 : 'Trends scored on growth, acceleration, novelty and reliability.'}
             </p>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-900 p-6 text-slate-100">
+          <div className="rounded-2xl border border-slate-700/40 bg-gradient-to-b from-slate-900 to-slate-950 p-6 text-slate-100 shadow-xl shadow-slate-900/10 ring-1 ring-slate-900/5 dark:border-slate-700 dark:shadow-none">
             <p className="text-2xl font-bold text-emerald-400">3</p>
             <p className="mt-2 text-sm text-slate-300">
               {nl
