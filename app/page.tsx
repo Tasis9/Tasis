@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { scoreTier } from '../theme';
+import { scoreTier } from './theme';
+import Logo from './components/Logo';
 
 type Lang = 'nl' | 'en';
 
@@ -15,68 +16,82 @@ const catLabel: Record<string, string> = {
 };
 
 const trends = [
-  { slug: 'gta-6-shorts', name: { nl: 'GTA 6 Shortskanaal', en: 'GTA 6 Shorts channel' }, cat: { nl: 'Creators', en: 'Creators' }, score: 92, hook: { nl: 'EUR 500 tot 2.500 per maand na zes maanden', en: 'EUR 500 to 2,500 per month after six months' }, exclusive: true, sources: 4, freshness: 'dec 2026', tag: 'new' },
-  { slug: 'ai-video-verkopen', name: { nl: 'AI-video als dienst', en: 'AI video as a service' }, cat: { nl: 'Technologie', en: 'Technologie' }, score: 88, hook: { nl: 'EUR 200 tot 400 per video', en: 'EUR 200 to 400 per video' }, exclusive: true, sources: 12, freshness: 'dec 2026', tag: 'fastest' },
-  { slug: 'tiktok-shop-europa', name: { nl: 'TikTok Shop verkopen', en: 'Selling on TikTok Shop' }, cat: { nl: 'E-commerce', en: 'E-commerce' }, score: 86, hook: { nl: 'Commissie van 9 tot 18 procent', en: 'Commission of 9 to 18 percent' }, exclusive: true, sources: 6, freshness: 'nov 2026', tag: 'new' },
-  { slug: 'tweedehands-mode', name: { nl: 'Tweedehands mode', en: 'Pre-owned fashion' }, cat: { nl: 'Duurzaamheid', en: 'Duurzaamheid' }, score: 84, hook: { nl: 'EUR 2.380 netto per maand', en: 'EUR 2,380 net per month' }, exclusive: true, sources: 8, freshness: 'jul 2026', tag: 'popular' },
-  { slug: 'hervulbare-schoonmaak', name: { nl: 'Hervulbare schoonmaak', en: 'Refillable cleaning' }, cat: { nl: 'Duurzaamheid', en: 'Duurzaamheid' }, score: 81, hook: { nl: 'Duitsland groeit 14,5 procent per jaar', en: 'Germany grows 14.5 percent a year' }, exclusive: false, sources: 5, freshness: 'sep 2026', tag: 'popular' },
-  { slug: 'refurbished-inkopen', name: { nl: 'Refurbished doorverkopen', en: 'Reselling refurbished' }, cat: { nl: 'E-commerce', en: 'E-commerce' }, score: 79, hook: { nl: 'Brutomarge rond 38 procent', en: 'Gross margin around 38 percent' }, exclusive: false, sources: 7, freshness: 'okt 2026', tag: 'popular' },
-  { slug: 'somatische-wellness', name: { nl: 'Somatische wellness', en: 'Somatic wellness' }, cat: { nl: 'Wellness', en: 'Wellness' }, score: 76, hook: { nl: 'EUR 60 tot 120 per sessie', en: 'EUR 60 to 120 per session' }, exclusive: false, sources: 4, freshness: 'dec 2026', tag: 'fastest' },
+  { slug: 'gta-6-shorts', name: { nl: 'GTA 6 Shortskanaal', en: 'GTA 6 Shorts channel' }, cat: { nl: 'Creators', en: 'Creators' }, score: 92, hook: { nl: 'EUR 500 tot 2.500 per maand na zes maanden', en: 'EUR 500 to 2,500 per month after six months' }, exclusive: true, sources: 4, freshness: 'dec 2026' },
+  { slug: 'ai-video-verkopen', name: { nl: 'AI-video als dienst', en: 'AI video as a service' }, cat: { nl: 'Technologie', en: 'Technologie' }, score: 88, hook: { nl: 'EUR 200 tot 400 per video', en: 'EUR 200 to 400 per video' }, exclusive: true, sources: 12, freshness: 'dec 2026' },
+  { slug: 'tiktok-shop-europa', name: { nl: 'TikTok Shop verkopen', en: 'Selling on TikTok Shop' }, cat: { nl: 'E-commerce', en: 'E-commerce' }, score: 86, hook: { nl: 'Commissie van 9 tot 18 procent', en: 'Commission of 9 to 18 percent' }, exclusive: true, sources: 6, freshness: 'nov 2026' },
+  { slug: 'tweedehands-mode', name: { nl: 'Tweedehands mode', en: 'Pre-owned fashion' }, cat: { nl: 'Duurzaamheid', en: 'Duurzaamheid' }, score: 84, hook: { nl: 'EUR 2.380 netto per maand', en: 'EUR 2,380 net per month' }, exclusive: true, sources: 8, freshness: 'jul 2026' },
+  { slug: 'hervulbare-schoonmaak', name: { nl: 'Hervulbare schoonmaak', en: 'Refillable cleaning' }, cat: { nl: 'Duurzaamheid', en: 'Duurzaamheid' }, score: 81, hook: { nl: 'Duitsland groeit 14,5 procent per jaar', en: 'Germany grows 14.5 percent a year' }, exclusive: false, sources: 5, freshness: 'sep 2026' },
+  { slug: 'refurbished-inkopen', name: { nl: 'Refurbished doorverkopen', en: 'Reselling refurbished' }, cat: { nl: 'E-commerce', en: 'E-commerce' }, score: 79, hook: { nl: 'Brutomarge rond 38 procent', en: 'Gross margin around 38 percent' }, exclusive: false, sources: 7, freshness: 'okt 2026' },
+  { slug: 'somatische-wellness', name: { nl: 'Somatische wellness', en: 'Somatic wellness' }, cat: { nl: 'Wellness', en: 'Wellness' }, score: 76, hook: { nl: 'EUR 60 tot 120 per sessie', en: 'EUR 60 to 120 per session' }, exclusive: false, sources: 4, freshness: 'dec 2026' },
 ];
 
 const ui = {
   nl: {
-    title: 'Trenddashboard',
-    intro: 'Zoek, filter en sorteer elke kans. De score loopt van 0 tot 100.',
-    premiumLine: '4 premium kansen beschikbaar',
-    premiumCta: 'Bekijk abonnementen',
-    all: 'Alle',
-    views: { all: 'Alles', popular: 'Populair', new: 'Nieuw', fastest: 'Snelst groeiend' },
-    search: 'Zoek een kans of onderwerp',
-    sort: 'Sorteren',
-    sortScore: 'Hoogste score',
-    sortGrowth: 'Snelste groei',
-    minScore: 'Minimale score',
-    onlyPro: 'Alleen premium',
-    none: 'Geen kansen gevonden met deze filters.',
-    reset: 'Filters wissen',
+    badge: 'Vroeg signaleren, Europees',
+    title: 'Zie welke kansen geld opleveren voordat de markt het doorheeft.',
+    sub: 'Tasis volgt vroeg groeiende signalen uit Europa en laat per kans zien hoe je eraan verdient: businessmodel, startkosten en een stappenplan.',
+    ctaStart: 'Start gratis',
+    ctaPricing: 'Bekijk abonnementen',
+    stat1: 'kansen in de radar',
+    stat2: 'bronnen per kans',
+    stat3: 'nieuwe kansen deze week',
+    trendsTitle: 'Trending deze week',
+    trendsSub: 'De sterkste kansen van dit moment, gesorteerd op Tasis Opportunity Score.',
     scoreLabel: 'Score',
     tiers: { high: 'Sterk', mid: 'Gemiddeld', low: 'Zwak' },
+    open: 'Bekijk kans',
     sourcesWord: 'bronnen',
     updated: 'bijgewerkt',
-    open: 'Bekijk kans',
+    howTitle: 'Zo werkt het',
+    step1h: 'Signalen verzamelen',
+    step1p: 'Europese bronnen, marktplaatsen en communities, elke dag opnieuw.',
+    step2h: 'Scoren',
+    step2p: 'Elke kans krijgt de Tasis Opportunity Score van 0 tot 100.',
+    step3h: 'Verdienen',
+    step3p: 'Per kans een businessmodel, startkosten en een concreet stappenplan.',
+    newsTitle: 'Blijf op de hoogte',
+    newsSub: 'Elke week de sterkste nieuwe kansen in je inbox. Gratis, uitschrijven met één klik.',
+    newsPlaceholder: 'jouw@email.nl',
+    newsButton: 'Aanmelden',
+    newsDone: 'Bedankt. Je staat op de lijst.',
+    demo: 'Demo: alle getoonde cijfers zijn fictief en alleen ter illustratie.',
   },
   en: {
-    title: 'Trend dashboard',
-    intro: 'Search, filter and sort every opportunity. The score runs from 0 to 100.',
-    premiumLine: '4 premium opportunities available',
-    premiumCta: 'View plans',
-    all: 'All',
-    views: { all: 'All', popular: 'Popular', new: 'New', fastest: 'Fastest growing' },
-    search: 'Search an opportunity or topic',
-    sort: 'Sort by',
-    sortScore: 'Highest score',
-    sortGrowth: 'Fastest growth',
-    minScore: 'Minimum score',
-    onlyPro: 'Premium only',
-    none: 'No opportunities match these filters.',
-    reset: 'Clear filters',
+    badge: 'Early signals, European',
+    title: 'See which opportunities pay off before the market catches on.',
+    sub: 'Tasis tracks early-growing signals from Europe and shows you how to earn from each one: business model, startup cost and a playbook.',
+    ctaStart: 'Start free',
+    ctaPricing: 'View plans',
+    stat1: 'opportunities tracked',
+    stat2: 'sources per opportunity',
+    stat3: 'new opportunities this week',
+    trendsTitle: 'Trending this week',
+    trendsSub: 'The strongest opportunities right now, sorted by the Tasis Opportunity Score.',
     scoreLabel: 'Score',
     tiers: { high: 'Strong', mid: 'Average', low: 'Weak' },
+    open: 'View opportunity',
     sourcesWord: 'sources',
     updated: 'updated',
-    open: 'View opportunity',
+    howTitle: 'How it works',
+    step1h: 'Collect signals',
+    step1p: 'European sources, marketplaces and communities, every day.',
+    step2h: 'Score',
+    step2p: 'Each opportunity gets the Tasis Opportunity Score from 0 to 100.',
+    step3h: 'Earn',
+    step3p: 'A business model, startup cost and a concrete playbook per opportunity.',
+    newsTitle: 'Stay ahead',
+    newsSub: 'The strongest new opportunities in your inbox every week. Free, one-click unsubscribe.',
+    newsPlaceholder: 'you@email.com',
+    newsButton: 'Subscribe',
+    newsDone: 'Thanks. You are on the list.',
+    demo: 'Demo: all figures shown are fictional and for illustration only.',
   },
 };
 
-export default function TrendsPage() {
+export default function Home() {
   const [lang, setLang] = useState<Lang>('en');
-  const [filter, setFilter] = useState('all');
-  const [view, setView] = useState('all');
-  const [query, setQuery] = useState('');
-  const [sort, setSort] = useState('score');
-  const [minScore, setMinScore] = useState(0);
-  const [onlyPro, setOnlyPro] = useState(false);
+  const [email, setEmail] = useState('');
+  const [sent, setSent] = useState(false);
 
   useEffect(() => {
     const saved = localStorage.getItem('tasis-lang') as Lang | null;
@@ -84,144 +99,69 @@ export default function TrendsPage() {
   }, []);
 
   const t = ui[lang];
-  const muted = 'text-slate-500 dark:text-slate-400';
+  const nl = lang === 'nl';
+  const muted = 'text-slate-600 dark:text-slate-400';
   const card =
     'group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/5 transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-xl dark:border-slate-700 dark:bg-slate-900 dark:shadow-none';
-  const field =
-    'rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100';
-  const chipIdle =
-    'rounded-full border border-slate-300 px-3 py-1 text-xs text-slate-600 dark:border-slate-600 dark:text-slate-300';
-  const chipActive =
-    'rounded-full border border-emerald-500 bg-emerald-500 px-3 py-1 text-xs font-semibold text-white';
   const badgeGold =
     'rounded border border-amber-500/50 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-700 dark:border-amber-400/60 dark:text-amber-300';
   const badgeGreen =
     'rounded bg-emerald-500 px-2 py-1 text-xs font-semibold text-white';
 
-  const cats = ['all', ...Array.from(new Set(trends.map((tr) => tr.cat.nl)))];
-
-  const shown = useMemo(() => {
-    let list = [...trends];
-    if (view !== 'all') list = list.filter((tr) => tr.tag === view);
-    if (filter !== 'all') list = list.filter((tr) => tr.cat.nl === filter);
-    if (onlyPro) list = list.filter((tr) => tr.exclusive);
-    list = list.filter((tr) => tr.score >= minScore);
-    if (query.trim()) {
-      const q = query.trim().toLowerCase();
-      list = list.filter(
-        (tr) =>
-          tr.name.nl.toLowerCase().includes(q) ||
-          tr.name.en.toLowerCase().includes(q) ||
-          tr.hook.nl.toLowerCase().includes(q) ||
-          tr.hook.en.toLowerCase().includes(q)
-      );
-    }
-    if (sort === 'score') list.sort((a, b) => b.score - a.score);
-    return list;
-  }, [filter, view, onlyPro, minScore, query, sort]);
-
   return (
     <main className="mx-auto max-w-5xl px-6 py-12">
-      <h1 className="text-3xl font-bold tracking-tight">{t.title}</h1>
-      <p className={`mt-3 max-w-2xl ${muted}`}>{t.intro}</p>
+      <section className="flex flex-col items-start">
+        <div className="flex items-center gap-3">
+          <Logo size={36} className="dark:hidden" />
+          <Logo size={36} className="hidden dark:block" gold />
+          <span className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
+            {t.badge}
+          </span>
+        </div>
 
-      <Link
-        href="/pricing"
-        className="mt-6 inline-flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/60 bg-amber-500/10 px-4 py-3 text-sm dark:border-amber-400/60"
-      >
-        <span className="text-amber-700 dark:text-amber-300">&#128274;</span>
-        <span className="font-semibold">{t.premiumLine}</span>
-        <span className={`${muted} underline`}>{t.premiumCta}</span>
-      </Link>
+        <h1 className="mt-8 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl">
+          {t.title}
+        </h1>
 
-      <div className="mt-8 flex flex-wrap gap-2">
-        {(['all', 'popular', 'new', 'fastest'] as const).map((v) => (
-          <button
-            key={v}
-            onClick={() => setView(v)}
-            className={
-              view === v
-                ? 'rounded-full bg-emerald-500 px-4 py-1.5 text-xs font-semibold text-white'
-                : 'rounded-full border border-slate-300 px-4 py-1.5 text-xs text-slate-600 dark:border-slate-600 dark:text-slate-300'
-            }
+        <p className={`mt-6 max-w-2xl text-lg ${muted}`}>{t.sub}</p>
+
+        <div className="mt-8 flex flex-wrap gap-4">
+          <Link
+            href="/trends"
+            className="rounded-xl bg-emerald-500 px-6 py-3.5 font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:bg-emerald-600"
           >
-            {t.views[v]}
-          </button>
-        ))}
-      </div>
-
-      <div className="mt-4 flex flex-wrap gap-2">
-        {cats.map((c) => (
-          <button
-            key={c}
-            onClick={() => setFilter(c)}
-            className={filter === c ? chipActive : chipIdle}
+            {t.ctaStart}
+          </Link>
+          <Link
+            href="/pricing"
+            className="rounded-xl border border-slate-300 px-6 py-3.5 font-semibold transition hover:border-emerald-500 dark:border-slate-600"
           >
-            {c === 'all' ? t.all : c}
-          </button>
-        ))}
-      </div>
+            {t.ctaPricing}
+          </Link>
+        </div>
 
-      <div className="mt-6 grid gap-3 md:grid-cols-4">
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={t.search}
-          className={field + ' md:col-span-2'}
-        />
-        <select
-          value={sort}
-          onChange={(e) => setSort(e.target.value)}
-          className={field}
-          aria-label={t.sort}
-        >
-          <option value="score">{t.sortScore}</option>
-          <option value="growth">{t.sortGrowth}</option>
-        </select>
-        <label className={`flex items-center gap-2 text-sm ${muted}`}>
-          <input
-            type="checkbox"
-            checked={onlyPro}
-            onChange={(e) => setOnlyPro(e.target.checked)}
-            className="h-4 w-4 accent-emerald-500"
-          />
-          {t.onlyPro}
-        </label>
-      </div>
+        <div className="mt-12 grid w-full gap-6 border-t border-slate-200 pt-8 sm:grid-cols-3 dark:border-slate-800">
+          <div>
+            <p className="text-2xl font-bold">7</p>
+            <p className={`text-sm ${muted}`}>{t.stat1}</p>
+          </div>
+          <div>
+            <p className="text-2xl font-bold">12</p>
+            <p className={`text-sm ${muted}`}>{t.stat2}</p>
+          </div>
+          <div>
+            <p className="text-2xl font-bold">3</p>
+            <p className={`text-sm ${muted}`}>{t.stat3}</p>
+          </div>
+        </div>
+      </section>
 
-      <div className="mt-3 flex flex-wrap items-center gap-3">
-        <label className={`text-sm ${muted}`}>
-          {t.minScore}: <span className="font-semibold">{minScore}</span>
-        </label>
-        <input
-          type="range"
-          min={0}
-          max={100}
-          step={5}
-          value={minScore}
-          onChange={(e) => setMinScore(Number(e.target.value))}
-          className="w-48 accent-emerald-500"
-        />
-        <button
-          onClick={() => {
-            setFilter('all');
-            setView('all');
-            setQuery('');
-            setMinScore(0);
-            setOnlyPro(false);
-          }}
-          className={`text-xs underline ${muted}`}
-        >
-          {t.reset}
-        </button>
-      </div>
+      <section className="mt-20">
+        <h2 className="text-2xl font-bold tracking-tight">{t.trendsTitle}</h2>
+        <p className={`mt-2 text-sm ${muted}`}>{t.trendsSub}</p>
 
-      {shown.length === 0 ? (
-        <p className={`mt-10 text-sm ${muted}`}>{t.none}</p>
-      ) : (
         <div className="mt-6 grid gap-5 md:grid-cols-3">
-          {shown.map((tr) => {
+          {trends.map((tr) => {
             const tier = scoreTier(tr.score);
             const tierLabel =
               tr.score >= 75 ? t.tiers.high : tr.score >= 50 ? t.tiers.mid : t.tiers.low;
@@ -259,9 +199,9 @@ export default function TrendsPage() {
                   </div>
                 </div>
 
-                <h2 className="mt-5 text-xl font-bold leading-snug tracking-tight">
+                <h3 className="mt-5 text-xl font-bold leading-snug tracking-tight">
                   {tr.name[lang]}
-                </h2>
+                </h3>
 
                 <p className="mt-2 text-base font-medium text-emerald-700 dark:text-emerald-400">
                   {tr.hook[lang]}
@@ -281,7 +221,65 @@ export default function TrendsPage() {
             );
           })}
         </div>
-      )}
+      </section>
+
+      <section className="mt-20">
+        <h2 className="text-2xl font-bold tracking-tight">{t.howTitle}</h2>
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
+          {[1, 2, 3].map((n) => (
+            <div
+              key={n}
+              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/5 dark:border-slate-700 dark:bg-slate-900 dark:shadow-none"
+            >
+              <p className="text-2xl font-bold text-emerald-500">{n}</p>
+              <h3 className="mt-2 font-semibold">
+                {n === 1 ? t.step1h : n === 2 ? t.step2h : t.step3h}
+              </h3>
+              <p className={`mt-2 text-sm ${muted}`}>
+                {n === 1 ? t.step1p : n === 2 ? t.step2p : t.step3p}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-20">
+        <div className="rounded-2xl border border-emerald-500/40 bg-emerald-500/5 p-8">
+          <h2 className="text-xl font-bold">{t.newsTitle}</h2>
+          <p className={`mt-2 max-w-xl text-sm ${muted}`}>{t.newsSub}</p>
+
+          {sent ? (
+            <p className="mt-6 font-semibold text-emerald-700 dark:text-emerald-300">
+              {t.newsDone}
+            </p>
+          ) : (
+            <form
+              className="mt-6 flex flex-wrap gap-3"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (email.trim()) setSent(true);
+              }}
+            >
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder={t.newsPlaceholder}
+                className="w-72 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+              />
+              <button
+                type="submit"
+                className="rounded-xl bg-emerald-500 px-6 py-3 font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:bg-emerald-600"
+              >
+                {t.newsButton}
+              </button>
+            </form>
+          )}
+        </div>
+      </section>
+
+      <p className={`mt-12 text-sm ${muted}`}>{t.demo}</p>
     </main>
   );
 }
