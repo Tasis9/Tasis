@@ -18,24 +18,24 @@ function scoreBar(score: number) {
 }
 
 const catLabel: Record<string, string> = {
-  Creators: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-  Technologie: 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
-  'E-commerce': 'bg-violet-500/10 text-violet-700 dark:text-violet-300',
-  Duurzaamheid: 'bg-teal-500/10 text-teal-700 dark:text-teal-300',
-  Wellness: 'bg-rose-500/10 text-rose-700 dark:text-rose-300',
+  Creators: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300',
+  Technologie: 'bg-sky-500/15 text-sky-800 dark:text-sky-300',
+  'E-commerce': 'bg-violet-500/15 text-violet-800 dark:text-violet-300',
+  Duurzaamheid: 'bg-teal-500/15 text-teal-800 dark:text-teal-300',
+  Wellness: 'bg-rose-500/15 text-rose-800 dark:text-rose-300',
 };
 
 const catChip: Record<string, string> = {
   Creators:
-    'rounded-full border border-emerald-500/60 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300',
+    'rounded-full border border-emerald-500/60 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300',
   Technologie:
-    'rounded-full border border-sky-500/60 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-700 dark:text-sky-300',
+    'rounded-full border border-sky-500/60 bg-sky-500/15 px-3 py-1 text-xs font-semibold text-sky-800 dark:bg-sky-500/10 dark:text-sky-300',
   'E-commerce':
-    'rounded-full border border-violet-500/60 bg-violet-500/10 px-3 py-1 text-xs font-semibold text-violet-700 dark:text-violet-300',
+    'rounded-full border border-violet-500/60 bg-violet-500/15 px-3 py-1 text-xs font-semibold text-violet-800 dark:bg-violet-500/10 dark:text-violet-300',
   Duurzaamheid:
-    'rounded-full border border-teal-500/60 bg-teal-500/10 px-3 py-1 text-xs font-semibold text-teal-700 dark:text-teal-300',
+    'rounded-full border border-teal-500/60 bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-800 dark:bg-teal-500/10 dark:text-teal-300',
   Wellness:
-    'rounded-full border border-rose-500/60 bg-rose-500/10 px-3 py-1 text-xs font-semibold text-rose-700 dark:text-rose-300',
+    'rounded-full border border-rose-500/60 bg-rose-500/15 px-3 py-1 text-xs font-semibold text-rose-800 dark:bg-rose-500/10 dark:text-rose-300',
 };
 
 const trends = [
@@ -183,7 +183,7 @@ export default function TrendsPage() {
   const nl = lang === 'nl';
   const muted = 'text-slate-500 dark:text-slate-400';
   const card =
-    'group flex flex-col rounded-xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:hover:border-emerald-500';
+    'group flex flex-col rounded-xl border border-slate-800 bg-slate-900 p-6 text-slate-100 transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900';
   const chipIdle =
     'rounded-full border border-slate-300 px-3 py-1 text-xs text-slate-600 dark:border-slate-600 dark:text-slate-300';
   const chipActive =
@@ -218,7 +218,7 @@ export default function TrendsPage() {
           const className = active
             ? c === 'all'
               ? chipActive
-              : `${colored} ring-2 ring-offset-2 ring-offset-white dark:ring-offset-slate-950`
+              : `${colored} ring-2 ring-offset-2 ring-offset-slate-50 dark:ring-offset-slate-950`
             : colored || chipIdle;
           return (
             <button key={c} onClick={() => setFilter(c)} className={className}>
@@ -234,7 +234,7 @@ export default function TrendsPage() {
             <div className="flex items-center justify-between">
               <span
                 className={`rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${
-                  catLabel[tr.cat.nl] || 'bg-slate-500/10'
+                  catLabel[tr.cat.nl] || 'bg-slate-500/15 text-slate-800'
                 }`}
               >
                 {tr.cat[lang]}
@@ -246,36 +246,36 @@ export default function TrendsPage() {
               )}
             </div>
 
-            <h2 className="mt-4 text-lg font-semibold leading-snug">
+            <h2 className="mt-4 text-lg font-semibold leading-snug text-white">
               {tr.name[lang]}
             </h2>
 
-            <p className="mt-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+            <p className="mt-2 text-sm font-medium text-emerald-400">
               {tr.hook[lang]}
             </p>
 
             <div className="mt-5 flex items-center justify-between text-sm">
-              <span className={muted}>
+              <span className="text-slate-300">
                 Score{' '}
                 <span className={`font-bold ${scoreColor(tr.score)}`}>
                   {tr.score}
                 </span>
               </span>
-              <span className="rounded-full bg-emerald-500/10 px-2 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+              <span className="rounded-full bg-emerald-500/20 px-2 py-1 text-xs font-semibold text-emerald-300">
                 {tr.growth}
               </span>
             </div>
 
-            <div className="mt-2 h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700">
+            <div className="mt-2 h-1.5 w-full rounded-full bg-slate-700">
               <div
                 className={`h-1.5 rounded-full ${scoreBar(tr.score)}`}
                 style={{ width: `${tr.score}%` }}
               />
             </div>
 
-            <div className={`mt-5 flex items-center justify-between text-xs ${muted}`}>
+            <div className="mt-5 flex items-center justify-between text-xs text-slate-400">
               <span>{tr.phase[lang]}</span>
-              <span className="font-semibold text-emerald-600 opacity-0 transition group-hover:opacity-100 dark:text-emerald-400">
+              <span className="font-semibold text-emerald-400 opacity-0 transition group-hover:opacity-100">
                 {nl ? 'Bekijk kans' : 'View opportunity'} &rarr;
               </span>
             </div>
