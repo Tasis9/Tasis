@@ -21,6 +21,8 @@ const catLabel: Record<string, string> = {
   Creators: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
   Technologie: 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
   'E-commerce': 'bg-violet-500/10 text-violet-700 dark:text-violet-300',
+  Duurzaamheid: 'bg-teal-500/10 text-teal-700 dark:text-teal-300',
+  Wellness: 'bg-rose-500/10 text-rose-700 dark:text-rose-300',
 };
 
 const catChip: Record<string, string> = {
@@ -30,6 +32,10 @@ const catChip: Record<string, string> = {
     'rounded-full border border-sky-500/60 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-700 dark:text-sky-300',
   'E-commerce':
     'rounded-full border border-violet-500/60 bg-violet-500/10 px-3 py-1 text-xs font-semibold text-violet-700 dark:text-violet-300',
+  Duurzaamheid:
+    'rounded-full border border-teal-500/60 bg-teal-500/10 px-3 py-1 text-xs font-semibold text-teal-700 dark:text-teal-300',
+  Wellness:
+    'rounded-full border border-rose-500/60 bg-rose-500/10 px-3 py-1 text-xs font-semibold text-rose-700 dark:text-rose-300',
 };
 
 const trends = [
@@ -66,6 +72,54 @@ const trends = [
     exclusive: true,
   },
   {
+    slug: 'tiktok-shop-europa',
+    name: {
+      nl: 'Verkopen via TikTok Shop in Europa',
+      en: 'Selling through TikTok Shop in Europe',
+    },
+    cat: { nl: 'E-commerce', en: 'E-commerce' },
+    score: 86,
+    growth: '+76%',
+    phase: { nl: 'Vroege groei', en: 'Early growth' },
+    hook: {
+      nl: 'Commissie van 9 tot 18 procent per verkoop',
+      en: 'Commission of 9 to 18 percent per sale',
+    },
+    exclusive: true,
+  },
+  {
+    slug: 'tweedehands-mode',
+    name: {
+      nl: 'Tweedehands mode inkopen en verkopen',
+      en: 'Buying and selling pre-owned fashion',
+    },
+    cat: { nl: 'Duurzaamheid', en: 'Duurzaamheid' },
+    score: 84,
+    growth: '+18%',
+    phase: { nl: 'Groeiend', en: 'Growing' },
+    hook: {
+      nl: 'Britse verkoper: EUR 2.380 netto per maand',
+      en: 'UK reseller: EUR 2,380 net per month',
+    },
+    exclusive: true,
+  },
+  {
+    slug: 'hervulbare-schoonmaak',
+    name: {
+      nl: 'Hervulbare schoonmaakproducten verkopen',
+      en: 'Selling refillable cleaning products',
+    },
+    cat: { nl: 'Duurzaamheid', en: 'Duurzaamheid' },
+    score: 81,
+    growth: '+10,4%',
+    phase: { nl: 'Groeiend', en: 'Growing' },
+    hook: {
+      nl: 'Duitsland groeit 14,5 procent per jaar',
+      en: 'Germany growing 14.5 percent a year',
+    },
+    exclusive: false,
+  },
+  {
     slug: 'refurbished-inkopen',
     name: {
       nl: 'Refurbished toestellen inkopen en doorverkopen',
@@ -81,20 +135,36 @@ const trends = [
     },
     exclusive: false,
   },
+  {
+    slug: 'somatische-wellness',
+    name: {
+      nl: 'Somatische en traditionele wellness verkopen',
+      en: 'Selling somatic and traditional wellness',
+    },
+    cat: { nl: 'Wellness', en: 'Wellness' },
+    score: 76,
+    growth: '+64%',
+    phase: { nl: 'Vroege groei', en: 'Early growth' },
+    hook: {
+      nl: 'Menselijke content verslaat AI-content',
+      en: 'Human content beats AI content',
+    },
+    exclusive: false,
+  },
 ];
 
 const ui = {
   nl: {
     title: 'Trenddashboard',
     intro: 'Elke kans op een rij, met de score en waar je geld verdient.',
-    premiumLine: '2 premium kansen beschikbaar',
+    premiumLine: '4 premium kansen beschikbaar',
     premiumCta: 'Bekijk abonnementen',
     all: 'Alle',
   },
   en: {
     title: 'Trend dashboard',
     intro: 'Every opportunity in one place, with its score and how you earn from it.',
-    premiumLine: '2 premium opportunities available',
+    premiumLine: '4 premium opportunities available',
     premiumCta: 'View plans',
     all: 'All',
   },
