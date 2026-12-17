@@ -67,6 +67,10 @@ export default function Home() {
   const muted = 'text-slate-500 dark:text-slate-400';
   const btn =
     'rounded-lg border border-slate-200 px-3 py-2 text-sm dark:border-slate-700';
+  const badgeGold =
+    'rounded border border-amber-500/60 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-700 dark:border-amber-400/60 dark:text-amber-300';
+  const badgeGreen =
+    'rounded bg-emerald-500 px-2 py-1 text-xs font-semibold text-white';
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
@@ -144,10 +148,10 @@ export default function Home() {
                   <span className={`text-xs uppercase tracking-wide ${muted}`}>
                     {tr.cat[lang]}
                   </span>
-                  {tr.exclusive && (
-                    <span className="rounded bg-emerald-500 px-2 py-1 text-xs font-semibold text-white">
-                      {nl ? 'Exclusief' : 'Exclusive'}
-                    </span>
+                  {tr.exclusive ? (
+                    <span className={badgeGold}>Pro</span>
+                  ) : (
+                    <span className={badgeGreen}>Free</span>
                   )}
                 </div>
                 <h3 className="mt-3 text-lg font-semibold">{tr.name[lang]}</h3>
