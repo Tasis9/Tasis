@@ -10,9 +10,11 @@ const ui = {
     title: 'Prijzen',
     intro: 'Free laat zien wat er gebeurt. Pro laat zien hoe je eraan verdient.',
     soon: 'Binnenkort beschikbaar',
+    start: 'Start gratis',
     vat: 'Prijzen zijn inclusief btw indien van toepassing.',
     whoFor: 'Voor wie',
     whatYouGet: 'Wat je krijgt',
+    popular: 'Meest gekozen',
     plans: [
       {
         name: 'Free',
@@ -69,9 +71,11 @@ const ui = {
     title: 'Pricing',
     intro: 'Free shows you what is happening. Pro shows you how to make money with it.',
     soon: 'Coming soon',
+    start: 'Start free',
     vat: 'Prices include VAT where applicable.',
     whoFor: 'Who it is for',
     whatYouGet: 'What you get',
+    popular: 'Most chosen',
     plans: [
       {
         name: 'Free',
@@ -136,26 +140,28 @@ export default function PricingPage() {
 
   const t = ui[lang];
   const muted = 'text-slate-500 dark:text-slate-400';
-  const base = 'rounded-xl border bg-white p-6 dark:bg-slate-900';
-  const normal = `${base} border-slate-200 dark:border-slate-700`;
-  const gold = `${base} border-amber-500/60 dark:border-amber-400/60`;
+  const normal =
+    'flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900';
+  const gold =
+    'relative flex flex-col rounded-2xl border-2 border-amber-500/70 bg-white p-6 shadow-2xl shadow-amber-500/10 md:-mt-4 md:mb-4 dark:bg-slate-900';
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-12">
-      <h1 className="text-3xl font-bold">{t.title}</h1>
+      <h1 className="text-3xl font-bold tracking-tight">{t.title}</h1>
       <p className={`mt-3 max-w-2xl ${muted}`}>{t.intro}</p>
 
-      <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
         {t.plans.map((p) => (
           <div key={p.name} className={p.gold ? gold : normal}>
-            <div className="flex items-center gap-2">
-              <h2 className="text-lg font-bold">{p.name}</h2>
-              {p.gold && (
-                <span className="rounded border border-amber-500/60 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-700 dark:border-amber-400/60 dark:text-amber-300">
-                  Premium
-                </span>
-              )}
-            </div>
+            {p.gold && (
+              <span className="absolute -top-3 left-6 rounded-full bg-amber-500 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
+                {t.popular}
+              </span>
+            )}
+
+            <h2 className={`text-lg font-bold ${p.gold ? 'text-amber-600 dark:text-amber-400' : ''}`}>
+              {p.name}
+            </h2>
 
             <p className="mt-4 text-3xl font-bold">
               {p.price}
@@ -164,10 +170,14 @@ export default function PricingPage() {
               </span>
             </p>
 
-            <p className={`mt-4 text-xs uppercase ${muted}`}>{t.whoFor}</p>
+            <p className={`mt-4 text-xs uppercase tracking-wide ${muted}`}>
+              {t.whoFor}
+            </p>
             <p className="mt-1 text-sm font-medium">{p.who}</p>
 
-            <p className={`mt-5 text-xs uppercase ${muted}`}>{t.whatYouGet}</p>
+            <p className={`mt-5 text-xs uppercase tracking-wide ${muted}`}>
+              {t.whatYouGet}
+            </p>
             <ul className="mt-2 space-y-2 text-sm">
               {p.what.map((w) => (
                 <li key={w} className="flex gap-2">
@@ -177,30 +187,32 @@ export default function PricingPage() {
               ))}
             </ul>
 
-            {p.name === 'Free' ? (
-              <Link
-                href="/trends"
-                className="mt-6 block rounded-lg bg-emerald-500 px-4 py-3 text-center font-semibold text-white"
-              >
-                {lang === 'nl' ? 'Begin gratis' : 'Start free'}
-              </Link>
-            ) : (
-              <button
-                disabled
-                className={`mt-6 w-full rounded-lg border px-4 py-3 font-semibold ${
-                  p.gold
-                    ? 'border-amber-500/60 text-amber-700 dark:border-amber-400/60 dark:text-amber-300'
-                    : 'border-slate-300 dark:border-slate-600'
-                }`}
-              >
-                {t.soon}
-              </button>
-            )}
+            <div className="mt-auto pt-6">
+              {p.name === 'Free' ? (
+                <Link
+                  href="/trends"
+                  className="block rounded-xl bg-emerald-500 px-4 py-3 text-center font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:bg-emerald-600"
+                >
+                  {t.start}
+                </Link>
+              ) : (
+                <button
+                  disabled
+                  className={`w-full rounded-xl border px-4 py-3 font-semibold ${
+                    p.gold
+                      ? 'border-amber-500/70 bg-amber-500/10 text-amber-700 dark:text-amber-300'
+                      : 'border-slate-300 dark:border-slate-600'
+                  }`}
+                >
+                  {t.soon}
+                </button>
+              )}
+            </div>
           </div>
         ))}
       </div>
 
-      <p className={`mt-8 text-sm ${muted}`}>{t.vat}</p>
+      <p className={`mt-10 text-sm ${muted}`}>{t.vat}</p>
     </main>
   );
 }
