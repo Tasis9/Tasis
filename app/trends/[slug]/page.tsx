@@ -6,12 +6,48 @@ import Link from 'next/link';
 
 type Lang = 'nl' | 'en';
 
+function scoreColor(score: number) {
+  if (score >= 75) return 'text-emerald-600 dark:text-emerald-400';
+  if (score >= 50) return 'text-amber-600 dark:text-amber-400';
+  return 'text-slate-500 dark:text-slate-400';
+}
+
+function scoreBar(score: number) {
+  if (score >= 75) return 'bg-emerald-500';
+  if (score >= 50) return 'bg-amber-500';
+  return 'bg-slate-400';
+}
+
+function phaseColor(phase: string) {
+  const p = phase.toLowerCase();
+  if (p.includes('vroege') || p.includes('early'))
+    return 'text-emerald-600 dark:text-emerald-400';
+  if (p.includes('groeiend') || p.includes('growing'))
+    return 'text-sky-600 dark:text-sky-400';
+  return 'text-slate-500 dark:text-slate-400';
+}
+
+const catColor: Record<string, string> = {
+  Creators: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
+  Technologie: 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
+  Technology: 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
+  'E-commerce': 'bg-violet-500/10 text-violet-700 dark:text-violet-300',
+};
+
 const trendData: Record<string, any> = {
   'gta-6-shorts': {
     score: 92,
     growth: '+148%',
     phase: { nl: 'Vroege groei', en: 'Early growth' },
-    name: { nl: 'GTA 6 Shorts-content', en: 'GTA 6 Shorts content' },
+    cat: 'Creators',
+    name: {
+      nl: 'Geld verdienen aan de GTA 6-hype',
+      en: 'Making money from the GTA 6 hype',
+    },
+    hook: {
+      nl: 'Shortskanaal vanaf nul opbouwen',
+      en: 'Building a Shorts channel from zero',
+    },
     summary: {
       nl: 'Korte videos over GTA 6 op YouTube Shorts, TikTok en Instagram Reels trekken massaal kijkers, terwijl het aanbod aan goede kanalen nog klein is.',
       en: 'Short videos about GTA 6 on YouTube Shorts, TikTok and Instagram Reels attract huge audiences, while the supply of good channels is still small.',
@@ -43,8 +79,10 @@ const trendData: Record<string, any> = {
           difficulty: 'Easy',
           time: 'Enkele weken',
           cost: 'EUR 0',
-          levels: 'EUR 0 - 200 in maand 1 | EUR 500 - 2.500 na 6 maanden | EUR 10.000+ met meerdere kanalen',
-          potential: 'Advertenties alleen: EUR 120 - 860 per maand bij 100K tot 1M abonnees. Sponsoring en eigen producten verdienen het meest.',
+          levels:
+            'EUR 0 - 200 in maand 1 | EUR 500 - 2.500 na 6 maanden | EUR 10.000+ met meerdere kanalen',
+          potential:
+            'Advertenties alleen: EUR 120 - 860 per maand bij 100K tot 1M abonnees. Sponsoring en eigen producten verdienen het meest.',
           tools: ['CapCut', 'YouTube Studio'],
           steps: [
             'Maak een kanaal met een duidelijke naam rond GTA 6.',
@@ -59,7 +97,8 @@ const trendData: Record<string, any> = {
           difficulty: 'Medium',
           time: 'Enkele weken',
           cost: 'EUR 20 - 50',
-          levels: 'EUR 100 - 500 in maand 1 | EUR 1.000 - 3.000 na 6 maanden | EUR 10.000+ bij meerdere niches',
+          levels:
+            'EUR 100 - 500 in maand 1 | EUR 1.000 - 3.000 na 6 maanden | EUR 10.000+ bij meerdere niches',
           potential: 'EUR 200 - 1.500 per maand bij een klein aanbod',
           tools: ['Gumroad', 'Canva', 'CapCut'],
           steps: [
@@ -76,8 +115,10 @@ const trendData: Record<string, any> = {
           difficulty: 'Easy',
           time: 'A few weeks',
           cost: 'EUR 0',
-          levels: 'EUR 0 - 200 in month 1 | EUR 500 - 2,500 after 6 months | EUR 10,000+ with multiple channels',
-          potential: 'Ads alone: EUR 120 - 860 per month at 100K to 1M subscribers. Sponsorship and own products earn the most.',
+          levels:
+            'EUR 0 - 200 in month 1 | EUR 500 - 2,500 after 6 months | EUR 10,000+ with multiple channels',
+          potential:
+            'Ads alone: EUR 120 - 860 per month at 100K to 1M subscribers. Sponsorship and own products earn the most.',
           tools: ['CapCut', 'YouTube Studio'],
           steps: [
             'Create a channel with a clear GTA 6 name.',
@@ -92,7 +133,8 @@ const trendData: Record<string, any> = {
           difficulty: 'Medium',
           time: 'A few weeks',
           cost: 'EUR 20 - 50',
-          levels: 'EUR 100 - 500 in month 1 | EUR 1,000 - 3,000 after 6 months | EUR 10,000+ across niches',
+          levels:
+            'EUR 100 - 500 in month 1 | EUR 1,000 - 3,000 after 6 months | EUR 10,000+ across niches',
           potential: 'EUR 200 - 1,500 per month with a small catalogue',
           tools: ['Gumroad', 'Canva', 'CapCut'],
           steps: [
@@ -185,12 +227,12 @@ export default function TrendDetail() {
 
   if (!trend) {
     return (
-      <div className="min-h-screen bg-slate-50 px-6 py-20 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-        <Link href="/" className="text-emerald-500 underline">
+      <main className="mx-auto max-w-4xl px-6 py-20">
+        <Link href="/trends" className="text-emerald-500 underline">
           Tasis
         </Link>
         <p className="mt-6">Trend niet gevonden / Trend not found.</p>
-      </div>
+      </main>
     );
   }
 
@@ -200,120 +242,166 @@ export default function TrendDetail() {
   const muted = 'text-slate-500 dark:text-slate-400';
   const badgeGold =
     'rounded border border-amber-500/60 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-700 dark:border-amber-400/60 dark:text-amber-300';
+  const catClass =
+    catColor[trend.cat] || 'bg-slate-500/10 text-slate-700 dark:text-slate-300';
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      <div className="mx-auto max-w-4xl px-6 py-10">
-        <Link href="/" className="text-sm text-emerald-500 underline">
-          {t.back}
-        </Link>
+    <main className="mx-auto max-w-4xl px-6 py-12">
+      <Link href="/trends" className="text-sm text-emerald-500 underline">
+        {t.back}
+      </Link>
 
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <h1 className="text-3xl font-bold">{trend.name[lang]}</h1>
-          <span className={badgeGold}>Pro</span>
-        </div>
-
-        <p className={`mt-4 text-lg ${muted}`}>{trend.summary[lang]}</p>
-
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          <div className={card}>
-            <p className={`text-xs uppercase ${muted}`}>{t.score}</p>
-            <p className="mt-1 text-3xl font-bold">{trend.score}/100</p>
-          </div>
-          <div className={card}>
-            <p className={`text-xs uppercase ${muted}`}>{t.growth}</p>
-            <p className="mt-1 text-3xl font-bold">{trend.growth}</p>
-          </div>
-          <div className={card}>
-            <p className={`text-xs uppercase ${muted}`}>{t.phase}</p>
-            <p className="mt-1 text-3xl font-bold">{trend.phase[lang]}</p>
-          </div>
-        </div>
-
-        <section className="mt-12">
-          <h2 className="text-xl font-bold">{t.why}</h2>
-          <ul className="mt-3 list-disc space-y-2 pl-6">
-            {trend.why[lang].map((w: string) => (
-              <li key={w}>{w}</li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="mt-10">
-          <h2 className="text-xl font-bold">{t.audience}</h2>
-          <p className="mt-3">{trend.audience[lang]}</p>
-        </section>
-
-        <section className="mt-12">
-          <h2 className="text-xl font-bold">{t.money}</h2>
-          <p className={`mt-2 text-sm ${muted}`}>{t.estimate}</p>
-
-          <div className="mt-4 rounded-xl border border-slate-200 bg-slate-100 p-4 dark:border-slate-700 dark:bg-slate-900/60">
-            <p className={`text-xs uppercase ${muted}`}>{t.moneyNote}</p>
-            <p className="mt-2 text-sm">{trend.moneyNote[lang]}</p>
-          </div>
-
-          <div className="mt-5 space-y-5">
-            {trend.money[lang].map((m: any) => (
-              <div key={m.model} className={card}>
-                <h3 className="text-lg font-semibold">{m.model}</h3>
-                <p className={`mt-3 text-xs uppercase ${muted}`}>{t.levels}</p>
-                <p className="mt-1 font-medium">{m.levels}</p>
-                <p className={`mt-3 text-xs uppercase ${muted}`}>{t.potential}</p>
-                <p className="mt-1 text-sm">{m.potential}</p>
-                <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-                  <div>
-                    <dt className={`text-xs uppercase ${muted}`}>{t.difficulty}</dt>
-                    <dd className="font-medium">{m.difficulty}</dd>
-                  </div>
-                  <div>
-                    <dt className={`text-xs uppercase ${muted}`}>{t.time}</dt>
-                    <dd className="font-medium">{m.time}</dd>
-                  </div>
-                  <div>
-                    <dt className={`text-xs uppercase ${muted}`}>{t.cost}</dt>
-                    <dd className="font-medium">{m.cost}</dd>
-                  </div>
-                  <div>
-                    <dt className={`text-xs uppercase ${muted}`}>{t.tools}</dt>
-                    <dd className="font-medium">{m.tools.join(', ')}</dd>
-                  </div>
-                </dl>
-                <p className={`mt-4 text-xs uppercase ${muted}`}>{t.steps}</p>
-                <ol className="mt-2 list-decimal space-y-1 pl-6 text-sm">
-                  {m.steps.map((s: string) => (
-                    <li key={s}>{s}</li>
-                  ))}
-                </ol>
-                {sources[m.source] && (
-                  <p className={`mt-4 text-xs ${muted}`}>
-                    {t.source}:{' '}
-                    <a
-                      className="text-emerald-600 underline dark:text-emerald-400"
-                      href={sources[m.source].url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {sources[m.source].label}
-                    </a>
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="mt-12">
-          <h2 className="text-xl font-bold">{t.risks}</h2>
-          <ul className="mt-3 list-disc space-y-2 pl-6">
-            {trend.risks[lang].map((r: string) => (
-              <li key={r}>{r}</li>
-            ))}
-          </ul>
-        </section>
-
-        <p className={`mt-12 text-sm ${muted}`}>{t.demo}</p>
+      <div className={`mt-5 inline-block rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${catClass}`}>
+        {trend.cat}
       </div>
-    </div>
+
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <h1 className="text-3xl font-bold leading-tight md:text-4xl">
+          {trend.name[lang]}
+        </h1>
+        <span className={badgeGold}>Pro</span>
+      </div>
+
+      <p className="mt-3 text-lg font-semibold text-emerald-700 dark:text-emerald-400">
+        {trend.hook[lang]}
+      </p>
+
+      <p className={`mt-4 text-lg ${muted}`}>{trend.summary[lang]}</p>
+
+      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        <div className={card}>
+          <p className={`text-xs uppercase ${muted}`}>{t.score}</p>
+          <p className={`mt-1 text-4xl font-bold ${scoreColor(trend.score)}`}>
+            {trend.score}
+            <span className={`ml-1 text-lg font-normal ${muted}`}>/100</span>
+          </p>
+          <div className="mt-3 h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700">
+            <div
+              className={`h-1.5 rounded-full ${scoreBar(trend.score)}`}
+              style={{ width: `${trend.score}%` }}
+            />
+          </div>
+        </div>
+
+        <div className={card}>
+          <p className={`text-xs uppercase ${muted}`}>{t.growth}</p>
+          <p className="mt-1 text-4xl font-bold text-emerald-600 dark:text-emerald-400">
+            {trend.growth}
+          </p>
+          <p className={`mt-3 text-xs ${muted}`}>
+            {lang === 'nl' ? 'in acht weken' : 'over eight weeks'}
+          </p>
+        </div>
+
+        <div className={card}>
+          <p className={`text-xs uppercase ${muted}`}>{t.phase}</p>
+          <p className={`mt-1 text-2xl font-bold ${phaseColor(trend.phase.en)}`}>
+            {trend.phase[lang]}
+          </p>
+        </div>
+      </div>
+
+      <section className="mt-12">
+        <h2 className="text-xl font-bold">{t.why}</h2>
+        <ul className="mt-3 space-y-2">
+          {trend.why[lang].map((w: string) => (
+            <li key={w} className="flex gap-3">
+              <span className="text-emerald-500">&#10003;</span>
+              <span>{w}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="text-xl font-bold">{t.audience}</h2>
+        <p className="mt-3">{trend.audience[lang]}</p>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="text-xl font-bold">{t.money}</h2>
+        <p className={`mt-2 text-sm ${muted}`}>{t.estimate}</p>
+
+        <div className="mt-4 rounded-xl border border-emerald-500/40 bg-emerald-500/5 p-4">
+          <p className="text-xs font-semibold uppercase text-emerald-700 dark:text-emerald-300">
+            {t.moneyNote}
+          </p>
+          <p className="mt-2 text-sm">{trend.moneyNote[lang]}</p>
+        </div>
+
+        <div className="mt-5 space-y-5">
+          {trend.money[lang].map((m: any) => (
+            <div key={m.model} className={card}>
+              <h3 className="text-lg font-semibold">{m.model}</h3>
+
+              <p className={`mt-4 text-xs uppercase ${muted}`}>{t.levels}</p>
+              <p className="mt-1 font-medium">{m.levels}</p>
+
+              <p className={`mt-3 text-xs uppercase ${muted}`}>{t.potential}</p>
+              <p className="mt-1 text-sm">{m.potential}</p>
+
+              <dl className="mt-5 grid gap-3 sm:grid-cols-2">
+                <div>
+                  <dt className={`text-xs uppercase ${muted}`}>{t.difficulty}</dt>
+                  <dd className="font-medium">{m.difficulty}</dd>
+                </div>
+                <div>
+                  <dt className={`text-xs uppercase ${muted}`}>{t.time}</dt>
+                  <dd className="font-medium">{m.time}</dd>
+                </div>
+                <div>
+                  <dt className={`text-xs uppercase ${muted}`}>{t.cost}</dt>
+                  <dd className="font-medium">{m.cost}</dd>
+                </div>
+                <div>
+                  <dt className={`text-xs uppercase ${muted}`}>{t.tools}</dt>
+                  <dd className="font-medium">{m.tools.join(', ')}</dd>
+                </div>
+              </dl>
+
+              <p className={`mt-5 text-xs uppercase ${muted}`}>{t.steps}</p>
+              <ol className="mt-2 space-y-2 text-sm">
+                {m.steps.map((s: string, i: number) => (
+                  <li key={s} className="flex gap-3">
+                    <span className="flex h-5 w-5 flex-none items-center justify-center rounded-full bg-emerald-500/15 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                      {i + 1}
+                    </span>
+                    <span>{s}</span>
+                  </li>
+                ))}
+              </ol>
+
+              {sources[m.source] && (
+                <p className={`mt-4 text-xs ${muted}`}>
+                  {t.source}:{' '}
+                  <a
+                    className="text-emerald-600 underline dark:text-emerald-400"
+                    href={sources[m.source].url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {sources[m.source].label}
+                  </a>
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="text-xl font-bold">{t.risks}</h2>
+        <ul className="mt-3 space-y-2">
+          {trend.risks[lang].map((r: string) => (
+            <li key={r} className="flex gap-3">
+              <span className="text-amber-500">&#9888;</span>
+              <span>{r}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <p className={`mt-12 text-sm ${muted}`}>{t.demo}</p>
+    </main>
   );
 }
