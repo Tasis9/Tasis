@@ -15,6 +15,8 @@ export default function SiteFooter() {
 
   const nl = lang === 'nl';
   const muted = 'text-slate-500 dark:text-slate-400';
+  const link =
+    'text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400';
 
   const pages = [
     { href: '/trends', label: 'Trends' },
@@ -45,14 +47,13 @@ export default function SiteFooter() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide">Paginas</p>
+            <p className="text-xs font-semibold uppercase tracking-wide">
+              {nl ? 'Paginas' : 'Pages'}
+            </p>
             <ul className="mt-3 space-y-2 text-sm">
               {pages.map((p) => (
                 <li key={p.href}>
-                  <Link
-                    href={p.href}
-                    className="text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400"
-                  >
+                  <Link href={p.href} className={link}>
                     {p.label}
                   </Link>
                 </li>
@@ -66,29 +67,42 @@ export default function SiteFooter() {
             </p>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
-                <a
-                  href="mailto:info@tasis.eu"
-                  className="text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400"
-                >
+                <a href="mailto:info@tasis.eu" className={link}>
                   info@tasis.eu
                 </a>
               </li>
-              <li className={`${muted}`}>{nl ? 'Privacyverklaring' : 'Privacy policy'}</li>
-              <li className={`${muted}`}>{nl ? 'Algemene voorwaarden' : 'Terms of service'}</li>
+              <li>
+                <Link href="/privacy" className={link}>
+                  {nl ? 'Privacyverklaring' : 'Privacy policy'}
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className={link}>
+                  {nl ? 'Algemene voorwaarden' : 'Terms of service'}
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
 
-        <div className={`mt-10 border-t border-slate-200 pt-6 text-xs dark:border-slate-800 ${muted}`}>
+        <div
+          className={`mt-10 border-t border-slate-200 pt-6 text-xs dark:border-slate-800 ${muted}`}
+        >
           <p>
             {nl
               ? 'Alle getoonde cijfers zijn demodata en schattingen, bedoeld om richting te geven en niet als garantie op inkomsten.'
               : 'All figures shown are demo data and estimates, meant to give direction and not as a guarantee of income.'}
           </p>
           <p className="mt-2">
-            &copy; {new Date().getFullYear()} Tasis Europe. {nl ? 'Alle rechten voorbehouden.' : 'All rights reserved.'}
+            &copy; {new Date().getFullYear()} Tasis Europe.{' '}
+            {nl ? 'Alle rechten voorbehouden.' : 'All rights reserved.'}
           </p>
         </div>
+      </div>
+    </footer>
+  );
+}
+
       </div>
     </footer>
   );
