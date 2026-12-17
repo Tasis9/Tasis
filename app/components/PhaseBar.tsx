@@ -4,7 +4,7 @@ type Props = {
   nl?: boolean;
 };
 
-const steps = {
+const labels = {
   nl: ['Ontstaan', 'Vroege groei', 'Groeiend', 'Verzadigd'],
   en: ['Emerging', 'Early growth', 'Growing', 'Saturated'],
 };
@@ -13,9 +13,9 @@ const order = ['emerging', 'early', 'growing', 'saturated'] as const;
 
 export default function PhaseBar({ phase, momentum, nl = false }: Props) {
   const idx = order.indexOf(phase);
-  const labels = nl ? steps.nl : steps.en;
+  const steps = nl ? labels.nl : labels.en;
 
-  const fillColor =
+  const fill =
     idx === 0
       ? 'bg-sky-500'
       : idx === 1
@@ -24,7 +24,7 @@ export default function PhaseBar({ phase, momentum, nl = false }: Props) {
       ? 'bg-emerald-600'
       : 'bg-amber-500';
 
-  const textColor =
+  const text =
     idx === 0
       ? 'text-sky-600 dark:text-sky-400'
       : idx === 1
@@ -41,37 +41,30 @@ export default function PhaseBar({ phase, momentum, nl = false }: Props) {
         <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
           {nl ? 'Fase in de markt' : 'Market phase'}
         </p>
-        <p className={`text-sm font-bold ${textColor}`}>{labels[idx]}</p>
+        <p className={`text-sm font-bold ${text}`}>{steps[idx]}</p>
       </div>
 
-      <div className="relative mt-4">
-        <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
-          <div
-            className={`h-2.5 rounded-full ${fillColor}`}
-            style={{ width: `${width}%` }}
-          />
-        </div>
+      <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
+        <div className={`h-2.5 rounded-full ${fill}`} style={{ width: `${width}%` }} />
+      </div>
 
-        <div className="mt-3 flex justify-between">
-          {labels.map((label, i) => (
-            <span
-              key={label}
-              className={
-                i === idx
-                  ? 'text-xs font-semibold ' + textColor
-                  : 'text-xs text-slate-500 dark:text-slate-400'
-              }
-            >
-              {label}
-            </span>
-          ))}
-        </div>
+      <div className="mt-3 flex justify-between gap-2">
+        {steps.map((s, i) => (
+          <span
+            key={s}
+            className={
+              i === idx
+                ? `text-xs font-semibold ${text}`
+                : 'text-xs text-slate-500 dark:text-slate-400'
+            }
+          >
+            {s}
+          </span>
+        ))}
       </div>
 
       {momentum && (
-        <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">
-          {momentum}
-        </p>
+        <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">{momentum}</p>
       )}
     </div>
   );
