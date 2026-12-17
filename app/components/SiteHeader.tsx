@@ -3,21 +3,14 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import Logo from './Logo';
 
 type Lang = 'nl' | 'en';
 type Theme = 'light' | 'dark';
 
 function SunIcon() {
   return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-    >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
       <circle cx="12" cy="12" r="4" />
       <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
     </svg>
@@ -26,16 +19,7 @@ function SunIcon() {
 
 function MoonIcon() {
   return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
     </svg>
   );
@@ -82,17 +66,20 @@ export default function SiteHeader() {
   ];
 
   return (
-    <header className="border-b border-slate-200 dark:border-slate-800">
+    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/85 backdrop-blur dark:border-slate-800 dark:bg-slate-950/85">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-4">
-        <Link href="/" className="flex flex-col leading-tight">
-          <span className="text-xl font-bold">
-            Tasis{' '}
-            <span className="font-light text-sky-600 dark:text-sky-400">
-              Europe
+        <Link href="/" className="flex items-center gap-3">
+          <Logo size={32} />
+          <span className="flex flex-col leading-tight">
+            <span className="text-lg font-bold tracking-tight">
+              Tasis{' '}
+              <span className="font-light text-sky-600 dark:text-sky-400">
+                Europe
+              </span>
             </span>
-          </span>
-          <span className={`text-xs ${muted}`}>
-            {nl ? 'Zie wat morgen groeit.' : 'See what grows tomorrow.'}
+            <span className={`text-xs ${muted}`}>
+              {nl ? 'Zie wat morgen groeit.' : 'See what grows tomorrow.'}
+            </span>
           </span>
         </Link>
 
@@ -126,15 +113,6 @@ export default function SiteHeader() {
           <button
             type="button"
             aria-label={theme === 'dark' ? 'Light mode' : 'Dark mode'}
-            title={
-              theme === 'dark'
-                ? nl
-                  ? 'Lichte modus'
-                  : 'Light mode'
-                : nl
-                ? 'Donkere modus'
-                : 'Dark mode'
-            }
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
             className={
               theme === 'dark'
