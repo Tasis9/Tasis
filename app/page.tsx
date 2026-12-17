@@ -17,7 +17,7 @@ function scoreBar(score: number) {
   return 'bg-slate-400';
 }
 
-const catColor: Record<string, string> = {
+const catLabel: Record<string, string> = {
   Creators: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
   Technologie: 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
   'E-commerce': 'bg-violet-500/10 text-violet-700 dark:text-violet-300',
@@ -135,7 +135,7 @@ export default function Home() {
               <div className="flex items-center justify-between">
                 <span
                   className={`rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${
-                    catColor[tr.cat.nl] || 'bg-slate-500/10'
+                    catLabel[tr.cat.nl] || 'bg-slate-500/10'
                   }`}
                 >
                   {tr.cat[lang]}
