@@ -17,10 +17,19 @@ function scoreBar(score: number) {
   return 'bg-slate-400';
 }
 
-const catColor: Record<string, string> = {
+const catLabel: Record<string, string> = {
   Creators: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
   Technologie: 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
   'E-commerce': 'bg-violet-500/10 text-violet-700 dark:text-violet-300',
+};
+
+const catChip: Record<string, string> = {
+  Creators:
+    'rounded-full border border-emerald-500/60 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300',
+  Technologie:
+    'rounded-full border border-sky-500/60 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-700 dark:text-sky-300',
+  'E-commerce':
+    'rounded-full border border-violet-500/60 bg-violet-500/10 px-3 py-1 text-xs font-semibold text-violet-700 dark:text-violet-300',
 };
 
 const trends = [
@@ -105,8 +114,8 @@ export default function TrendsPage() {
   const muted = 'text-slate-500 dark:text-slate-400';
   const card =
     'group flex flex-col rounded-xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:hover:border-emerald-500';
-  const chip =
-    'rounded-full border border-slate-300 px-3 py-1 text-xs dark:border-slate-600';
+  const chipIdle =
+    'rounded-full border border-slate-300 px-3 py-1 text-xs text-slate-600 dark:border-slate-600 dark:text-slate-300';
   const chipActive =
     'rounded-full border border-emerald-500 bg-emerald-500 px-3 py-1 text-xs font-semibold text-white';
   const badgeGold =
@@ -133,15 +142,20 @@ export default function TrendsPage() {
       </Link>
 
       <div className="mt-8 flex flex-wrap gap-2">
-        {cats.map((c) => (
-          <button
-            key={c}
-            onClick={() => setFilter(c)}
-            className={filter === c ? chipActive : chip}
-          >
-            {c === 'all' ? t.all : c}
-          </button>
-        ))}
+        {cats.map((c) => {
+          const active = filter === c;
+          const colored = catChip[c];
+          const className = active
+            ? c === 'all'
+              ? chipActive
+              : `${colored} ring-2 ring-offset-2 ring-offset-white dark:ring-offset-slate-950`
+            : colored || chipIdle;
+          return (
+            <button key={c} onClick={() => setFilter(c)} className={className}>
+              {c === 'all' ? t.all : c}
+            </button>
+          );
+        })}
       </div>
 
       <div className="mt-6 grid gap-5 md:grid-cols-3">
@@ -150,7 +164,7 @@ export default function TrendsPage() {
             <div className="flex items-center justify-between">
               <span
                 className={`rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${
-                  catColor[tr.cat.nl] || 'bg-slate-500/10'
+                  catLabel[tr.cat.nl] || 'bg-slate-500/10'
                 }`}
               >
                 {tr.cat[lang]}
