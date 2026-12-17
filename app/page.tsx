@@ -8,26 +8,50 @@ type Lang = 'nl' | 'en';
 const trends = [
   {
     slug: 'gta-6-shorts',
-    name: { nl: 'GTA 6 Shorts-content', en: 'GTA 6 Shorts content' },
+    name: {
+      nl: 'Geld verdienen aan de GTA 6-hype',
+      en: 'Making money from the GTA 6 hype',
+    },
     cat: { nl: 'Creators', en: 'Creators' },
     score: 92,
     growth: '+148%',
+    phase: { nl: 'Vroege groei', en: 'Early growth' },
+    hook: {
+      nl: 'Shortskanaal vanaf nul opbouwen',
+      en: 'Building a Shorts channel from zero',
+    },
     exclusive: true,
   },
   {
     slug: 'ai-video-social',
-    name: { nl: 'AI-video voor social media', en: 'AI video for social media' },
+    name: {
+      nl: 'AI-video als dienst aan bedrijven',
+      en: 'AI video as a service for businesses',
+    },
     cat: { nl: 'Technologie', en: 'Technology' },
     score: 88,
     growth: '+121%',
+    phase: { nl: 'Groeiend', en: 'Growing' },
+    hook: {
+      nl: 'EUR 200 tot 400 per video',
+      en: 'EUR 200 to 400 per video',
+    },
     exclusive: true,
   },
   {
     slug: 'refurbished',
-    name: { nl: 'Refurbished elektronica', en: 'Refurbished electronics' },
+    name: {
+      nl: 'Refurbished toestellen doorverkopen',
+      en: 'Reselling refurbished devices',
+    },
     cat: { nl: 'E-commerce', en: 'E-commerce' },
     score: 79,
     growth: '+42%',
+    phase: { nl: 'Bekend', en: 'Known' },
+    hook: {
+      nl: 'Brutomarge rond 38 procent',
+      en: 'Gross margin around 38 percent',
+    },
     exclusive: false,
   },
 ];
@@ -41,9 +65,9 @@ export default function Home() {
   }, []);
 
   const nl = lang === 'nl';
-  const card =
-    'block rounded-xl border border-slate-200 bg-white p-6 hover:border-emerald-500 dark:border-slate-700 dark:bg-slate-900';
   const muted = 'text-slate-500 dark:text-slate-400';
+  const card =
+    'group flex flex-col rounded-xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:hover:border-emerald-500';
   const badgeGold =
     'rounded border border-amber-500/60 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-700 dark:border-amber-400/60 dark:text-amber-300';
   const badgeGreen =
@@ -83,7 +107,7 @@ export default function Home() {
         </p>
       </section>
 
-      <section id="trends" className="mt-16">
+      <section className="mt-16">
         <h2 className="text-2xl font-bold">
           {nl ? 'Trending deze week' : 'Trending this week'}
         </h2>
@@ -100,9 +124,40 @@ export default function Home() {
                   <span className={badgeGreen}>Free</span>
                 )}
               </div>
-              <h3 className="mt-3 text-lg font-semibold">{tr.name[lang]}</h3>
-              <p className="mt-2 text-3xl font-bold">{tr.score}</p>
-              <p className={`text-sm ${muted}`}>{tr.growth}</p>
+
+              <h3 className="mt-4 text-lg font-semibold leading-snug">
+                {tr.name[lang]}
+              </h3>
+
+              <p className="mt-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+                {tr.hook[lang]}
+              </p>
+
+              <div className="mt-5 flex items-center justify-between text-sm">
+                <span className={muted}>
+                  {nl ? 'Score' : 'Score'}{' '}
+                  <span className="font-semibold text-slate-900 dark:text-slate-100">
+                    {tr.score}
+                  </span>
+                </span>
+                <span className="rounded-full bg-emerald-500/10 px-2 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+                  {tr.growth}
+                </span>
+              </div>
+
+              <div className="mt-2 h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700">
+                <div
+                  className="h-1.5 rounded-full bg-emerald-500"
+                  style={{ width: `${tr.score}%` }}
+                />
+              </div>
+
+              <div className={`mt-5 flex items-center justify-between text-xs ${muted}`}>
+                <span>{tr.phase[lang]}</span>
+                <span className="font-semibold text-emerald-600 opacity-0 transition group-hover:opacity-100 dark:text-emerald-400">
+                  {nl ? 'Bekijk kans' : 'View opportunity'} &rarr;
+                </span>
+              </div>
             </Link>
           ))}
         </div>
