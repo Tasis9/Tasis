@@ -159,12 +159,278 @@ const trendData: Record<string, any> = {
       ],
     },
   },
+  'ai-video-verkopen': {
+    score: 88,
+    growth: '+121%',
+    phase: { nl: 'Groeiend', en: 'Growing' },
+    cat: 'Technologie',
+    name: {
+      nl: 'AI-videos verkopen aan lokale bedrijven',
+      en: 'Selling AI videos to local businesses',
+    },
+    hook: {
+      nl: 'EUR 200 tot 400 per video',
+      en: 'EUR 200 to 400 per video',
+    },
+    summary: {
+      nl: 'Bedrijven willen dagelijks korte videos, maar hebben geen editor. Met AI-tools maak je die in minuten en verkoop je ze per stuk of als maandpakket.',
+      en: 'Businesses want daily short videos but have no editor. With AI tools you make them in minutes and sell them per video or as a monthly pack.',
+    },
+    why: {
+      nl: [
+        'AI-videotools worden snel goedkoper en makkelijker.',
+        'Platforms belonen dagelijkse, korte content.',
+        'Het tekort aan betaalbare editors blijft groot.',
+      ],
+      en: [
+        'AI video tools are getting cheaper and easier fast.',
+        'Platforms reward daily, short-form content.',
+        'The shortage of affordable editors remains large.',
+      ],
+    },
+    audience: {
+      nl: 'Horeca, kapsalons, sportscholen en webshops zonder videoteam.',
+      en: 'Restaurants, hair salons, gyms and webshops without a video team.',
+    },
+    moneyNote: {
+      nl: 'Dit is de sterkste kans van de drie. Bedrijven betalen per video, niet per maand, en de productiekosten met AI zijn laag. Een studio vraagt 200 tot 400 euro per video en 250 tot 1.190 euro per maand voor een contentpakket. Grotere bureaus rekenen 4.000 tot 21.500 euro per maand.',
+      en: 'This is the strongest of the three. Businesses pay per video, not per month, and AI keeps production costs low. A studio charges EUR 200 to 400 per video and EUR 250 to 1,190 per month for a content pack. Larger agencies charge EUR 4,000 to 21,500 per month.',
+    },
+    money: {
+      nl: [
+        {
+          model: 'AI-video als dienst voor lokale bedrijven',
+          difficulty: 'Medium',
+          time: 'Enkele weken',
+          cost: 'EUR 30 - 100 per maand',
+          levels:
+            'EUR 200 - 800 in maand 1 | EUR 2.000 - 5.000 na 6 maanden | EUR 10.000+ met vijf vaste klanten',
+          potential:
+            'Per video EUR 200 - 400. Maandretainer EUR 250 - 1.190. Grotere bureaus: EUR 4.000 - 21.500 per maand.',
+          tools: ['HeyGen', 'CapCut', 'Canva'],
+          steps: [
+            'Kies een type bedrijf, bijvoorbeeld horeca of kapsalons.',
+            'Maak drie voorbeeldvideos zonder dat iemand erom vroeg.',
+            'Bied een maandpakket aan van twaalf videos.',
+            'Lever hetzelfde format aan meerdere klanten.',
+          ],
+          source: 'spain_ai_2026',
+        },
+        {
+          model: 'Eigen contentkanaal met AI-video',
+          difficulty: 'Easy',
+          time: 'Enkele weken',
+          cost: 'EUR 0 - 30',
+          levels:
+            'EUR 0 - 150 in maand 1 | EUR 300 - 1.500 na 6 maanden | EUR 5.000+ bij sponsoring',
+          potential:
+            'Advertentie-inkomsten alleen zijn laag. Sponsoring en eigen producten verdienen het meest.',
+          tools: ['CapCut', 'ElevenLabs'],
+          steps: [
+            'Kies een niche waarin je zelf iets weet.',
+            'Publiceer dagelijks een video van 30 seconden.',
+            'Herhaal de formats die het beste werken.',
+            'Verdien via advertenties en affiliate.',
+          ],
+          source: 'air_media_shorts_2026',
+        },
+      ],
+      en: [
+        {
+          model: 'AI video as a service for local businesses',
+          difficulty: 'Medium',
+          time: 'A few weeks',
+          cost: 'EUR 30 - 100 per month',
+          levels:
+            'EUR 200 - 800 in month 1 | EUR 2,000 - 5,000 after 6 months | EUR 10,000+ with five regular clients',
+          potential:
+            'Per video EUR 200 - 400. Monthly retainer EUR 250 - 1,190. Larger agencies: EUR 4,000 - 21,500 per month.',
+          tools: ['HeyGen', 'CapCut', 'Canva'],
+          steps: [
+            'Pick one business type, such as restaurants or hair salons.',
+            'Create three sample videos nobody asked for.',
+            'Offer a monthly pack of twelve videos.',
+            'Deliver the same format to multiple clients.',
+          ],
+          source: 'spain_ai_2026',
+        },
+        {
+          model: 'Your own content channel with AI video',
+          difficulty: 'Easy',
+          time: 'A few weeks',
+          cost: 'EUR 0 - 30',
+          levels:
+            'EUR 0 - 150 in month 1 | EUR 300 - 1,500 after 6 months | EUR 5,000+ with sponsorship',
+          potential:
+            'Ad revenue alone is low. Sponsorship and own products earn the most.',
+          tools: ['CapCut', 'ElevenLabs'],
+          steps: [
+            'Pick a niche you already know something about.',
+            'Publish one 30-second video daily.',
+            'Repeat the formats that perform best.',
+            'Earn through ads and affiliate.',
+          ],
+          source: 'air_media_shorts_2026',
+        },
+      ],
+    },
+    risks: {
+      nl: [
+        'Veel aanbod met dezelfde tools, dus prijsdruk.',
+        'Platforms kunnen AI-content minder bereik geven.',
+        'Kwaliteit valt op als je niets aanpast.',
+      ],
+      en: [
+        'Lots of supply with the same tools, so price pressure.',
+        'Platforms may reduce reach for AI content.',
+        'Quality shows if you do not add your own touch.',
+      ],
+    },
+  },
+  'refurbished-inkopen': {
+    score: 79,
+    growth: '+42%',
+    phase: { nl: 'Bekend', en: 'Known' },
+    cat: 'E-commerce',
+    name: {
+      nl: 'Refurbished toestellen inkopen en doorverkopen',
+      en: 'Buying and reselling refurbished devices',
+    },
+    hook: {
+      nl: 'Brutomarge rond 38 procent',
+      en: 'Gross margin around 38 percent',
+    },
+    summary: {
+      nl: 'Gecertificeerde marktplaatsen voor refurbished elektronica groeien, omdat kopers premium kwaliteit willen tegen een lagere prijs en minder afval.',
+      en: 'Certified refurbished electronics marketplaces are growing, as buyers want premium quality at a lower price with less waste.',
+    },
+    why: {
+      nl: [
+        'Prijzen van nieuwe toestellen blijven hoog en stijgen door duurdere geheugenchips.',
+        'Duurzaamheid wordt een aankoopargument.',
+        'Garantie en keuring maken tweedehands betrouwbaar.',
+      ],
+      en: [
+        'Prices of new devices stay high and rise with more expensive memory chips.',
+        'Sustainability becomes a buying argument.',
+        'Warranty and grading make second-hand reliable.',
+      ],
+    },
+    audience: {
+      nl: 'Prijsbewuste kopers, studenten, en bedrijven die apparatuur inkopen.',
+      en: 'Price-conscious buyers, students, and businesses buying equipment.',
+    },
+    moneyNote: {
+      nl: 'De markt groeit hard: de verkoop van refurbished smartphones steeg 38 procent in 2025, en in het eerste kwartaal van 2026 nog eens 39,4 procent. Tegelijk daalde de verkoop van nieuwe toestellen. De gemiddelde inruilprijs van een smartphone in Europa is 189 euro, en 54 procent van de verkopen zit tussen 200 en 400 euro.',
+      en: 'The market is growing fast: refurbished smartphone sales rose 38% in 2025 and another 39.4% in the first quarter of 2026, while new device sales fell. The average trade-in price of a smartphone in Europe is EUR 189, and 54% of sales sit between EUR 200 and 400.',
+    },
+    money: {
+      nl: [
+        {
+          model: 'Inkopen en doorverkopen per categorie',
+          difficulty: 'Medium',
+          time: 'Enkele weken',
+          cost: 'EUR 200 - 500',
+          levels:
+            'EUR 100 - 400 in maand 1 | EUR 800 - 2.500 na 6 maanden | EUR 10.000+ met eigen voorraad en team',
+          potential:
+            'Brutomarge op refurbished ligt rond 38,8 procent, en gereviseerde telefoons halen meer dan twee keer de marge van nieuwe.',
+          tools: ['Marktplaats', 'Back Market', 'eBay'],
+          steps: [
+            'Kies een categorie, bijvoorbeeld laptops of telefoons.',
+            'Koop in met garantie en test elk toestel.',
+            'Maak duidelijke fotos en een eerlijke staatomschrijving.',
+            'Verkoop met eigen garantie van drie maanden.',
+          ],
+          source: 'inside_retail_2026',
+        },
+        {
+          model: 'Contentplatform over refurbished kopen',
+          difficulty: 'Easy',
+          time: 'Enkele weken',
+          cost: 'EUR 0 - 50',
+          levels:
+            'EUR 0 - 150 in maand 1 | EUR 300 - 1.200 na 6 maanden | EUR 5.000+ met sponsoring',
+          potential:
+            'Vergelijkingscontent trekt kopers die al willen kopen, dus affiliate levert hier meer op dan advertenties.',
+          tools: ['YouTube', 'CapCut'],
+          steps: [
+            'Maak videos waarin je toestellen test en vergelijkt.',
+            'Vergelijk nieuw versus refurbished met echte prijzen.',
+            'Verwijs naar aanbieders via affiliate.',
+          ],
+          source: 'niq_2026',
+        },
+      ],
+      en: [
+        {
+          model: 'Buy and resell within one category',
+          difficulty: 'Medium',
+          time: 'A few weeks',
+          cost: 'EUR 200 - 500',
+          levels:
+            'EUR 100 - 400 in month 1 | EUR 800 - 2,500 after 6 months | EUR 10,000+ with own stock and a team',
+          potential:
+            'Gross margin on refurbished sits around 38.8%, and refurbished phones earn more than twice the margin of new ones.',
+          tools: ['Marktplaats', 'Back Market', 'eBay'],
+          steps: [
+            'Pick one category, such as laptops or phones.',
+            'Source with warranty and test every device.',
+            'Take clear photos and describe condition honestly.',
+            'Sell with your own three-month warranty.',
+          ],
+          source: 'inside_retail_2026',
+        },
+        {
+          model: 'Content platform about buying refurbished',
+          difficulty: 'Easy',
+          time: 'A few weeks',
+          cost: 'EUR 0 - 50',
+          levels:
+            'EUR 0 - 150 in month 1 | EUR 300 - 1,200 after 6 months | EUR 5,000+ with sponsorship',
+          potential:
+            'Comparison content attracts buyers who are already shopping, so affiliate pays better than ads here.',
+          tools: ['YouTube', 'CapCut'],
+          steps: [
+            'Create videos testing and comparing devices.',
+            'Compare new versus refurbished with real prices.',
+            'Refer to sellers through affiliate links.',
+          ],
+          source: 'niq_2026',
+        },
+      ],
+    },
+    risks: {
+      nl: [
+        'Defecte toestellen zorgen voor kosten en klachten.',
+        'Concurrentie van grote platforms met lagere prijzen.',
+        'Regels rond garantie vragen administratie.',
+      ],
+      en: [
+        'Faulty devices create costs and complaints.',
+        'Competition from large platforms with lower prices.',
+        'Warranty terms require administration.',
+      ],
+    },
+  },
 };
 
 const sources: Record<string, { label: string; url: string }> = {
   air_media_shorts_2026: {
     label: 'AIR Media-Tech, 274 kanalen (2026)',
     url: 'https://milx.app/en/cases/how-much-do-youtube-shorts-pay-to-successful-creators',
+  },
+  spain_ai_2026: {
+    label: 'SpainAI prijsmonitor, 30 bureaus (dec 2026)',
+    url: 'https://www.spainai.studio/observatorio-precios-video-ia',
+  },
+  inside_retail_2026: {
+    label: 'Inside Retail: Harris Technology, 38,8% marge (2026)',
+    url: 'https://insideretail.com.au/business/financial/harris-technology-continues-re-commerce-revolution-202609',
+  },
+  niq_2026: {
+    label: 'NIQ: refurbished marktcijfers 2025-2026',
+    url: 'https://nielseniq.com/global/de/news-center/2026/besser-als-neu-refurbished-produkte-gewinnen-spurbar-an-marktanteil',
   },
 };
 
@@ -244,6 +510,7 @@ export default function TrendDetail() {
     'rounded border border-amber-500/60 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-700 dark:border-amber-400/60 dark:text-amber-300';
   const catClass =
     catColor[trend.cat] || 'bg-slate-500/10 text-slate-700 dark:text-slate-300';
+  const isFree = trend.cat === 'E-commerce';
 
   return (
     <main className="mx-auto max-w-4xl px-6 py-12">
@@ -251,7 +518,9 @@ export default function TrendDetail() {
         {t.back}
       </Link>
 
-      <div className={`mt-5 inline-block rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${catClass}`}>
+      <div
+        className={`mt-5 inline-block rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${catClass}`}
+      >
         {trend.cat}
       </div>
 
@@ -259,7 +528,13 @@ export default function TrendDetail() {
         <h1 className="text-3xl font-bold leading-tight md:text-4xl">
           {trend.name[lang]}
         </h1>
-        <span className={badgeGold}>Pro</span>
+        {isFree ? (
+          <span className="rounded bg-emerald-500 px-2 py-1 text-xs font-semibold text-white">
+            Free
+          </span>
+        ) : (
+          <span className={badgeGold}>Pro</span>
+        )}
       </div>
 
       <p className="mt-3 text-lg font-semibold text-emerald-700 dark:text-emerald-400">
