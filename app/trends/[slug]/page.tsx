@@ -14,6 +14,17 @@ function scoreColor(score: number) {
 }
 
 function scoreBar(score: number) {
+  function phaseColor(phase: string) {
+  const p = phase.toLowerCase();
+  if (p.includes('vroege') || p.includes('early'))
+    return 'text-emerald-600 dark:text-emerald-400';
+  if (p.includes('groeiend') || p.includes('growing'))
+    return 'text-sky-600 dark:text-sky-400';
+  if (p.includes('verzadigd') || p.includes('saturated'))
+    return 'text-amber-600 dark:text-amber-400';
+  return 'text-slate-500 dark:text-slate-400';
+}
+
   if (score >= 75) return 'bg-emerald-500';
   if (score >= 50) return 'bg-amber-500';
   return 'bg-slate-400';
