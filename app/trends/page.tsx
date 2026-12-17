@@ -20,7 +20,6 @@ function scoreBar(score: number) {
 const catColor: Record<string, string> = {
   Creators: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
   Technologie: 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
-  Technology: 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
   'E-commerce': 'bg-violet-500/10 text-violet-700 dark:text-violet-300',
 };
 
@@ -42,12 +41,12 @@ const trends = [
     exclusive: true,
   },
   {
-    slug: 'ai-video-social',
+    slug: 'ai-video-verkopen',
     name: {
-      nl: 'AI-video als dienst aan bedrijven',
-      en: 'AI video as a service for businesses',
+      nl: 'AI-videos verkopen aan lokale bedrijven',
+      en: 'Selling AI videos to local businesses',
     },
-    cat: { nl: 'Technologie', en: 'Technology' },
+    cat: { nl: 'Technologie', en: 'Technologie' },
     score: 88,
     growth: '+121%',
     phase: { nl: 'Groeiend', en: 'Growing' },
@@ -58,10 +57,10 @@ const trends = [
     exclusive: true,
   },
   {
-    slug: 'refurbished',
+    slug: 'refurbished-inkopen',
     name: {
-      nl: 'Refurbished toestellen doorverkopen',
-      en: 'Reselling refurbished devices',
+      nl: 'Refurbished toestellen inkopen en doorverkopen',
+      en: 'Buying and reselling refurbished devices',
     },
     cat: { nl: 'E-commerce', en: 'E-commerce' },
     score: 79,
@@ -82,8 +81,6 @@ const ui = {
     premiumLine: '2 premium kansen beschikbaar',
     premiumCta: 'Bekijk abonnementen',
     all: 'Alle',
-    score: 'Score',
-    open: 'Bekijk kans',
   },
   en: {
     title: 'Trend dashboard',
@@ -91,8 +88,6 @@ const ui = {
     premiumLine: '2 premium opportunities available',
     premiumCta: 'View plans',
     all: 'All',
-    score: 'Score',
-    open: 'View opportunity',
   },
 };
 
@@ -106,6 +101,7 @@ export default function TrendsPage() {
   }, []);
 
   const t = ui[lang];
+  const nl = lang === 'nl';
   const muted = 'text-slate-500 dark:text-slate-400';
   const card =
     'group flex flex-col rounded-xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:hover:border-emerald-500';
@@ -118,9 +114,9 @@ export default function TrendsPage() {
   const badgeGreen =
     'rounded bg-emerald-500 px-2 py-1 text-xs font-semibold text-white';
 
-  const cats = ['all', ...Array.from(new Set(trends.map((tr) => tr.cat.en)))];
+  const cats = ['all', ...Array.from(new Set(trends.map((tr) => tr.cat.nl)))];
   const shown =
-    filter === 'all' ? trends : trends.filter((tr) => tr.cat.en === filter);
+    filter === 'all' ? trends : trends.filter((tr) => tr.cat.nl === filter);
 
   return (
     <main className="mx-auto max-w-5xl px-6 py-12">
@@ -154,7 +150,7 @@ export default function TrendsPage() {
             <div className="flex items-center justify-between">
               <span
                 className={`rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${
-                  catColor[tr.cat.en] || 'bg-slate-500/10'
+                  catColor[tr.cat.nl] || 'bg-slate-500/10'
                 }`}
               >
                 {tr.cat[lang]}
@@ -176,7 +172,7 @@ export default function TrendsPage() {
 
             <div className="mt-5 flex items-center justify-between text-sm">
               <span className={muted}>
-                {t.score}{' '}
+                Score{' '}
                 <span className={`font-bold ${scoreColor(tr.score)}`}>
                   {tr.score}
                 </span>
@@ -196,7 +192,7 @@ export default function TrendsPage() {
             <div className={`mt-5 flex items-center justify-between text-xs ${muted}`}>
               <span>{tr.phase[lang]}</span>
               <span className="font-semibold text-emerald-600 opacity-0 transition group-hover:opacity-100 dark:text-emerald-400">
-                {t.open} &rarr;
+                {nl ? 'Bekijk kans' : 'View opportunity'} &rarr;
               </span>
             </div>
           </Link>
