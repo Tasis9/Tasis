@@ -14,12 +14,6 @@ function scoreColor(score: number) {
   return 'text-slate-500 dark:text-slate-400';
 }
 
-function scoreBar(score: number) {
-  if (score >= 75) return 'bg-emerald-500';
-  if (score >= 50) return 'bg-amber-500';
-  return 'bg-slate-400';
-}
-
 function phaseColor(phase: string) {
   const p = phase.toLowerCase();
   if (p.includes('vroege') || p.includes('early'))
@@ -32,11 +26,11 @@ function phaseColor(phase: string) {
 }
 
 const catLabel: Record<string, string> = {
-  Creators: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-  Technologie: 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
-  'E-commerce': 'bg-violet-500/10 text-violet-700 dark:text-violet-300',
-  Duurzaamheid: 'bg-teal-500/10 text-teal-700 dark:text-teal-300',
-  Wellness: 'bg-rose-500/10 text-rose-700 dark:text-rose-300',
+  Creators: 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300',
+  Technologie: 'bg-sky-500/10 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300',
+  'E-commerce': 'bg-violet-500/10 text-violet-700 dark:bg-violet-500/10 dark:text-violet-300',
+  Duurzaamheid: 'bg-teal-500/10 text-teal-700 dark:bg-teal-500/10 dark:text-teal-300',
+  Wellness: 'bg-rose-500/10 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300',
 };
 
 const sources: Record<string, { label: string; url: string }> = {
@@ -86,8 +80,8 @@ const trendData: Record<string, any> = {
       nl: 'Groeit al acht weken op een rij, nog geen teken van afvlakking.',
       en: 'Growing for eight weeks straight, no sign of levelling off yet.',
     },
-    name: { nl: 'Geld verdienen aan de GTA 6-hype', en: 'Making money from the GTA 6 hype' },
-    hook: { nl: 'Shortskanaal vanaf nul opbouwen', en: 'Building a Shorts channel from zero' },
+    name: { nl: 'GTA 6 Shortskanaal', en: 'GTA 6 Shorts channel' },
+    hook: { nl: 'EUR 500 tot 2.500 per maand na zes maanden', en: 'EUR 500 to 2,500 per month after six months' },
     summary: {
       nl: 'Korte videos over GTA 6 op YouTube Shorts, TikTok en Instagram Reels trekken massaal kijkers, terwijl het aanbod aan goede kanalen nog klein is.',
       en: 'Short videos about GTA 6 on YouTube Shorts, TikTok and Instagram Reels attract huge audiences, while the supply of good channels is still small.',
@@ -109,8 +103,8 @@ const trendData: Record<string, any> = {
       en: 'Gamers aged 16 to 34, and creators who want fast growth on short video.',
     },
     moneyNote: {
-      nl: 'Shorts zelf betalen weinig: ongeveer 0,08 dollar per 1.000 views. Het geld komt uit sponsoring, eigen producten en langere videos.',
-      en: 'Shorts themselves pay little: about $0.08 per 1,000 views. The money comes from sponsorship, your own products and longer videos.',
+      nl: 'Shorts zelf betalen weinig: ongeveer 0,07 euro per 1.000 views. Het geld komt uit sponsoring, eigen producten en langere videos. Reken dus niet op advertentiegeld alleen.',
+      en: 'Shorts themselves pay little: about EUR 0.07 per 1,000 views. The money comes from sponsorship, your own products and longer videos. Do not count on ad revenue alone.',
     },
     money: {
       nl: [
@@ -119,8 +113,12 @@ const trendData: Record<string, any> = {
           difficulty: 'Easy',
           time: 'Enkele weken',
           cost: 'EUR 0',
-          levels: 'EUR 0 - 200 in maand 1 | EUR 500 - 2.500 na 6 maanden | EUR 10.000+ met meerdere kanalen',
-          potential: 'Advertenties alleen: EUR 120 - 860 per maand bij 100K tot 1M abonnees.',
+          stages: [
+            { label: 'Maand 1', value: 'EUR 0 - 200' },
+            { label: 'Na 6 maanden', value: 'EUR 500 - 2.500' },
+            { label: 'Bovengrens', value: 'EUR 10.000+' },
+          ],
+          potential: 'Advertenties alleen: EUR 110 - 800 per maand bij 100K tot 1M abonnees. Sponsoring verdient het meest.',
           tools: ['CapCut', 'YouTube Studio'],
           steps: [
             'Maak een kanaal met een duidelijke naam rond GTA 6.',
@@ -137,8 +135,12 @@ const trendData: Record<string, any> = {
           difficulty: 'Easy',
           time: 'A few weeks',
           cost: 'EUR 0',
-          levels: 'EUR 0 - 200 in month 1 | EUR 500 - 2,500 after 6 months | EUR 10,000+ with multiple channels',
-          potential: 'Ads alone: EUR 120 - 860 per month at 100K to 1M subscribers.',
+          stages: [
+            { label: 'Month 1', value: 'EUR 0 - 200' },
+            { label: 'After 6 months', value: 'EUR 500 - 2,500' },
+            { label: 'Upper range', value: 'EUR 10,000+' },
+          ],
+          potential: 'Ads alone: EUR 110 - 800 per month at 100K to 1M subscribers. Sponsorship earns the most.',
           tools: ['CapCut', 'YouTube Studio'],
           steps: [
             'Create a channel with a clear GTA 6 name.',
@@ -167,7 +169,7 @@ const trendData: Record<string, any> = {
       nl: 'Groeit nog, maar het aanbod neemt sneller toe dan de vraag.',
       en: 'Still growing, but supply is rising faster than demand.',
     },
-    name: { nl: 'AI-videos verkopen aan lokale bedrijven', en: 'Selling AI videos to local businesses' },
+    name: { nl: 'AI-video als dienst', en: 'AI video as a service' },
     hook: { nl: 'EUR 200 tot 400 per video', en: 'EUR 200 to 400 per video' },
     summary: {
       nl: 'Bedrijven willen dagelijks korte videos, maar hebben geen editor. Met AI-tools maak je die in minuten en verkoop je ze per stuk of als maandpakket.',
@@ -192,7 +194,11 @@ const trendData: Record<string, any> = {
           difficulty: 'Medium',
           time: 'Enkele weken',
           cost: 'EUR 30 - 100 per maand',
-          levels: 'EUR 200 - 800 in maand 1 | EUR 2.000 - 5.000 na 6 maanden | EUR 10.000+ met vijf vaste klanten',
+          stages: [
+            { label: 'Maand 1', value: 'EUR 200 - 800' },
+            { label: 'Na 6 maanden', value: 'EUR 2.000 - 5.000' },
+            { label: 'Bovengrens', value: 'EUR 10.000+' },
+          ],
           potential: 'Per video EUR 200 - 400. Maandretainer EUR 250 - 1.190.',
           tools: ['HeyGen', 'CapCut', 'Canva'],
           steps: [
@@ -210,7 +216,11 @@ const trendData: Record<string, any> = {
           difficulty: 'Medium',
           time: 'A few weeks',
           cost: 'EUR 30 - 100 per month',
-          levels: 'EUR 200 - 800 in month 1 | EUR 2,000 - 5,000 after 6 months | EUR 10,000+ with five regular clients',
+          stages: [
+            { label: 'Month 1', value: 'EUR 200 - 800' },
+            { label: 'After 6 months', value: 'EUR 2,000 - 5,000' },
+            { label: 'Upper range', value: 'EUR 10,000+' },
+          ],
           potential: 'Per video EUR 200 - 400. Monthly retainer EUR 250 - 1,190.',
           tools: ['HeyGen', 'CapCut', 'Canva'],
           steps: [
@@ -240,8 +250,8 @@ const trendData: Record<string, any> = {
       nl: 'Nieuwe markt, versnelt nog steeds.',
       en: 'New market, still accelerating.',
     },
-    name: { nl: 'Verkopen via TikTok Shop in Europa', en: 'Selling through TikTok Shop in Europe' },
-    hook: { nl: 'Commissie van 9 tot 18 procent per verkoop', en: 'Commission of 9 to 18 percent per sale' },
+    name: { nl: 'TikTok Shop verkopen', en: 'Selling on TikTok Shop' },
+    hook: { nl: 'Commissie van 9 tot 18 procent', en: 'Commission of 9 to 18 percent' },
     summary: {
       nl: 'TikTok Shop is in juni 2026 geopend in Nederland, Polen, Belgie en Oostenrijk. De omzet in deze nieuwe markten groeide met 76 procent in een maand.',
       en: 'TikTok Shop opened in the Netherlands, Poland, Belgium and Austria in June 2026. Revenue in these new markets grew 76 percent in a month.',
@@ -265,7 +275,11 @@ const trendData: Record<string, any> = {
           difficulty: 'Easy',
           time: 'Enkele weken',
           cost: 'EUR 0',
-          levels: 'EUR 100 - 500 in maand 1 | EUR 1.000 - 3.000 na 6 maanden | EUR 10.000+ met meerdere producten',
+          stages: [
+            { label: 'Maand 1', value: 'EUR 100 - 500' },
+            { label: 'Na 6 maanden', value: 'EUR 1.000 - 3.000' },
+            { label: 'Bovengrens', value: 'EUR 10.000+' },
+          ],
           potential: 'Commissie 9 tot 18 procent per verkoop.',
           tools: ['TikTok Shop', 'CapCut'],
           steps: [
@@ -283,7 +297,11 @@ const trendData: Record<string, any> = {
           difficulty: 'Easy',
           time: 'A few weeks',
           cost: 'EUR 0',
-          levels: 'EUR 100 - 500 in month 1 | EUR 1,000 - 3,000 after 6 months | EUR 10,000+ with several products',
+          stages: [
+            { label: 'Month 1', value: 'EUR 100 - 500' },
+            { label: 'After 6 months', value: 'EUR 1,000 - 3,000' },
+            { label: 'Upper range', value: 'EUR 10,000+' },
+          ],
           potential: 'Commission 9 to 18 percent per sale.',
           tools: ['TikTok Shop', 'CapCut'],
           steps: [
@@ -313,8 +331,8 @@ const trendData: Record<string, any> = {
       nl: 'Groot en stabiel, groeit langzaam maar zeker.',
       en: 'Large and stable, growing slowly but surely.',
     },
-    name: { nl: 'Tweedehands mode inkopen en verkopen', en: 'Buying and selling pre-owned fashion' },
-    hook: { nl: 'Britse verkoper: EUR 2.380 netto per maand', en: 'UK reseller: EUR 2,380 net per month' },
+    name: { nl: 'Tweedehands mode', en: 'Pre-owned fashion' },
+    hook: { nl: 'EUR 2.380 netto per maand', en: 'EUR 2,380 net per month' },
     summary: {
       nl: 'Tweedehands mode groeit sneller dan nieuwe kleding. De Europese markt is 17,3 miljard euro en groeit met 8,5 procent per jaar.',
       en: 'Pre-owned fashion is growing faster than new clothing. The European market is EUR 17.3 billion and grows 8.5 percent a year.',
@@ -338,7 +356,11 @@ const trendData: Record<string, any> = {
           difficulty: 'Medium',
           time: 'Enkele weken',
           cost: 'EUR 200 - 500',
-          levels: 'EUR 200 - 600 in maand 1 | EUR 1.000 - 2.500 na 6 maanden | EUR 4.500+ met 400 items online',
+          stages: [
+            { label: 'Maand 1', value: 'EUR 200 - 600' },
+            { label: 'Na 6 maanden', value: 'EUR 1.000 - 2.500' },
+            { label: 'Bovengrens', value: 'EUR 4.500+' },
+          ],
           potential: 'Marge op tweedehands is hoog: inkoop is vaak een derde van de verkoopprijs.',
           tools: ['Vinted', 'Depop', 'eBay'],
           steps: [
@@ -356,7 +378,11 @@ const trendData: Record<string, any> = {
           difficulty: 'Medium',
           time: 'A few weeks',
           cost: 'EUR 200 - 500',
-          levels: 'EUR 200 - 600 in month 1 | EUR 1,000 - 2,500 after 6 months | EUR 4,500+ with 400 items listed',
+          stages: [
+            { label: 'Month 1', value: 'EUR 200 - 600' },
+            { label: 'After 6 months', value: 'EUR 1,000 - 2,500' },
+            { label: 'Upper range', value: 'EUR 4,500+' },
+          ],
           potential: 'Margins on second-hand are high: sourcing is often a third of the sale price.',
           tools: ['Vinted', 'Depop', 'eBay'],
           steps: [
@@ -386,8 +412,8 @@ const trendData: Record<string, any> = {
       nl: 'Regelmatige groei, gedreven door strengere verpakkingsregels.',
       en: 'Steady growth, driven by tighter packaging rules.',
     },
-    name: { nl: 'Hervulbare schoonmaakproducten verkopen', en: 'Selling refillable cleaning products' },
-    hook: { nl: 'Duitsland groeit 14,5 procent per jaar', en: 'Germany growing 14.5 percent a year' },
+    name: { nl: 'Hervulbare schoonmaak', en: 'Refillable cleaning' },
+    hook: { nl: 'Duitsland groeit 14,5 procent per jaar', en: 'Germany grows 14.5 percent a year' },
     summary: {
       nl: 'Hervulbare en waterloze schoonmaakproducten groeien hard, omdat Europese regels rond verpakking vanaf augustus 2026 strenger worden.',
       en: 'Refillable and waterless cleaning products are growing fast, as European packaging rules tighten from August 2026.',
@@ -411,7 +437,11 @@ const trendData: Record<string, any> = {
           difficulty: 'Hard',
           time: 'Enkele maanden',
           cost: 'EUR 1.000 - 3.000',
-          levels: 'EUR 500 - 1.500 in maand 1 | EUR 3.000 - 8.000 na 6 maanden | EUR 20.000+ met abonnementen',
+          stages: [
+            { label: 'Maand 1', value: 'EUR 500 - 1.500' },
+            { label: 'Na 6 maanden', value: 'EUR 3.000 - 8.000' },
+            { label: 'Bovengrens', value: 'EUR 20.000+' },
+          ],
           potential: 'Bij herhaalaankopen bouw je omzet op per klant.',
           tools: ['Shopify', 'Groothandel'],
           steps: [
@@ -429,7 +459,11 @@ const trendData: Record<string, any> = {
           difficulty: 'Hard',
           time: 'A few months',
           cost: 'EUR 1,000 - 3,000',
-          levels: 'EUR 500 - 1,500 in month 1 | EUR 3,000 - 8,000 after 6 months | EUR 20,000+ with subscriptions',
+          stages: [
+            { label: 'Month 1', value: 'EUR 500 - 1,500' },
+            { label: 'After 6 months', value: 'EUR 3,000 - 8,000' },
+            { label: 'Upper range', value: 'EUR 20,000+' },
+          ],
           potential: 'Repeat purchases build revenue per customer.',
           tools: ['Shopify', 'Wholesale'],
           steps: [
@@ -459,7 +493,7 @@ const trendData: Record<string, any> = {
       nl: 'Groeit nog, maar steeds langzamer.',
       en: 'Still growing, but slower each month.',
     },
-    name: { nl: 'Refurbished toestellen inkopen en doorverkopen', en: 'Buying and reselling refurbished devices' },
+    name: { nl: 'Refurbished doorverkopen', en: 'Reselling refurbished' },
     hook: { nl: 'Brutomarge rond 38 procent', en: 'Gross margin around 38 percent' },
     summary: {
       nl: 'Gecertificeerde marktplaatsen voor refurbished elektronica groeien, omdat kopers premium kwaliteit willen tegen een lagere prijs.',
@@ -474,8 +508,8 @@ const trendData: Record<string, any> = {
       en: 'Price-conscious buyers, students, and businesses buying equipment.',
     },
     moneyNote: {
-      nl: 'De verkoop van refurbished smartphones steeg 38 procent in 2025 en nog eens 39,4 procent in het eerste kwartaal van 2026. De gemiddelde inruilprijs is 189 euro.',
-      en: 'Refurbished smartphone sales rose 38 percent in 2025 and another 39.4 percent in the first quarter of 2026. The average trade-in price is EUR 189.',
+      nl: 'De verkoop van refurbished smartphones steeg 38 procent in 2025 en nog eens 39,4 procent in het eerste kwartaal van 2026. De gemiddelde inruilprijs in Europa is 189 euro.',
+      en: 'Refurbished smartphone sales rose 38 percent in 2025 and another 39.4 percent in the first quarter of 2026. The average trade-in price in Europe is EUR 189.',
     },
     money: {
       nl: [
@@ -484,7 +518,11 @@ const trendData: Record<string, any> = {
           difficulty: 'Medium',
           time: 'Enkele weken',
           cost: 'EUR 200 - 500',
-          levels: 'EUR 100 - 400 in maand 1 | EUR 800 - 2.500 na 6 maanden | EUR 10.000+ met eigen voorraad en team',
+          stages: [
+            { label: 'Maand 1', value: 'EUR 100 - 400' },
+            { label: 'Na 6 maanden', value: 'EUR 800 - 2.500' },
+            { label: 'Bovengrens', value: 'EUR 10.000+' },
+          ],
           potential: 'Brutomarge ligt rond 38,8 procent.',
           tools: ['Marktplaats', 'Back Market', 'eBay'],
           steps: [
@@ -502,7 +540,11 @@ const trendData: Record<string, any> = {
           difficulty: 'Medium',
           time: 'A few weeks',
           cost: 'EUR 200 - 500',
-          levels: 'EUR 100 - 400 in month 1 | EUR 800 - 2,500 after 6 months | EUR 10,000+ with own stock and a team',
+          stages: [
+            { label: 'Month 1', value: 'EUR 100 - 400' },
+            { label: 'After 6 months', value: 'EUR 800 - 2,500' },
+            { label: 'Upper range', value: 'EUR 10,000+' },
+          ],
           potential: 'Gross margin sits around 38.8%.',
           tools: ['Marktplaats', 'Back Market', 'eBay'],
           steps: [
@@ -532,8 +574,8 @@ const trendData: Record<string, any> = {
       nl: 'Vroeg en snel stijgend, nog weinig aanbod.',
       en: 'Early and rising fast, still little supply.',
     },
-    name: { nl: 'Somatische en traditionele wellness verkopen', en: 'Selling somatic and traditional wellness' },
-    hook: { nl: 'Menselijke content verslaat AI-content', en: 'Human content beats AI content' },
+    name: { nl: 'Somatische wellness', en: 'Somatic wellness' },
+    hook: { nl: 'EUR 60 tot 120 per sessie', en: 'EUR 60 to 120 per session' },
     summary: {
       nl: 'Consumenten keren zich af van biohacking en zoeken somatische en traditionele praktijken. Tegelijk zetten ze menselijke content op nummer een.',
       en: 'Consumers are turning away from biohacking towards somatic and traditional practices. At the same time they rank human content first.',
@@ -557,7 +599,11 @@ const trendData: Record<string, any> = {
           difficulty: 'Medium',
           time: 'Enkele weken',
           cost: 'EUR 50 - 200',
-          levels: 'EUR 200 - 800 in maand 1 | EUR 1.500 - 4.000 na 6 maanden | EUR 8.000+ met groepssessies',
+          stages: [
+            { label: 'Maand 1', value: 'EUR 200 - 800' },
+            { label: 'Na 6 maanden', value: 'EUR 1.500 - 4.000' },
+            { label: 'Bovengrens', value: 'EUR 8.000+' },
+          ],
           potential: 'Een sessie levert 60 tot 120 euro op. Een groepscursus met tien deelnemers is 500 euro per ronde.',
           tools: ['Zoom', 'Eigen website', 'Instagram'],
           steps: [
@@ -575,7 +621,11 @@ const trendData: Record<string, any> = {
           difficulty: 'Medium',
           time: 'A few weeks',
           cost: 'EUR 50 - 200',
-          levels: 'EUR 200 - 800 in month 1 | EUR 1,500 - 4,000 after 6 months | EUR 8,000+ with group sessions',
+          stages: [
+            { label: 'Month 1', value: 'EUR 200 - 800' },
+            { label: 'After 6 months', value: 'EUR 1,500 - 4,000' },
+            { label: 'Upper range', value: 'EUR 8,000+' },
+          ],
           potential: 'A session brings EUR 60 to 120. A group course with ten participants is EUR 500 per round.',
           tools: ['Zoom', 'Own website', 'Instagram'],
           steps: [
@@ -602,14 +652,14 @@ const ui = {
     growth: 'Groei',
     periode: 'in acht weken',
     phase: 'Fase',
+    cost: 'Startkosten',
+    time: 'Tijd tot eerste euro',
     why: 'Waarom deze kans nu werkt',
     audience: 'Voor wie',
     money: 'Hoe je hiermee geld verdient',
     moneyNote: 'Waar het geld vandaan komt',
-    levels: 'Verdienpotentieel in de tijd',
+    stages: 'Verdienpotentieel in de tijd',
     difficulty: 'Moeilijkheid',
-    time: 'Tijd tot eerste euro',
-    cost: 'Startkosten',
     potential: 'Toelichting opbrengst',
     tools: 'Tools',
     steps: 'Stappenplan',
@@ -617,7 +667,7 @@ const ui = {
     risks: 'Risicos',
     cta: 'Bekijk abonnementen',
     ctaText: 'Dit is een premium kans. Met Pro zie je alle kansen zonder limiet.',
-    estimate: 'Alle bedragen zijn schattingen, geen garantie.',
+    estimate: 'Alle bedragen zijn schattingen in euro, geen garantie.',
     demo: 'Alle cijfers op deze pagina zijn demodata.',
   },
   en: {
@@ -626,14 +676,14 @@ const ui = {
     growth: 'Growth',
     periode: 'over eight weeks',
     phase: 'Phase',
+    cost: 'Startup cost',
+    time: 'Time to first euro',
     why: 'Why this opportunity works now',
     audience: 'Who it is for',
     money: 'How to make money with this',
     moneyNote: 'Where the money comes from',
-    levels: 'Earning potential over time',
+    stages: 'Earning potential over time',
     difficulty: 'Difficulty',
-    time: 'Time to first euro',
-    cost: 'Startup cost',
     potential: 'What the payout means',
     tools: 'Tools',
     steps: 'Playbook',
@@ -641,7 +691,7 @@ const ui = {
     risks: 'Risks',
     cta: 'View plans',
     ctaText: 'This is a premium opportunity. With Pro you see every opportunity without a limit.',
-    estimate: 'All amounts are estimates, not a guarantee.',
+    estimate: 'All amounts are estimates in euro, not a guarantee.',
     demo: 'All figures on this page are demo data.',
   },
 };
@@ -673,15 +723,16 @@ export default function TrendDetail() {
 
   const t = ui[lang];
   const card =
-    'rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900';
+    'rounded-2xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/5 dark:border-slate-700 dark:bg-slate-900 dark:shadow-none';
   const muted = 'text-slate-500 dark:text-slate-400';
   const label = 'text-xs font-semibold uppercase tracking-wide ' + muted;
   const badgeGold =
-    'rounded border border-amber-500/60 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-700 dark:border-amber-400/60 dark:text-amber-300';
+    'rounded border border-amber-500/50 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-700 dark:border-amber-400/60 dark:text-amber-300';
   const badgeGreen =
     'rounded bg-emerald-500 px-2 py-1 text-xs font-semibold text-white';
   const catClass =
     catLabel[trend.cat] || 'bg-slate-500/10 text-slate-700 dark:text-slate-300';
+  const money = trend.money[lang][0];
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-12">
@@ -729,38 +780,31 @@ export default function TrendDetail() {
 
       <p className={`mt-4 ${muted}`}>{trend.summary[lang]}</p>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+      <div className="mt-8 grid gap-4 sm:grid-cols-4">
         <div className={card}>
           <p className={label}>{t.score}</p>
-          <p className={`mt-1 text-3xl font-bold ${scoreColor(trend.score)}`}>
+          <p className={`mt-1 text-2xl font-bold ${scoreColor(trend.score)}`}>
             {trend.score}
-            <span className={`ml-1 text-base font-normal ${muted}`}>/100</span>
+            <span className={`ml-1 text-sm font-normal ${muted}`}>/100</span>
           </p>
-          <div className="mt-3 h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700">
-            <div
-              className={`h-1.5 rounded-full ${scoreBar(trend.score)}`}
-              style={{ width: `${trend.score}%` }}
-            />
-          </div>
         </div>
-
         <div className={card}>
           <p className={label}>{t.growth}</p>
-          <p className="mt-1 text-3xl font-bold text-emerald-600 dark:text-emerald-400">
+          <p className="mt-1 text-2xl font-bold text-emerald-600 dark:text-emerald-400">
             {trend.growth}
           </p>
-          <p className={`mt-3 text-xs ${muted}`}>{t.periode}</p>
         </div>
-
         <div className={card}>
-          <p className={label}>{t.phase}</p>
-          <p className={`mt-1 text-xl font-bold ${phaseColor(trend.phase.en)}`}>
-            {trend.phase[lang]}
-          </p>
+          <p className={label}>{t.cost}</p>
+          <p className="mt-1 text-2xl font-bold">{money.cost}</p>
+        </div>
+        <div className={card}>
+          <p className={label}>{t.time}</p>
+          <p className="mt-1 text-2xl font-bold">{money.time}</p>
         </div>
       </div>
 
-      <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
+      <div className={card + ' mt-6'}>
         <PhaseBar
           phase={trend.phaseKey}
           momentum={trend.momentum[lang]}
@@ -782,6 +826,86 @@ export default function TrendDetail() {
       )}
 
       <section className="mt-12">
+        <h2 className="text-xl font-bold">{t.money}</h2>
+        <p className={`mt-2 text-sm ${muted}`}>{t.estimate}</p>
+
+        <div className="mt-5 rounded-2xl border border-emerald-500/40 bg-emerald-500/5 p-5">
+          <p className="text-xs font-semibold uppercase text-emerald-700 dark:text-emerald-300">
+            {t.moneyNote}
+          </p>
+          <p className="mt-2 text-sm">{trend.moneyNote[lang]}</p>
+        </div>
+
+        <div className="mt-6">
+          <p className={label}>{t.stages}</p>
+          <div className="mt-3 grid gap-3 sm:grid-cols-3">
+            {money.stages.map((s: any, i: number) => (
+              <div key={s.label} className={card}>
+                <p className={label}>{s.label}</p>
+                <p className="mt-1 font-bold">{s.value}</p>
+                {i < money.stages.length - 1 && (
+                  <span className={`mt-2 block text-xs ${muted}`}>&rarr;</span>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-6">
+          <h3 className="text-lg font-semibold">{money.model}</h3>
+
+          <p className={`mt-4 ${label}`}>{t.potential}</p>
+          <p className="mt-1 text-sm">{money.potential}</p>
+
+          <div className="mt-5 grid gap-4 sm:grid-cols-3">
+            <div>
+              <p className={label}>{t.difficulty}</p>
+              <p className="mt-1 font-medium">{money.difficulty}</p>
+            </div>
+            <div>
+              <p className={label}>{t.time}</p>
+              <p className="mt-1 font-medium">{money.time}</p>
+            </div>
+            <div>
+              <p className={label}>{t.tools}</p>
+              <p className="mt-1 font-medium">{money.tools.join(', ')}</p>
+            </div>
+          </div>
+
+          <p className={`mt-8 ${label}`}>{t.steps}</p>
+          <ol className="mt-4">
+            {money.steps.map((s: string, i: number) => (
+              <li key={s} className="relative flex gap-4 pb-8 last:pb-0">
+                <div className="flex flex-col items-center">
+                  <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-emerald-500 text-sm font-bold text-white">
+                    {i + 1}
+                  </span>
+                  {i < money.steps.length - 1 && (
+                    <span className="mt-1 w-px flex-1 bg-slate-300 dark:bg-slate-700" />
+                  )}
+                </div>
+                <p className="pt-1 text-sm">{s}</p>
+              </li>
+            ))}
+          </ol>
+
+          {sources[money.source] && (
+            <p className={`mt-6 text-xs ${muted}`}>
+              {t.source}:{' '}
+              <a
+                className="text-emerald-600 underline dark:text-emerald-400"
+                href={sources[money.source].url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {sources[money.source].label}
+              </a>
+            </p>
+          )}
+        </div>
+      </section>
+
+      <section className="mt-12">
         <h2 className="text-xl font-bold">{t.why}</h2>
         <ul className="mt-4 space-y-3">
           {trend.why[lang].map((w: string) => (
@@ -796,78 +920,6 @@ export default function TrendDetail() {
       <section className="mt-10">
         <h2 className="text-xl font-bold">{t.audience}</h2>
         <p className="mt-3">{trend.audience[lang]}</p>
-      </section>
-
-      <section className="mt-12">
-        <h2 className="text-xl font-bold">{t.money}</h2>
-        <p className={`mt-2 text-sm ${muted}`}>{t.estimate}</p>
-
-        <div className="mt-5 rounded-2xl border border-emerald-500/40 bg-emerald-500/5 p-5">
-          <p className="text-xs font-semibold uppercase text-emerald-700 dark:text-emerald-300">
-            {t.moneyNote}
-          </p>
-          <p className="mt-2 text-sm">{trend.moneyNote[lang]}</p>
-        </div>
-
-        <div className="mt-6 space-y-6">
-          {trend.money[lang].map((m: any) => (
-            <div key={m.model} className={card}>
-              <h3 className="text-lg font-semibold">{m.model}</h3>
-
-              <div className="mt-5 rounded-lg bg-slate-100 p-4 dark:bg-slate-800">
-                <p className={label}>{t.levels}</p>
-                <p className="mt-2 font-medium">{m.levels}</p>
-              </div>
-
-              <p className={`mt-5 ${label}`}>{t.potential}</p>
-              <p className="mt-1 text-sm">{m.potential}</p>
-
-              <dl className="mt-5 grid gap-4 sm:grid-cols-3">
-                <div>
-                  <dt className={label}>{t.difficulty}</dt>
-                  <dd className="mt-1 font-medium">{m.difficulty}</dd>
-                </div>
-                <div>
-                  <dt className={label}>{t.time}</dt>
-                  <dd className="mt-1 font-medium">{m.time}</dd>
-                </div>
-                <div>
-                  <dt className={label}>{t.cost}</dt>
-                  <dd className="mt-1 font-medium">{m.cost}</dd>
-                </div>
-              </dl>
-
-              <p className={`mt-5 ${label}`}>{t.tools}</p>
-              <p className="mt-1 text-sm">{m.tools.join(', ')}</p>
-
-              <p className={`mt-5 ${label}`}>{t.steps}</p>
-              <ol className="mt-3 space-y-3">
-                {m.steps.map((s: string, i: number) => (
-                  <li key={s} className="flex gap-3">
-                    <span className="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-emerald-500/15 text-xs font-bold text-emerald-700 dark:text-emerald-300">
-                      {i + 1}
-                    </span>
-                    <span className="text-sm">{s}</span>
-                  </li>
-                ))}
-              </ol>
-
-              {sources[m.source] && (
-                <p className={`mt-5 text-xs ${muted}`}>
-                  {t.source}:{' '}
-                  <a
-                    className="text-emerald-600 underline dark:text-emerald-400"
-                    href={sources[m.source].url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {sources[m.source].label}
-                  </a>
-                </p>
-              )}
-            </div>
-          ))}
-        </div>
       </section>
 
       <section className="mt-12">
