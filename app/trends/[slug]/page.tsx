@@ -580,7 +580,7 @@ const trendData: Record<string, any> = {
             'EUR 500 - 1.500 in maand 1 | EUR 3.000 - 8.000 na 6 maanden | EUR 20.000+ met abonnementen',
           potential:
             'Bij herhaalaankopen bouw je omzet op per klant. Reken op 20 tot 30 euro per klant per maand.',
-          tools: ['Shopify', 'Helder merk', 'Groothandel'],
+          tools: ['Shopify', 'Sterk merk', 'Groothandel'],
           steps: [
             'Kies een klein assortiment van drie tot vijf producten.',
             'Zoek een producent voor tabletten of concentraten.',
@@ -914,11 +914,16 @@ export default function TrendDetail() {
   if (!trend) {
     return (
       <main className="mx-auto max-w-4xl px-6 py-20">
-        <Link href="/trends" className="text-emerald-600 underline dark:text-emerald-400">
+        <Link
+          href="/trends"
+          className="text-emerald-600 underline dark:text-emerald-400"
+        >
           {lang === 'nl' ? 'Terug naar trends' : 'Back to trends'}
         </Link>
         <p className="mt-6">
-          {lang === 'nl' ? 'Deze kans bestaat niet.' : 'This opportunity does not exist.'}
+          {lang === 'nl'
+            ? 'Deze kans bestaat niet.'
+            : 'This opportunity does not exist.'}
         </p>
       </main>
     );
@@ -946,7 +951,9 @@ export default function TrendDetail() {
       </Link>
 
       <div className="mt-6 flex flex-wrap items-center gap-2">
-        <span className={`rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${catClass}`}>
+        <span
+          className={`rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${catClass}`}
+        >
           {trend.cat}
         </span>
         {trend.exclusive ? (
@@ -1100,15 +1107,20 @@ export default function TrendDetail() {
       </section>
 
       <section className="mt-12">
-        <h2 className="text-xl font-bold">{t.risks}</h2>
-        <ul className="mt-4 space-y-3">
-          {trend.risks[lang].map((r: string) => (
-            <li key={r} className="flex gap-3">
-              <span className="text-amber-500">&#9888;</span>
-              <span>{r}</span>
-            </li>
-          ))}
-        </ul>
+        <div className="rounded-xl border border-amber-500/40 bg-amber-500/5 p-6">
+          <div className="flex items-center gap-2">
+            <span className="text-amber-600 dark:text-amber-400">&#9888;</span>
+            <h2 className="text-lg font-bold">{t.risks}</h2>
+          </div>
+          <ul className="mt-4 space-y-3">
+            {trend.risks[lang].map((r: string) => (
+              <li key={r} className="flex gap-3">
+                <span className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-amber-500" />
+                <span className="text-sm">{r}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <p className={`mt-12 text-sm ${muted}`}>{t.demo}</p>
