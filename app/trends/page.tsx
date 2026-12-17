@@ -8,26 +8,50 @@ type Lang = 'nl' | 'en';
 const trends = [
   {
     slug: 'gta-6-shorts',
-    name: { nl: 'GTA 6 Shorts-content', en: 'GTA 6 Shorts content' },
+    name: {
+      nl: 'Geld verdienen aan de GTA 6-hype',
+      en: 'Making money from the GTA 6 hype',
+    },
     cat: { nl: 'Creators', en: 'Creators' },
     score: 92,
     growth: '+148%',
+    phase: { nl: 'Vroege groei', en: 'Early growth' },
+    hook: {
+      nl: 'Shortskanaal vanaf nul opbouwen',
+      en: 'Building a Shorts channel from zero',
+    },
     exclusive: true,
   },
   {
     slug: 'ai-video-social',
-    name: { nl: 'AI-video voor social media', en: 'AI video for social media' },
+    name: {
+      nl: 'AI-video als dienst aan bedrijven',
+      en: 'AI video as a service for businesses',
+    },
     cat: { nl: 'Technologie', en: 'Technology' },
     score: 88,
     growth: '+121%',
+    phase: { nl: 'Groeiend', en: 'Growing' },
+    hook: {
+      nl: 'EUR 200 tot 400 per video',
+      en: 'EUR 200 to 400 per video',
+    },
     exclusive: true,
   },
   {
     slug: 'refurbished',
-    name: { nl: 'Refurbished elektronica', en: 'Refurbished electronics' },
+    name: {
+      nl: 'Refurbished toestellen doorverkopen',
+      en: 'Reselling refurbished devices',
+    },
     cat: { nl: 'E-commerce', en: 'E-commerce' },
     score: 79,
     growth: '+42%',
+    phase: { nl: 'Bekend', en: 'Known' },
+    hook: {
+      nl: 'Brutomarge rond 38 procent',
+      en: 'Gross margin around 38 percent',
+    },
     exclusive: false,
   },
 ];
@@ -35,17 +59,21 @@ const trends = [
 const ui = {
   nl: {
     title: 'Trenddashboard',
-    intro: 'Alle gesignaleerde trends op een rij, gesorteerd op score.',
+    intro: 'Elke kans op een rij, met de score en waar je geld verdient.',
     premiumLine: '2 premium kansen beschikbaar',
     premiumCta: 'Bekijk abonnementen',
     all: 'Alle',
+    score: 'Score',
+    open: 'Bekijk kans',
   },
   en: {
     title: 'Trend dashboard',
-    intro: 'Every tracked trend in one place, sorted by score.',
+    intro: 'Every opportunity in one place, with its score and how you earn from it.',
     premiumLine: '2 premium opportunities available',
     premiumCta: 'View plans',
     all: 'All',
+    score: 'Score',
+    open: 'View opportunity',
   },
 };
 
@@ -62,7 +90,7 @@ export default function TrendsPage() {
   const nl = lang === 'nl';
   const muted = 'text-slate-500 dark:text-slate-400';
   const card =
-    'block rounded-xl border border-slate-200 bg-white p-6 hover:border-emerald-500 dark:border-slate-700 dark:bg-slate-900';
+    'group flex flex-col rounded-xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:hover:border-emerald-500';
   const chip =
     'rounded-full border border-slate-300 px-3 py-1 text-xs dark:border-slate-600';
   const chipActive =
@@ -74,18 +102,16 @@ export default function TrendsPage() {
 
   const cats = ['all', ...Array.from(new Set(trends.map((tr) => tr.cat.en)))];
   const shown =
-    filter === 'all'
-      ? trends
-      : trends.filter((tr) => tr.cat.en === filter);
+    filter === 'all' ? trends : trends.filter((tr) => tr.cat.en === filter);
 
   return (
     <main className="mx-auto max-w-5xl px-6 py-12">
       <h1 className="text-3xl font-bold">{t.title}</h1>
-      <p className={`mt-3 ${muted}`}>{t.intro}</p>
+      <p className={`mt-3 max-w-2xl ${muted}`}>{t.intro}</p>
 
       <Link
         href="/pricing"
-        className="mt-6 inline-flex items-center gap-2 rounded-lg border border-amber-500/60 bg-amber-500/10 px-4 py-3 text-sm dark:border-amber-400/60"
+        className="mt-6 inline-flex flex-wrap items-center gap-2 rounded-lg border border-amber-500/60 bg-amber-500/10 px-4 py-3 text-sm dark:border-amber-400/60"
       >
         <span className="text-amber-700 dark:text-amber-300">&#128274;</span>
         <span className="font-semibold">{t.premiumLine}</span>
@@ -117,9 +143,40 @@ export default function TrendsPage() {
                 <span className={badgeGreen}>Free</span>
               )}
             </div>
-            <h2 className="mt-3 text-lg font-semibold">{tr.name[lang]}</h2>
-            <p className="mt-2 text-3xl font-bold">{tr.score}</p>
-            <p className={`text-sm ${muted}`}>{tr.growth}</p>
+
+            <h2 className="mt-4 text-lg font-semibold leading-snug">
+              {tr.name[lang]}
+            </h2>
+
+            <p className="mt-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+              {tr.hook[lang]}
+            </p>
+
+            <div className="mt-5 flex items-center justify-between text-sm">
+              <span className={muted}>
+                {t.score}{' '}
+                <span className="font-semibold text-slate-900 dark:text-slate-100">
+                  {tr.score}
+                </span>
+              </span>
+              <span className="rounded-full bg-emerald-500/10 px-2 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+                {tr.growth}
+              </span>
+            </div>
+
+            <div className="mt-2 h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700">
+              <div
+                className="h-1.5 rounded-full bg-emerald-500"
+                style={{ width: `${tr.score}%` }}
+              />
+            </div>
+
+            <div className={`mt-5 flex items-center justify-between text-xs ${muted}`}>
+              <span>{tr.phase[lang]}</span>
+              <span className="font-semibold text-emerald-600 opacity-0 transition group-hover:opacity-100 dark:text-emerald-400">
+                {t.open} &rarr;
+              </span>
+            </div>
           </Link>
         ))}
       </div>
