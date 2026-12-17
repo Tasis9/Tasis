@@ -66,17 +66,16 @@ export default function SaveButton({ trend, nl = false }: Props) {
         user_id: data.user.id,
         trend_slug: trend.slug,
         trend_name: trend.name.en,
+        trend_cat: trend.cat,
+        trend_score: trend.score,
+        trend_hook: trend.hook.en,
       });
       setSaved(true);
     }
     setBusy(false);
   }
 
-  const label = !loggedIn
-    ? nl
-      ? 'Bewaren'
-      : 'Save'
-    : saved
+  const label = saved
     ? nl
       ? 'Bewaard'
       : 'Saved'
