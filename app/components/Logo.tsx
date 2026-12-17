@@ -33,13 +33,10 @@ export default function Logo({ size = 32, className = '', gold = false }: Props)
         </linearGradient>
       </defs>
 
-      <path
-        d="M20 2 L37 12 V28 L20 38 L3 28 V12 Z"
-        fill={`url(#${id})`}
-      />
+      <circle cx="20" cy="20" r="18" fill={`url(#${id})`} />
 
       <path
-        d="M12 15.5 H28"
+        d="M13 15.5 H27"
         stroke="#ffffff"
         strokeWidth="3.4"
         strokeLinecap="round"
@@ -53,10 +50,12 @@ export default function Logo({ size = 32, className = '', gold = false }: Props)
         opacity="0.95"
       />
 
-      <circle cx="27.5" cy="25.5" r="2.4" fill="#ffffff" opacity="0.9" />
+      <circle cx="27" cy="25" r="2.2" fill="#ffffff" opacity="0.9" />
 
-      <path
-        d="M20 2 L37 12 V28 L20 38 L3 28 V12 Z"
+      <circle
+        cx="20"
+        cy="20"
+        r="18"
         fill="none"
         stroke={gold ? '#f0d98a' : '#34d399'}
         strokeWidth="1.2"
