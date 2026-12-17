@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
-import PhaseBar from '../../components/PhaseBar';
 import SaveButton from '../../components/SaveButton';
 
 type Lang = 'nl' | 'en';
@@ -650,7 +649,6 @@ const ui = {
     back: 'Terug naar trends',
     score: 'Tasis Opportunity Score',
     growth: 'Groei',
-    periode: 'in acht weken',
     phase: 'Fase',
     cost: 'Startkosten',
     time: 'Tijd tot eerste euro',
@@ -674,7 +672,6 @@ const ui = {
     back: 'Back to trends',
     score: 'Tasis Opportunity Score',
     growth: 'Growth',
-    periode: 'over eight weeks',
     phase: 'Phase',
     cost: 'Startup cost',
     time: 'Time to first euro',
@@ -795,22 +792,18 @@ export default function TrendDetail() {
           </p>
         </div>
         <div className={card}>
-          <p className={label}>{t.cost}</p>
-          <p className="mt-1 text-2xl font-bold">{money.cost}</p>
+          <p className={label}>{t.phase}</p>
+          <p className={`mt-1 text-lg font-bold ${phaseColor(trend.phase.en)}`}>
+            {trend.phase[lang]}
+          </p>
         </div>
         <div className={card}>
           <p className={label}>{t.time}</p>
-          <p className="mt-1 text-2xl font-bold">{money.time}</p>
+          <p className="mt-1 text-lg font-bold">{money.time}</p>
         </div>
       </div>
 
-      <div className={card + ' mt-6'}>
-        <PhaseBar
-          phase={trend.phaseKey}
-          momentum={trend.momentum[lang]}
-          nl={lang === 'nl'}
-        />
-      </div>
+      <p className={`mt-3 text-sm ${muted}`}>{trend.momentum[lang]}</p>
 
       {trend.exclusive && (
         <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-amber-500/60 bg-amber-500/10 p-5">
@@ -839,13 +832,10 @@ export default function TrendDetail() {
         <div className="mt-6">
           <p className={label}>{t.stages}</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
-            {money.stages.map((s: any, i: number) => (
+            {money.stages.map((s: any) => (
               <div key={s.label} className={card}>
                 <p className={label}>{s.label}</p>
                 <p className="mt-1 font-bold">{s.value}</p>
-                {i < money.stages.length - 1 && (
-                  <span className={`mt-2 block text-xs ${muted}`}>&rarr;</span>
-                )}
               </div>
             ))}
           </div>
@@ -863,8 +853,8 @@ export default function TrendDetail() {
               <p className="mt-1 font-medium">{money.difficulty}</p>
             </div>
             <div>
-              <p className={label}>{t.time}</p>
-              <p className="mt-1 font-medium">{money.time}</p>
+              <p className={label}>{t.cost}</p>
+              <p className="mt-1 font-medium">{money.cost}</p>
             </div>
             <div>
               <p className={label}>{t.tools}</p>
@@ -873,21 +863,16 @@ export default function TrendDetail() {
           </div>
 
           <p className={`mt-8 ${label}`}>{t.steps}</p>
-          <ol className="mt-4">
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {money.steps.map((s: string, i: number) => (
-              <li key={s} className="relative flex gap-4 pb-8 last:pb-0">
-                <div className="flex flex-col items-center">
-                  <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-emerald-500 text-sm font-bold text-white">
-                    {i + 1}
-                  </span>
-                  {i < money.steps.length - 1 && (
-                    <span className="mt-1 w-px flex-1 bg-slate-300 dark:bg-slate-700" />
-                  )}
-                </div>
-                <p className="pt-1 text-sm">{s}</p>
-              </li>
+              <div key={s} className={card}>
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/15 text-sm font-bold text-emerald-700 dark:text-emerald-300">
+                  {i + 1}
+                </span>
+                <p className="mt-3 text-sm">{s}</p>
+              </div>
             ))}
-          </ol>
+          </div>
 
           {sources[money.source] && (
             <p className={`mt-6 text-xs ${muted}`}>
