@@ -98,7 +98,7 @@ export default function Home() {
   const nl = lang === 'nl';
   const muted = 'text-slate-600 dark:text-slate-400';
   const card =
-    'group flex flex-col rounded-2xl border border-slate-300 bg-slate-100 p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-500 hover:bg-slate-50 hover:shadow-md dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-900';
+    'group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/5 transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-xl dark:border-slate-700 dark:bg-slate-900 dark:shadow-none';
   const badgeGold =
     'rounded border border-amber-500/50 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-700 dark:border-amber-400/60 dark:text-amber-300';
   const badgeGreen =
@@ -201,7 +201,7 @@ export default function Home() {
                   </span>
                 </div>
 
-                <div className="mt-2 h-1.5 w-full rounded-full bg-slate-300 dark:bg-slate-700">
+                <div className="mt-2 h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700">
                   <div
                     className="h-1.5 rounded-full"
                     style={{ width: `${tr.score}%`, backgroundColor: tier.color }}
@@ -226,7 +226,7 @@ export default function Home() {
           {[1, 2, 3].map((n) => (
             <div
               key={n}
-              className="rounded-2xl border border-slate-300 bg-slate-100 p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900"
+              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/5 dark:border-slate-700 dark:bg-slate-900 dark:shadow-none"
             >
               <p className="text-2xl font-bold text-emerald-500">{n}</p>
               <h3 className="mt-2 font-semibold">
