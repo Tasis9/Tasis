@@ -2,16 +2,16 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { theme, scoreTier } from '../theme';
+import { scoreTier } from '../theme';
 
 type Lang = 'nl' | 'en';
 
 const catLabel: Record<string, string> = {
-  Creators: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-  Technologie: 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
-  'E-commerce': 'bg-violet-500/10 text-violet-700 dark:text-violet-300',
-  Duurzaamheid: 'bg-teal-500/10 text-teal-700 dark:text-teal-300',
-  Wellness: 'bg-rose-500/10 text-rose-700 dark:text-rose-300',
+  Creators: 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300',
+  Technologie: 'bg-sky-500/10 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300',
+  'E-commerce': 'bg-violet-500/10 text-violet-700 dark:bg-violet-500/10 dark:text-violet-300',
+  Duurzaamheid: 'bg-teal-500/10 text-teal-700 dark:bg-teal-500/10 dark:text-teal-300',
+  Wellness: 'bg-rose-500/10 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300',
 };
 
 const trends = [
@@ -85,7 +85,7 @@ export default function TrendsPage() {
   const nl = lang === 'nl';
   const muted = 'text-slate-500 dark:text-slate-400';
   const card =
-    'group flex flex-col rounded-2xl border border-slate-700/40 bg-gradient-to-b from-slate-900 to-slate-950 p-6 text-slate-100 shadow-xl shadow-slate-900/10 ring-1 ring-slate-900/5 transition hover:-translate-y-0.5 hover:border-emerald-500/60 hover:shadow-2xl dark:border-slate-700 dark:shadow-none';
+    'group flex flex-col rounded-2xl border border-slate-300 bg-slate-100 p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-500 hover:bg-slate-50 hover:shadow-md dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-900 dark:shadow-none';
   const field =
     'rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100';
   const chipIdle =
@@ -93,7 +93,7 @@ export default function TrendsPage() {
   const chipActive =
     'rounded-full border border-emerald-500 bg-emerald-500 px-3 py-1 text-xs font-semibold text-white';
   const badgeGold =
-    'rounded border border-amber-500/60 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-300';
+    'rounded border border-amber-500/50 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-700 dark:border-amber-400/60 dark:text-amber-300';
   const badgeGreen =
     'rounded bg-emerald-500 px-2 py-1 text-xs font-semibold text-white';
 
@@ -235,7 +235,7 @@ export default function TrendsPage() {
                 <div className="flex items-center justify-between">
                   <span
                     className={`rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${
-                      catLabel[tr.cat.nl] || 'bg-slate-800 text-slate-300'
+                      catLabel[tr.cat.nl] || 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
                     }`}
                   >
                     {tr.cat[lang]}
@@ -247,18 +247,20 @@ export default function TrendsPage() {
                   )}
                 </div>
 
-                <h2 className="mt-4 text-lg font-semibold leading-snug text-white">
+                <h2 className="mt-4 text-lg font-semibold leading-snug">
                   {tr.name[lang]}
                 </h2>
 
-                <p className="mt-2 text-sm font-medium text-emerald-300">
+                <p className="mt-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
                   {tr.hook[lang]}
                 </p>
 
                 <div className="mt-5 flex items-center justify-between text-sm">
-                  <span className="text-slate-300">
+                  <span className={muted}>
                     {t.scoreLabel}{' '}
-                    <span className="font-bold text-white">{tr.score}</span>
+                    <span className="font-bold text-slate-900 dark:text-white">
+                      {tr.score}
+                    </span>
                   </span>
                   <span
                     className="rounded-full px-2 py-1 text-xs font-semibold"
@@ -268,21 +270,21 @@ export default function TrendsPage() {
                   </span>
                 </div>
 
-                <div className="mt-2 h-1.5 w-full rounded-full bg-slate-700">
+                <div className="mt-2 h-1.5 w-full rounded-full bg-slate-300 dark:bg-slate-700">
                   <div
                     className="h-1.5 rounded-full"
                     style={{ width: `${tr.score}%`, backgroundColor: tier.color }}
                   />
                 </div>
 
-                <div className="mt-5 flex items-center justify-between text-xs text-slate-400">
+                <div className={`mt-5 flex items-center justify-between text-xs ${muted}`}>
                   <span>
                     {tr.phase[lang]}
                     <span className="ml-2 opacity-70">
                       &middot; {t.updated} {tr.freshness}
                     </span>
                   </span>
-                  <span className="font-semibold text-emerald-400 opacity-0 transition group-hover:opacity-100">
+                  <span className="font-semibold text-emerald-600 opacity-0 transition group-hover:opacity-100 dark:text-emerald-400">
                     {t.open} &rarr;
                   </span>
                 </div>
