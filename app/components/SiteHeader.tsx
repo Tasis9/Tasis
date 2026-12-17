@@ -50,11 +50,6 @@ export default function SiteHeader() {
     document.documentElement.classList.toggle('dark', theme === 'dark');
   }, [theme, ready]);
 
-  function logout() {
-    document.cookie = 'sb-access-token=; Max-Age=0; path=/';
-    window.location.reload();
-  }
-
   const nl = lang === 'nl';
   const muted = 'text-slate-500 dark:text-slate-400';
   const select =
@@ -74,8 +69,8 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/85 backdrop-blur dark:border-slate-800 dark:bg-slate-950/85">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-4">
         <Link href="/" className="flex items-center gap-3">
-          <Logo size={32} className="dark:hidden" />
-          <Logo size={32} className="hidden dark:block" gold />
+          <Logo size={34} className="dark:hidden" />
+          <Logo size={34} className="hidden dark:block" gold />
 
           <span className="flex flex-col leading-tight">
             <span className="text-lg font-bold tracking-tight">
