@@ -87,7 +87,7 @@ export default function SiteHeader() {
         <Link href="/" className="flex flex-col leading-tight">
           <span className="text-xl font-bold">
             Tasis{' '}
-            <span className="font-light text-emerald-600 dark:text-emerald-400">
+            <span className="font-light text-sky-600 dark:text-sky-400">
               Europe
             </span>
           </span>
