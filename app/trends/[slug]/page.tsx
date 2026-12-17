@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
+import PhaseBar from '../../components/PhaseBar';
 
 type Lang = 'nl' | 'en';
 
@@ -16,15 +17,6 @@ function scoreBar(score: number) {
   if (score >= 75) return 'bg-emerald-500';
   if (score >= 50) return 'bg-amber-500';
   return 'bg-slate-400';
-}
-
-function phaseColor(phase: string) {
-  const p = phase.toLowerCase();
-  if (p.includes('vroege') || p.includes('early'))
-    return 'text-emerald-600 dark:text-emerald-400';
-  if (p.includes('groeiend') || p.includes('growing'))
-    return 'text-sky-600 dark:text-sky-400';
-  return 'text-slate-500 dark:text-slate-400';
 }
 
 const catLabel: Record<string, string> = {
@@ -90,17 +82,16 @@ const trendData: Record<string, any> = {
   'gta-6-shorts': {
     score: 92,
     growth: '+148%',
+    phaseKey: 'early',
     phase: { nl: 'Vroege groei', en: 'Early growth' },
     cat: 'Creators',
     exclusive: true,
-    name: {
-      nl: 'Geld verdienen aan de GTA 6-hype',
-      en: 'Making money from the GTA 6 hype',
+    momentum: {
+      nl: 'Groeit al acht weken op een rij, nog geen teken van afvlakking.',
+      en: 'Growing for eight weeks straight, no sign of levelling off yet.',
     },
-    hook: {
-      nl: 'Shortskanaal vanaf nul opbouwen',
-      en: 'Building a Shorts channel from zero',
-    },
+    name: { nl: 'Geld verdienen aan de GTA 6-hype', en: 'Making money from the GTA 6 hype' },
+    hook: { nl: 'Shortskanaal vanaf nul opbouwen', en: 'Building a Shorts channel from zero' },
     summary: {
       nl: 'Korte videos over GTA 6 op YouTube Shorts, TikTok en Instagram Reels trekken massaal kijkers, terwijl het aanbod aan goede kanalen nog klein is.',
       en: 'Short videos about GTA 6 on YouTube Shorts, TikTok and Instagram Reels attract huge audiences, while the supply of good channels is still small.',
@@ -122,8 +113,8 @@ const trendData: Record<string, any> = {
       en: 'Gamers aged 16 to 34, and creators who want fast growth on short video.',
     },
     moneyNote: {
-      nl: 'Shorts zelf betalen weinig: ongeveer 0,08 dollar per 1.000 views, en in gaming zelfs 0,02 tot 0,06 dollar. Het geld komt uit sponsoring, eigen producten en langere videos.',
-      en: 'Shorts themselves pay little: about $0.08 per 1,000 views, and in gaming just $0.02 to $0.06. The money comes from sponsorship, your own products and longer videos.',
+      nl: 'Shorts zelf betalen weinig: ongeveer 0,08 dollar per 1.000 views. Het geld komt uit sponsoring, eigen producten en langere videos.',
+      en: 'Shorts themselves pay little: about $0.08 per 1,000 views. The money comes from sponsorship, your own products and longer videos.',
     },
     money: {
       nl: [
@@ -132,10 +123,8 @@ const trendData: Record<string, any> = {
           difficulty: 'Easy',
           time: 'Enkele weken',
           cost: 'EUR 0',
-          levels:
-            'EUR 0 - 200 in maand 1 | EUR 500 - 2.500 na 6 maanden | EUR 10.000+ met meerdere kanalen',
-          potential:
-            'Advertenties alleen: EUR 120 - 860 per maand bij 100K tot 1M abonnees. Sponsoring verdient het meest.',
+          levels: 'EUR 0 - 200 in maand 1 | EUR 500 - 2.500 na 6 maanden | EUR 10.000+ met meerdere kanalen',
+          potential: 'Advertenties alleen: EUR 120 - 860 per maand bij 100K tot 1M abonnees. Sponsoring verdient het meest.',
           tools: ['CapCut', 'YouTube Studio'],
           steps: [
             'Maak een kanaal met een duidelijke naam rond GTA 6.',
@@ -152,10 +141,8 @@ const trendData: Record<string, any> = {
           difficulty: 'Easy',
           time: 'A few weeks',
           cost: 'EUR 0',
-          levels:
-            'EUR 0 - 200 in month 1 | EUR 500 - 2,500 after 6 months | EUR 10,000+ with multiple channels',
-          potential:
-            'Ads alone: EUR 120 - 860 per month at 100K to 1M subscribers. Sponsorship earns the most.',
+          levels: 'EUR 0 - 200 in month 1 | EUR 500 - 2,500 after 6 months | EUR 10,000+ with multiple channels',
+          potential: 'Ads alone: EUR 120 - 860 per month at 100K to 1M subscribers. Sponsorship earns the most.',
           tools: ['CapCut', 'YouTube Studio'],
           steps: [
             'Create a channel with a clear GTA 6 name.',
@@ -168,55 +155,38 @@ const trendData: Record<string, any> = {
       ],
     },
     risks: {
-      nl: [
-        'Concurrentie neemt snel toe rond de release.',
-        'Beelden kunnen auteursrechtelijk beschermd zijn.',
-        'Het onderwerp kan na de hype snel wegzakken.',
-      ],
-      en: [
-        'Competition rises fast around release.',
-        'Footage may be protected by copyright.',
-        'Interest may fade quickly after the hype.',
-      ],
+      nl: ['Concurrentie neemt snel toe rond de release.', 'Beelden kunnen auteursrechtelijk beschermd zijn.', 'Het onderwerp kan na de hype snel wegzakken.'],
+      en: ['Competition rises fast around release.', 'Footage may be protected by copyright.', 'Interest may fade quickly after the hype.'],
     },
   },
   'ai-video-verkopen': {
     score: 88,
     growth: '+121%',
+    phaseKey: 'growing',
     phase: { nl: 'Groeiend', en: 'Growing' },
     cat: 'Technologie',
     exclusive: true,
-    name: {
-      nl: 'AI-videos verkopen aan lokale bedrijven',
-      en: 'Selling AI videos to local businesses',
+    momentum: {
+      nl: 'Groeit nog, maar het aanbod neemt sneller toe dan de vraag.',
+      en: 'Still growing, but supply is rising faster than demand.',
     },
-    hook: {
-      nl: 'EUR 200 tot 400 per video',
-      en: 'EUR 200 to 400 per video',
-    },
+    name: { nl: 'AI-videos verkopen aan lokale bedrijven', en: 'Selling AI videos to local businesses' },
+    hook: { nl: 'EUR 200 tot 400 per video', en: 'EUR 200 to 400 per video' },
     summary: {
       nl: 'Bedrijven willen dagelijks korte videos, maar hebben geen editor. Met AI-tools maak je die in minuten en verkoop je ze per stuk of als maandpakket.',
       en: 'Businesses want daily short videos but have no editor. With AI tools you make them in minutes and sell them per video or as a monthly pack.',
     },
     why: {
-      nl: [
-        'AI-videotools worden snel goedkoper en makkelijker.',
-        'Platforms belonen dagelijkse, korte content.',
-        'Het tekort aan betaalbare editors blijft groot.',
-      ],
-      en: [
-        'AI video tools are getting cheaper and easier fast.',
-        'Platforms reward daily, short-form content.',
-        'The shortage of affordable editors remains large.',
-      ],
+      nl: ['AI-videotools worden snel goedkoper en makkelijker.', 'Platforms belonen dagelijkse, korte content.', 'Het tekort aan betaalbare editors blijft groot.'],
+      en: ['AI video tools are getting cheaper and easier fast.', 'Platforms reward daily, short-form content.', 'The shortage of affordable editors remains large.'],
     },
     audience: {
       nl: 'Horeca, kapsalons, sportscholen en webshops zonder videoteam.',
       en: 'Restaurants, hair salons, gyms and webshops without a video team.',
     },
     moneyNote: {
-      nl: 'Bedrijven betalen per video, niet per maand, en de productiekosten met AI zijn laag. Een studio vraagt 200 tot 400 euro per video en 250 tot 1.190 euro per maand voor een contentpakket. Grotere bureaus rekenen 4.000 tot 21.500 euro per maand.',
-      en: 'Businesses pay per video, not per month, and AI keeps production costs low. A studio charges EUR 200 to 400 per video and EUR 250 to 1,190 per month for a content pack. Larger agencies charge EUR 4,000 to 21,500 per month.',
+      nl: 'Bedrijven betalen per video, niet per maand. Een studio vraagt 200 tot 400 euro per video en 250 tot 1.190 euro per maand voor een contentpakket.',
+      en: 'Businesses pay per video, not per month. A studio charges EUR 200 to 400 per video and EUR 250 to 1,190 per month for a content pack.',
     },
     money: {
       nl: [
@@ -225,10 +195,8 @@ const trendData: Record<string, any> = {
           difficulty: 'Medium',
           time: 'Enkele weken',
           cost: 'EUR 30 - 100 per maand',
-          levels:
-            'EUR 200 - 800 in maand 1 | EUR 2.000 - 5.000 na 6 maanden | EUR 10.000+ met vijf vaste klanten',
-          potential:
-            'Per video EUR 200 - 400. Maandretainer EUR 250 - 1.190. Grotere bureaus: EUR 4.000 - 21.500.',
+          levels: 'EUR 200 - 800 in maand 1 | EUR 2.000 - 5.000 na 6 maanden | EUR 10.000+ met vijf vaste klanten',
+          potential: 'Per video EUR 200 - 400. Maandretainer EUR 250 - 1.190.',
           tools: ['HeyGen', 'CapCut', 'Canva'],
           steps: [
             'Kies een type bedrijf, bijvoorbeeld horeca of kapsalons.',
@@ -245,10 +213,8 @@ const trendData: Record<string, any> = {
           difficulty: 'Medium',
           time: 'A few weeks',
           cost: 'EUR 30 - 100 per month',
-          levels:
-            'EUR 200 - 800 in month 1 | EUR 2,000 - 5,000 after 6 months | EUR 10,000+ with five regular clients',
-          potential:
-            'Per video EUR 200 - 400. Monthly retainer EUR 250 - 1,190. Larger agencies: EUR 4,000 - 21,500.',
+          levels: 'EUR 200 - 800 in month 1 | EUR 2,000 - 5,000 after 6 months | EUR 10,000+ with five regular clients',
+          potential: 'Per video EUR 200 - 400. Monthly retainer EUR 250 - 1,190.',
           tools: ['HeyGen', 'CapCut', 'Canva'],
           steps: [
             'Pick one business type, such as restaurants or hair salons.',
@@ -261,55 +227,38 @@ const trendData: Record<string, any> = {
       ],
     },
     risks: {
-      nl: [
-        'Veel aanbod met dezelfde tools, dus prijsdruk.',
-        'Platforms kunnen AI-content minder bereik geven.',
-        'Kwaliteit valt op als je niets aanpast.',
-      ],
-      en: [
-        'Lots of supply with the same tools, so price pressure.',
-        'Platforms may reduce reach for AI content.',
-        'Quality shows if you do not add your own touch.',
-      ],
+      nl: ['Veel aanbod met dezelfde tools, dus prijsdruk.', 'Platforms kunnen AI-content minder bereik geven.', 'Kwaliteit valt op als je niets aanpast.'],
+      en: ['Lots of supply with the same tools, so price pressure.', 'Platforms may reduce reach for AI content.', 'Quality shows if you do not add your own touch.'],
     },
   },
   'tiktok-shop-europa': {
     score: 86,
     growth: '+76%',
+    phaseKey: 'early',
     phase: { nl: 'Vroege groei', en: 'Early growth' },
     cat: 'E-commerce',
     exclusive: true,
-    name: {
-      nl: 'Verkopen via TikTok Shop in Europa',
-      en: 'Selling through TikTok Shop in Europe',
+    momentum: {
+      nl: 'Nieuwe markt, versnelt nog steeds.',
+      en: 'New market, still accelerating.',
     },
-    hook: {
-      nl: 'Commissie van 9 tot 18 procent per verkoop',
-      en: 'Commission of 9 to 18 percent per sale',
-    },
+    name: { nl: 'Verkopen via TikTok Shop in Europa', en: 'Selling through TikTok Shop in Europe' },
+    hook: { nl: 'Commissie van 9 tot 18 procent per verkoop', en: 'Commission of 9 to 18 percent per sale' },
     summary: {
-      nl: 'TikTok Shop is in juni 2026 geopend in Nederland, Polen, Belgie en Oostenrijk. De omzet in deze nieuwe markten groeide met 76 procent in een maand, en affiliate-verkopers pakken een groot deel daarvan.',
-      en: 'TikTok Shop opened in the Netherlands, Poland, Belgium and Austria in June 2026. Revenue in these new markets grew 76 percent in a month, and affiliate sellers take a large share of it.',
+      nl: 'TikTok Shop is in juni 2026 geopend in Nederland, Polen, Belgie en Oostenrijk. De omzet in deze nieuwe markten groeide met 76 procent in een maand.',
+      en: 'TikTok Shop opened in the Netherlands, Poland, Belgium and Austria in June 2026. Revenue in these new markets grew 76 percent in a month.',
     },
     why: {
-      nl: [
-        'Zes nieuwe Europese markten samen goed voor 33,3 miljoen euro in 30 dagen.',
-        'Nederland is met 8,0 miljoen euro de tweede markt, met 89 procent groei.',
-        'Bijna 70 procent van de verkopen loopt via affiliate-creators.',
-      ],
-      en: [
-        'Six new European markets together good for EUR 33.3 million in 30 days.',
-        'The Netherlands is the second market at EUR 8.0 million, growing 89 percent.',
-        'Almost 70 percent of sales run through affiliate creators.',
-      ],
+      nl: ['Zes nieuwe Europese markten samen goed voor 33,3 miljoen euro in 30 dagen.', 'Nederland is met 8,0 miljoen euro de tweede markt, met 89 procent groei.', 'Bijna 70 procent van de verkopen loopt via affiliate-creators.'],
+      en: ['Six new European markets together good for EUR 33.3 million in 30 days.', 'The Netherlands is the second market at EUR 8.0 million, growing 89 percent.', 'Almost 70 percent of sales run through affiliate creators.'],
     },
     audience: {
       nl: 'Kleine webshops, creators met een publiek, en merken die een nieuw kanaal zoeken.',
       en: 'Small webshops, creators with an audience, and brands looking for a new channel.',
     },
     moneyNote: {
-      nl: 'Affiliate-commissies lopen van 1 tot 80 procent, met een mediaan van 9 procent en driekwart van de omzet tussen 5 en 15 procent. Gezondheid zit het hoogst met 18 procent, huishoudelijke apparaten het laagst met 5 procent. Op een product van 30 euro is dat ongeveer 2,70 euro per verkoop.',
-      en: 'Affiliate commissions run from 1 to 80 percent, with a median of 9 percent and three quarters of revenue between 5 and 15 percent. Health is highest at 18 percent, household appliances lowest at 5 percent. On a EUR 30 product that is about EUR 2.70 per sale.',
+      nl: 'Affiliate-commissies lopen van 1 tot 80 procent, met een mediaan van 9 procent. Op een product van 30 euro is dat ongeveer 2,70 euro per verkoop.',
+      en: 'Affiliate commissions run from 1 to 80 percent, with a median of 9 percent. On a EUR 30 product that is about EUR 2.70 per sale.',
     },
     money: {
       nl: [
@@ -318,10 +267,8 @@ const trendData: Record<string, any> = {
           difficulty: 'Easy',
           time: 'Enkele weken',
           cost: 'EUR 0',
-          levels:
-            'EUR 100 - 500 in maand 1 | EUR 1.000 - 3.000 na 6 maanden | EUR 10.000+ met meerdere producten',
-          potential:
-            'Commissie 9 tot 18 procent per verkoop. Bij 500 verkopen van 30 euro is dat ongeveer 1.350 euro.',
+          levels: 'EUR 100 - 500 in maand 1 | EUR 1.000 - 3.000 na 6 maanden | EUR 10.000+ met meerdere producten',
+          potential: 'Commissie 9 tot 18 procent per verkoop.',
           tools: ['TikTok Shop', 'CapCut'],
           steps: [
             'Kies een categorie waar je zelf verstand van hebt.',
@@ -331,24 +278,6 @@ const trendData: Record<string, any> = {
           ],
           source: 'medialabs_2026',
         },
-        {
-          model: 'Eigen catalogus koppelen',
-          difficulty: 'Medium',
-          time: 'Enkele weken',
-          cost: 'EUR 100 - 500',
-          levels:
-            'EUR 300 - 1.000 in maand 1 | EUR 2.000 - 6.000 na 6 maanden | EUR 15.000+ met eigen voorraad',
-          potential:
-            'Je verkoopt zelf, dus je pakt de volle marge in plaats van alleen commissie.',
-          tools: ['TikTok Shop', 'Shopify'],
-          steps: [
-            'Kies tien producten met een marge boven 40 procent.',
-            'Koppel je catalogus aan TikTok Shop.',
-            'Maak per product drie videos met een prijs- of dealhaak.',
-            'Houd voorraad bij en herhaal wat verkoopt.',
-          ],
-          source: 'lengow_2026',
-        },
       ],
       en: [
         {
@@ -356,10 +285,8 @@ const trendData: Record<string, any> = {
           difficulty: 'Easy',
           time: 'A few weeks',
           cost: 'EUR 0',
-          levels:
-            'EUR 100 - 500 in month 1 | EUR 1,000 - 3,000 after 6 months | EUR 10,000+ with several products',
-          potential:
-            'Commission 9 to 18 percent per sale. At 500 sales of EUR 30 that is about EUR 1,350.',
+          levels: 'EUR 100 - 500 in month 1 | EUR 1,000 - 3,000 after 6 months | EUR 10,000+ with several products',
+          potential: 'Commission 9 to 18 percent per sale.',
           tools: ['TikTok Shop', 'CapCut'],
           steps: [
             'Pick a category you know something about.',
@@ -369,76 +296,41 @@ const trendData: Record<string, any> = {
           ],
           source: 'medialabs_2026',
         },
-        {
-          model: 'Connecting your own catalogue',
-          difficulty: 'Medium',
-          time: 'A few weeks',
-          cost: 'EUR 100 - 500',
-          levels:
-            'EUR 300 - 1,000 in month 1 | EUR 2,000 - 6,000 after 6 months | EUR 15,000+ with own stock',
-          potential:
-            'You sell directly, so you take the full margin instead of only a commission.',
-          tools: ['TikTok Shop', 'Shopify'],
-          steps: [
-            'Pick ten products with a margin above 40 percent.',
-            'Connect your catalogue to TikTok Shop.',
-            'Make three videos per product with a price or deal hook.',
-            'Track stock and repeat what sells.',
-          ],
-          source: 'lengow_2026',
-        },
       ],
     },
     risks: {
-      nl: [
-        'Commissies kunnen per maand veranderen.',
-        'Retouren gaan van je commissie af.',
-        'Vergunningen en btw-regels per land verschillen.',
-      ],
-      en: [
-        'Commission rates can change each month.',
-        'Returns are deducted from your commission.',
-        'Permits and VAT rules differ per country.',
-      ],
+      nl: ['Commissies kunnen per maand veranderen.', 'Retouren gaan van je commissie af.', 'Vergunningen en btw-regels per land verschillen.'],
+      en: ['Commission rates can change each month.', 'Returns are deducted from your commission.', 'Permits and VAT rules differ per country.'],
     },
   },
   'tweedehands-mode': {
     score: 84,
     growth: '+18%',
+    phaseKey: 'growing',
     phase: { nl: 'Groeiend', en: 'Growing' },
     cat: 'Duurzaamheid',
     exclusive: true,
-    name: {
-      nl: 'Tweedehands mode inkopen en verkopen',
-      en: 'Buying and selling pre-owned fashion',
+    momentum: {
+      nl: 'Groot en stabiel, groeit langzaam maar zeker.',
+      en: 'Large and stable, growing slowly but surely.',
     },
-    hook: {
-      nl: 'Britse verkoper: EUR 2.380 netto per maand',
-      en: 'UK reseller: EUR 2,380 net per month',
-    },
+    name: { nl: 'Tweedehands mode inkopen en verkopen', en: 'Buying and selling pre-owned fashion' },
+    hook: { nl: 'Britse verkoper: EUR 2.380 netto per maand', en: 'UK reseller: EUR 2,380 net per month' },
     summary: {
-      nl: 'Tweedehands mode groeit sneller dan nieuwe kleding. De Europese markt is 17,3 miljard euro en groeit met 8,5 procent per jaar. Kopers combineren nieuwe en tweedehands kleding in hetzelfde aankoopproces.',
-      en: 'Pre-owned fashion is growing faster than new clothing. The European market is EUR 17.3 billion and grows 8.5 percent a year. Buyers combine new and second-hand clothing in the same purchase journey.',
+      nl: 'Tweedehands mode groeit sneller dan nieuwe kleding. De Europese markt is 17,3 miljard euro en groeit met 8,5 procent per jaar.',
+      en: 'Pre-owned fashion is growing faster than new clothing. The European market is EUR 17.3 billion and grows 8.5 percent a year.',
     },
     why: {
-      nl: [
-        'De Europese markt groeit naar 26 miljard euro in 2030.',
-        'Jonge kopers zitten het sterkst in tweedehands, tot 91 procent in Frankrijk.',
-        'Online groeit het hardst en pakt aandeel van offline.',
-      ],
-      en: [
-        'The European market grows to EUR 26 billion by 2030.',
-        'Young buyers are strongest in second-hand, up to 91 percent in France.',
-        'Online grows fastest and takes share from offline.',
-      ],
+      nl: ['De Europese markt groeit naar 26 miljard euro in 2030.', 'Jonge kopers zitten het sterkst in tweedehands, tot 91 procent in Frankrijk.', 'Online groeit het hardst en pakt aandeel van offline.'],
+      en: ['The European market grows to EUR 26 billion by 2030.', 'Young buyers are strongest in second-hand, up to 91 percent in France.', 'Online grows fastest and takes share from offline.'],
     },
     audience: {
       nl: 'Kopers onder 34 jaar, en verkopers die hun kast willen opruimen.',
       en: 'Buyers under 34, and sellers who want to clear out their wardrobe.',
     },
     moneyNote: {
-      nl: 'Een Britse verkoper met 400 items, een gemiddelde prijs van 45 euro en 25 procent maandelijkse doorverkoop haalt ongeveer 4.500 euro omzet en 2.380 euro netto per maand. Een beginnende verkoper met 60 items verdient rond 490 euro netto, dus ongeveer 15 euro per uur. De sprong zit in de overstap naar groothandelinkoop.',
-      en: 'A UK reseller with 400 items, an average price of EUR 45 and 25 percent monthly sell-through takes about EUR 4,500 in revenue and EUR 2,380 net per month. A starter with 60 items earns around EUR 490 net, about EUR 15 per hour. The jump comes from moving to wholesale sourcing.',
+      nl: 'Een Britse verkoper met 400 items en 25 procent maandelijkse doorverkoop haalt ongeveer 2.380 euro netto per maand. De sprong zit in de overstap naar groothandelinkoop.',
+      en: 'A UK reseller with 400 items and 25 percent monthly sell-through takes about EUR 2,380 net per month. The jump comes from moving to wholesale sourcing.',
     },
     money: {
       nl: [
@@ -447,10 +339,8 @@ const trendData: Record<string, any> = {
           difficulty: 'Medium',
           time: 'Enkele weken',
           cost: 'EUR 200 - 500',
-          levels:
-            'EUR 200 - 600 in maand 1 | EUR 1.000 - 2.500 na 6 maanden | EUR 4.500+ met 400 items online',
-          potential:
-            'Marge op tweedehands is hoog: inkoop is vaak een derde van de verkoopprijs. Platformkosten liggen rond 7 procent.',
+          levels: 'EUR 200 - 600 in maand 1 | EUR 1.000 - 2.500 na 6 maanden | EUR 4.500+ met 400 items online',
+          potential: 'Marge op tweedehands is hoog: inkoop is vaak een derde van de verkoopprijs.',
           tools: ['Vinted', 'Depop', 'eBay'],
           steps: [
             'Kies een merk of stijl die snel verkoopt.',
@@ -460,24 +350,6 @@ const trendData: Record<string, any> = {
           ],
           source: 'messina_2026',
         },
-        {
-          model: 'Vintage webshop op eigen site',
-          difficulty: 'Medium',
-          time: 'Een maand of twee',
-          cost: 'EUR 300 - 800',
-          levels:
-            'EUR 300 - 800 in maand 1 | EUR 1.500 - 4.000 na 6 maanden | EUR 6.000+ met eigen merk en vaste aanvoer',
-          potential:
-            'Op je eigen site betaal je geen platformcommissie, maar wel advertentiekosten om kopers te vinden.',
-          tools: ['Shopify', 'Instagram'],
-          steps: [
-            'Kies een duidelijk thema, bijvoorbeeld workwear of denim.',
-            'Fotografeer alles in dezelfde stijl.',
-            'Bouw een volgersbasis op Instagram op.',
-            'Verkoop via je eigen site en houd voorraad bij.',
-          ],
-          source: 'decision_pattern_2026',
-        },
       ],
       en: [
         {
@@ -485,10 +357,8 @@ const trendData: Record<string, any> = {
           difficulty: 'Medium',
           time: 'A few weeks',
           cost: 'EUR 200 - 500',
-          levels:
-            'EUR 200 - 600 in month 1 | EUR 1,000 - 2,500 after 6 months | EUR 4,500+ with 400 items listed',
-          potential:
-            'Margins on second-hand are high: sourcing is often a third of the sale price. Platform fees sit around 7 percent.',
+          levels: 'EUR 200 - 600 in month 1 | EUR 1,000 - 2,500 after 6 months | EUR 4,500+ with 400 items listed',
+          potential: 'Margins on second-hand are high: sourcing is often a third of the sale price.',
           tools: ['Vinted', 'Depop', 'eBay'],
           steps: [
             'Pick a brand or style that sells fast.',
@@ -498,76 +368,41 @@ const trendData: Record<string, any> = {
           ],
           source: 'messina_2026',
         },
-        {
-          model: 'Vintage webshop on your own site',
-          difficulty: 'Medium',
-          time: 'A month or two',
-          cost: 'EUR 300 - 800',
-          levels:
-            'EUR 300 - 800 in month 1 | EUR 1,500 - 4,000 after 6 months | EUR 6,000+ with own brand and steady supply',
-          potential:
-            'On your own site you pay no platform commission, but you pay for ads to find buyers.',
-          tools: ['Shopify', 'Instagram'],
-          steps: [
-            'Pick a clear theme, such as workwear or denim.',
-            'Photograph everything in the same style.',
-            'Build a following on Instagram.',
-            'Sell through your own site and track stock.',
-          ],
-          source: 'decision_pattern_2026',
-        },
       ],
     },
     risks: {
-      nl: [
-        'Onverkochte voorraad kost geld en ruimte.',
-        'Fotos en verzending kosten veel tijd.',
-        'Kleding kan beschadigd aankomen, dus controleer bij inkoop.',
-      ],
-      en: [
-        'Unsold stock costs money and space.',
-        'Photos and shipping take a lot of time.',
-        'Items may arrive damaged, so check when sourcing.',
-      ],
+      nl: ['Onverkochte voorraad kost geld en ruimte.', 'Fotos en verzending kosten veel tijd.', 'Kleding kan beschadigd aankomen.'],
+      en: ['Unsold stock costs money and space.', 'Photos and shipping take a lot of time.', 'Items may arrive damaged.'],
     },
   },
   'hervulbare-schoonmaak': {
     score: 81,
     growth: '+10,4%',
+    phaseKey: 'growing',
     phase: { nl: 'Groeiend', en: 'Growing' },
     cat: 'Duurzaamheid',
     exclusive: false,
-    name: {
-      nl: 'Hervulbare schoonmaakproducten verkopen',
-      en: 'Selling refillable cleaning products',
+    momentum: {
+      nl: 'Regelmatige groei, gedreven door strengere verpakkingsregels.',
+      en: 'Steady growth, driven by tighter packaging rules.',
     },
-    hook: {
-      nl: 'Duitsland groeit 14,5 procent per jaar',
-      en: 'Germany growing 14.5 percent a year',
-    },
+    name: { nl: 'Hervulbare schoonmaakproducten verkopen', en: 'Selling refillable cleaning products' },
+    hook: { nl: 'Duitsland groeit 14,5 procent per jaar', en: 'Germany growing 14.5 percent a year' },
     summary: {
-      nl: 'Hervulbare en waterloze schoonmaakproducten groeien hard, omdat Europese regels rond verpakking vanaf augustus 2026 strenger worden. Online is met 41 procent het grootste verkoopkanaal.',
-      en: 'Refillable and waterless cleaning products are growing fast, as European packaging rules tighten from August 2026. Online is the largest sales channel at 41 percent.',
+      nl: 'Hervulbare en waterloze schoonmaakproducten groeien hard, omdat Europese regels rond verpakking vanaf augustus 2026 strenger worden.',
+      en: 'Refillable and waterless cleaning products are growing fast, as European packaging rules tighten from August 2026.',
     },
     why: {
-      nl: [
-        'De markt groeit van 5,62 miljard dollar in 2025 naar 6,21 miljard in 2026.',
-        'Europese verpakkingsregels vanaf augustus 2026 stimuleren hervulbare verpakkingen.',
-        'Duitsland is met 10 procent de grootste Europese markt en groeit 14,5 procent per jaar.',
-      ],
-      en: [
-        'The market grows from USD 5.62 billion in 2025 to 6.21 billion in 2026.',
-        'European packaging rules from August 2026 push refillable packaging.',
-        'Germany is the largest European market at 10 percent and grows 14.5 percent a year.',
-      ],
+      nl: ['De markt groeit van 5,62 miljard dollar in 2025 naar 6,21 miljard in 2026.', 'Europese verpakkingsregels stimuleren hervulbare verpakkingen.', 'Duitsland groeit 14,5 procent per jaar.'],
+      en: ['The market grows from USD 5.62 billion in 2025 to 6.21 billion in 2026.', 'European packaging rules push refillable packaging.', 'Germany grows 14.5 percent a year.'],
     },
     audience: {
       nl: 'Huishoudens die op verpakking willen besparen, en bedrijven met schoonmaakpersoneel.',
       en: 'Households looking to cut packaging, and businesses with cleaning staff.',
     },
     moneyNote: {
-      nl: 'Dit is een markt met vaste herhaalaankopen, dus de omzet per klant is lager maar terugkerend. Kao in Japan haalt 80 procent van zijn omzet uit navullingen en herbruikbare flessen. De marge op waterloze tabletten is hoger dan op vloeibare navullingen, omdat er geen water wordt vervoerd.',
-      en: 'This is a market with repeat purchases, so revenue per customer is lower but recurring. Kao in Japan takes 80 percent of its revenue from refills and reusable bottles. Margins on waterless tablets are higher than on liquid refills, because no water is shipped.',
+      nl: 'Dit is een markt met vaste herhaalaankopen, dus de omzet per klant is lager maar terugkerend. Reken op 20 tot 30 euro per klant per maand.',
+      en: 'This is a market with repeat purchases, so revenue per customer is lower but recurring. Expect EUR 20 to 30 per customer per month.',
     },
     money: {
       nl: [
@@ -576,11 +411,9 @@ const trendData: Record<string, any> = {
           difficulty: 'Hard',
           time: 'Enkele maanden',
           cost: 'EUR 1.000 - 3.000',
-          levels:
-            'EUR 500 - 1.500 in maand 1 | EUR 3.000 - 8.000 na 6 maanden | EUR 20.000+ met abonnementen',
-          potential:
-            'Bij herhaalaankopen bouw je omzet op per klant. Reken op 20 tot 30 euro per klant per maand.',
-          tools: ['Shopify', 'Sterk merk', 'Groothandel'],
+          levels: 'EUR 500 - 1.500 in maand 1 | EUR 3.000 - 8.000 na 6 maanden | EUR 20.000+ met abonnementen',
+          potential: 'Bij herhaalaankopen bouw je omzet op per klant.',
+          tools: ['Shopify', 'Groothandel'],
           steps: [
             'Kies een klein assortiment van drie tot vijf producten.',
             'Zoek een producent voor tabletten of concentraten.',
@@ -589,24 +422,6 @@ const trendData: Record<string, any> = {
           ],
           source: 'tbrc_2026',
         },
-        {
-          model: 'Hervulstation of navulservice in je eigen omgeving',
-          difficulty: 'Hard',
-          time: 'Enkele maanden',
-          cost: 'EUR 2.000 - 5.000',
-          levels:
-            'EUR 500 - 1.500 in maand 1 | EUR 2.500 - 6.000 na 6 maanden | EUR 15.000+ met meerdere locaties',
-          potential:
-            'Lokale dienstverlening met vaste klanten, dus minder advertentiekosten dan online.',
-          tools: ['Lokale samenwerking', 'Voorraad navulling'],
-          steps: [
-            'Zoek een locatie met veel voetverkeer, of werk samen met een winkel.',
-            'Zet een navulstation neer met een paar geuren.',
-            'Laat klanten hun eigen fles meenemen.',
-            'Verkoop ook een startpakket aan nieuwe klanten.',
-          ],
-          source: 'fmi_2026',
-        },
       ],
       en: [
         {
@@ -614,11 +429,9 @@ const trendData: Record<string, any> = {
           difficulty: 'Hard',
           time: 'A few months',
           cost: 'EUR 1,000 - 3,000',
-          levels:
-            'EUR 500 - 1,500 in month 1 | EUR 3,000 - 8,000 after 6 months | EUR 20,000+ with subscriptions',
-          potential:
-            'Repeat purchases build revenue per customer. Expect EUR 20 to 30 per customer per month.',
-          tools: ['Shopify', 'Strong brand', 'Wholesale'],
+          levels: 'EUR 500 - 1,500 in month 1 | EUR 3,000 - 8,000 after 6 months | EUR 20,000+ with subscriptions',
+          potential: 'Repeat purchases build revenue per customer.',
+          tools: ['Shopify', 'Wholesale'],
           steps: [
             'Pick a small range of three to five products.',
             'Find a producer for tablets or concentrates.',
@@ -627,76 +440,41 @@ const trendData: Record<string, any> = {
           ],
           source: 'tbrc_2026',
         },
-        {
-          model: 'Refill station or refill service locally',
-          difficulty: 'Hard',
-          time: 'A few months',
-          cost: 'EUR 2,000 - 5,000',
-          levels:
-            'EUR 500 - 1,500 in month 1 | EUR 2,500 - 6,000 after 6 months | EUR 15,000+ with several locations',
-          potential:
-            'Local service with regular customers, so lower ad costs than online.',
-          tools: ['Local partnership', 'Refill stock'],
-          steps: [
-            'Find a location with foot traffic, or partner with a shop.',
-            'Set up a refill station with a few scents.',
-            'Let customers bring their own bottle.',
-            'Also sell a starter kit to new customers.',
-          ],
-          source: 'fmi_2026',
-        },
       ],
     },
     risks: {
-      nl: [
-        'Vergunningen en regels rond chemische producten.',
-        'Opstartkosten zijn hoger dan bij diensten.',
-        'Grote merken zoals Unilever en Henkel zitten al in deze markt.',
-      ],
-      en: [
-        'Permits and rules around chemical products.',
-        'Startup costs are higher than for services.',
-        'Large brands such as Unilever and Henkel are already in this market.',
-      ],
+      nl: ['Vergunningen en regels rond chemische producten.', 'Opstartkosten zijn hoger dan bij diensten.', 'Grote merken zitten al in deze markt.'],
+      en: ['Permits and rules around chemical products.', 'Startup costs are higher than for services.', 'Large brands are already in this market.'],
     },
   },
   'refurbished-inkopen': {
     score: 79,
     growth: '+42%',
-    phase: { nl: 'Bekend', en: 'Known' },
+    phaseKey: 'saturated',
+    phase: { nl: 'Verzadigd', en: 'Saturated' },
     cat: 'E-commerce',
     exclusive: false,
-    name: {
-      nl: 'Refurbished toestellen inkopen en doorverkopen',
-      en: 'Buying and reselling refurbished devices',
+    momentum: {
+      nl: 'Groeit nog, maar steeds langzamer.',
+      en: 'Still growing, but slower each month.',
     },
-    hook: {
-      nl: 'Brutomarge rond 38 procent',
-      en: 'Gross margin around 38 percent',
-    },
+    name: { nl: 'Refurbished toestellen inkopen en doorverkopen', en: 'Buying and reselling refurbished devices' },
+    hook: { nl: 'Brutomarge rond 38 procent', en: 'Gross margin around 38 percent' },
     summary: {
-      nl: 'Gecertificeerde marktplaatsen voor refurbished elektronica groeien, omdat kopers premium kwaliteit willen tegen een lagere prijs en minder afval.',
-      en: 'Certified refurbished electronics marketplaces are growing, as buyers want premium quality at a lower price with less waste.',
+      nl: 'Gecertificeerde marktplaatsen voor refurbished elektronica groeien, omdat kopers premium kwaliteit willen tegen een lagere prijs.',
+      en: 'Certified refurbished electronics marketplaces are growing, as buyers want premium quality at a lower price.',
     },
     why: {
-      nl: [
-        'Prijzen van nieuwe toestellen blijven hoog en stijgen door duurdere geheugenchips.',
-        'Duurzaamheid wordt een aankoopargument.',
-        'Garantie en keuring maken tweedehands betrouwbaar.',
-      ],
-      en: [
-        'Prices of new devices stay high and rise with more expensive memory chips.',
-        'Sustainability becomes a buying argument.',
-        'Warranty and grading make second-hand reliable.',
-      ],
+      nl: ['Prijzen van nieuwe toestellen blijven hoog.', 'Duurzaamheid wordt een aankoopargument.', 'Garantie en keuring maken tweedehands betrouwbaar.'],
+      en: ['Prices of new devices stay high.', 'Sustainability becomes a buying argument.', 'Warranty and grading make second-hand reliable.'],
     },
     audience: {
       nl: 'Prijsbewuste kopers, studenten, en bedrijven die apparatuur inkopen.',
       en: 'Price-conscious buyers, students, and businesses buying equipment.',
     },
     moneyNote: {
-      nl: 'De verkoop van refurbished smartphones steeg 38 procent in 2025 en nog eens 39,4 procent in het eerste kwartaal van 2026. De gemiddelde inruilprijs van een smartphone in Europa is 189 euro, en 54 procent van de verkopen zit tussen 200 en 400 euro.',
-      en: 'Refurbished smartphone sales rose 38 percent in 2025 and another 39.4 percent in the first quarter of 2026. The average trade-in price of a smartphone in Europe is EUR 189, and 54 percent of sales sit between EUR 200 and 400.',
+      nl: 'De verkoop van refurbished smartphones steeg 38 procent in 2025 en nog eens 39,4 procent in het eerste kwartaal van 2026. De gemiddelde inruilprijs is 189 euro.',
+      en: 'Refurbished smartphone sales rose 38 percent in 2025 and another 39.4 percent in the first quarter of 2026. The average trade-in price is EUR 189.',
     },
     money: {
       nl: [
@@ -705,10 +483,8 @@ const trendData: Record<string, any> = {
           difficulty: 'Medium',
           time: 'Enkele weken',
           cost: 'EUR 200 - 500',
-          levels:
-            'EUR 100 - 400 in maand 1 | EUR 800 - 2.500 na 6 maanden | EUR 10.000+ met eigen voorraad en team',
-          potential:
-            'Brutomarge op refurbished ligt rond 38,8 procent, en gereviseerde telefoons halen meer dan twee keer de marge van nieuwe.',
+          levels: 'EUR 100 - 400 in maand 1 | EUR 800 - 2.500 na 6 maanden | EUR 10.000+ met eigen voorraad en team',
+          potential: 'Brutomarge ligt rond 38,8 procent. Gereviseerde telefoons halen meer dan twee keer de marge van nieuwe.',
           tools: ['Marktplaats', 'Back Market', 'eBay'],
           steps: [
             'Kies een categorie, bijvoorbeeld laptops of telefoons.',
@@ -725,10 +501,8 @@ const trendData: Record<string, any> = {
           difficulty: 'Medium',
           time: 'A few weeks',
           cost: 'EUR 200 - 500',
-          levels:
-            'EUR 100 - 400 in month 1 | EUR 800 - 2,500 after 6 months | EUR 10,000+ with own stock and a team',
-          potential:
-            'Gross margin on refurbished sits around 38.8%, and refurbished phones earn more than twice the margin of new ones.',
+          levels: 'EUR 100 - 400 in month 1 | EUR 800 - 2,500 after 6 months | EUR 10,000+ with own stock and a team',
+          potential: 'Gross margin sits around 38.8%. Refurbished phones earn more than twice the margin of new ones.',
           tools: ['Marktplaats', 'Back Market', 'eBay'],
           steps: [
             'Pick one category, such as laptops or phones.',
@@ -741,55 +515,38 @@ const trendData: Record<string, any> = {
       ],
     },
     risks: {
-      nl: [
-        'Defecte toestellen zorgen voor kosten en klachten.',
-        'Concurrentie van grote platforms met lagere prijzen.',
-        'Regels rond garantie vragen administratie.',
-      ],
-      en: [
-        'Faulty devices create costs and complaints.',
-        'Competition from large platforms with lower prices.',
-        'Warranty rules require administration.',
-      ],
+      nl: ['Defecte toestellen zorgen voor kosten en klachten.', 'Concurrentie van grote platforms met lagere prijzen.', 'Regels rond garantie vragen administratie.'],
+      en: ['Faulty devices create costs and complaints.', 'Competition from large platforms with lower prices.', 'Warranty rules require administration.'],
     },
   },
   'somatische-wellness': {
     score: 76,
     growth: '+64%',
+    phaseKey: 'early',
     phase: { nl: 'Vroege groei', en: 'Early growth' },
     cat: 'Wellness',
     exclusive: false,
-    name: {
-      nl: 'Somatische en traditionele wellness verkopen',
-      en: 'Selling somatic and traditional wellness',
+    momentum: {
+      nl: 'Vroeg en snel stijgend, nog weinig aanbod.',
+      en: 'Early and rising fast, still little supply.',
     },
-    hook: {
-      nl: 'Menselijke content verslaat AI-content',
-      en: 'Human content beats AI content',
-    },
+    name: { nl: 'Somatische en traditionele wellness verkopen', en: 'Selling somatic and traditional wellness' },
+    hook: { nl: 'Menselijke content verslaat AI-content', en: 'Human content beats AI content' },
     summary: {
-      nl: 'Consumenten keren zich af van biohacking en zoeken somatische en traditionele praktijken. Tegelijk zetten ze menselijke content op nummer een, en ziet 61 procent vaak AI-reclame die ze wantrouwen.',
-      en: 'Consumers are turning away from biohacking towards somatic and traditional practices. At the same time they rank human content first, and 61 percent often see AI ads they distrust.',
+      nl: 'Consumenten keren zich af van biohacking en zoeken somatische en traditionele praktijken. Tegelijk zetten ze menselijke content op nummer een.',
+      en: 'Consumers are turning away from biohacking towards somatic and traditional practices. At the same time they rank human content first.',
     },
     why: {
-      nl: [
-        'Somatische en traditionele praktijken vervangen biohacking op sociale media.',
-        'Consumenten noemen menselijke content de belangrijkste prioriteit voor merken.',
-        '61 procent ziet vaak AI-reclame en wantrouwt die.',
-      ],
-      en: [
-        'Somatic and traditional practices are replacing biohacking on social media.',
-        'Consumers call human content the top priority for brands.',
-        '61 percent often see AI ads and distrust them.',
-      ],
+      nl: ['Somatische praktijken vervangen biohacking op sociale media.', 'Consumenten noemen menselijke content de belangrijkste prioriteit.', '61 procent ziet vaak AI-reclame en wantrouwt die.'],
+      en: ['Somatic practices are replacing biohacking on social media.', 'Consumers call human content the top priority.', '61 percent often see AI ads and distrust them.'],
     },
     audience: {
       nl: 'Mensen tussen 25 en 45 die aan lichaamsbewustzijn werken, en therapeuten die online willen werken.',
       en: 'People aged 25 to 45 working on body awareness, and therapists wanting to work online.',
     },
     moneyNote: {
-      nl: 'De trend is hier dat menselijkheid het verschil maakt. Wie zelf op camera staat en een echte praktijk laat zien, verslaat geautomatiseerde content. Dat betekent minder volume en meer persoonlijkheid, en dat is precies waar hogere prijzen mogelijk zijn.',
-      en: 'The trend here is that humanity is the difference. Someone who appears on camera themselves and shows real practice beats automated content. That means less volume and more personality, which is exactly where higher prices become possible.',
+      nl: 'Menselijkheid maakt hier het verschil. Wie zelf op camera staat verslaat geautomatiseerde content, en dat maakt hogere prijzen mogelijk.',
+      en: 'Humanity is the difference here. Someone who appears on camera beats automated content, which makes higher prices possible.',
     },
     money: {
       nl: [
@@ -798,10 +555,8 @@ const trendData: Record<string, any> = {
           difficulty: 'Medium',
           time: 'Enkele weken',
           cost: 'EUR 50 - 200',
-          levels:
-            'EUR 200 - 800 in maand 1 | EUR 1.500 - 4.000 na 6 maanden | EUR 8.000+ met groepssessies',
-          potential:
-            'Een individuele sessie levert 60 tot 120 euro op. Een groepscursus met tien deelnemers van 50 euro is 500 euro per ronde.',
+          levels: 'EUR 200 - 800 in maand 1 | EUR 1.500 - 4.000 na 6 maanden | EUR 8.000+ met groepssessies',
+          potential: 'Een sessie levert 60 tot 120 euro op. Een groepscursus met tien deelnemers is 500 euro per ronde.',
           tools: ['Zoom', 'Eigen website', 'Instagram'],
           steps: [
             'Kies een specifiek probleem dat je oplost.',
@@ -818,10 +573,8 @@ const trendData: Record<string, any> = {
           difficulty: 'Medium',
           time: 'A few weeks',
           cost: 'EUR 50 - 200',
-          levels:
-            'EUR 200 - 800 in month 1 | EUR 1,500 - 4,000 after 6 months | EUR 8,000+ with group sessions',
-          potential:
-            'A single session brings EUR 60 to 120. A group course with ten participants at EUR 50 is EUR 500 per round.',
+          levels: 'EUR 200 - 800 in month 1 | EUR 1,500 - 4,000 after 6 months | EUR 8,000+ with group sessions',
+          potential: 'A session brings EUR 60 to 120. A group course with ten participants is EUR 500 per round.',
           tools: ['Zoom', 'Own website', 'Instagram'],
           steps: [
             'Pick a specific problem you solve.',
@@ -834,16 +587,8 @@ const trendData: Record<string, any> = {
       ],
     },
     risks: {
-      nl: [
-        'Gezondheidsclaims zijn aan regels gebonden.',
-        'Je moet zelf zichtbaar durven zijn, dat is niet voor iedereen weggelegd.',
-        'De markt is vol met niet-opgeleide aanbieders.',
-      ],
-      en: [
-        'Health claims are bound by rules.',
-        'You have to be visible yourself, which is not for everyone.',
-        'The market is full of untrained providers.',
-      ],
+      nl: ['Gezondheidsclaims zijn aan regels gebonden.', 'Je moet zelf zichtbaar durven zijn.', 'De markt is vol met niet-opgeleide aanbieders.'],
+      en: ['Health claims are bound by rules.', 'You have to be visible yourself.', 'The market is full of untrained providers.'],
     },
   },
 };
@@ -851,7 +596,7 @@ const trendData: Record<string, any> = {
 const ui = {
   nl: {
     back: 'Terug naar trends',
-    score: 'Trendscore',
+    score: 'Tasis Opportunity Score',
     growth: 'Groei',
     periode: 'in acht weken',
     phase: 'Fase',
@@ -875,7 +620,7 @@ const ui = {
   },
   en: {
     back: 'Back to trends',
-    score: 'Trend score',
+    score: 'Tasis Opportunity Score',
     growth: 'Growth',
     periode: 'over eight weeks',
     phase: 'Phase',
@@ -914,16 +659,11 @@ export default function TrendDetail() {
   if (!trend) {
     return (
       <main className="mx-auto max-w-4xl px-6 py-20">
-        <Link
-          href="/trends"
-          className="text-emerald-600 underline dark:text-emerald-400"
-        >
+        <Link href="/trends" className="text-emerald-600 underline dark:text-emerald-400">
           {lang === 'nl' ? 'Terug naar trends' : 'Back to trends'}
         </Link>
         <p className="mt-6">
-          {lang === 'nl'
-            ? 'Deze kans bestaat niet.'
-            : 'This opportunity does not exist.'}
+          {lang === 'nl' ? 'Deze kans bestaat niet.' : 'This opportunity does not exist.'}
         </p>
       </main>
     );
@@ -931,7 +671,7 @@ export default function TrendDetail() {
 
   const t = ui[lang];
   const card =
-    'rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900';
+    'rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900';
   const muted = 'text-slate-500 dark:text-slate-400';
   const label = 'text-xs font-semibold uppercase tracking-wide ' + muted;
   const badgeGold =
@@ -963,7 +703,7 @@ export default function TrendDetail() {
         )}
       </div>
 
-      <h1 className="mt-4 text-3xl font-bold leading-tight md:text-4xl">
+      <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight md:text-4xl">
         {trend.name[lang]}
       </h1>
 
@@ -1004,8 +744,16 @@ export default function TrendDetail() {
         </div>
       </div>
 
+      <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
+        <PhaseBar
+          phase={trend.phaseKey}
+          momentum={trend.momentum[lang]}
+          nl={lang === 'nl'}
+        />
+      </div>
+
       {trend.exclusive && (
-        <div className="mt-8 flex flex-wrap items-center gap-3 rounded-xl border border-amber-500/60 bg-amber-500/10 p-5">
+        <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-amber-500/60 bg-amber-500/10 p-5">
           <span className="text-amber-700 dark:text-amber-300">&#128274;</span>
           <p className="flex-1 text-sm">{t.ctaText}</p>
           <Link
@@ -1038,7 +786,7 @@ export default function TrendDetail() {
         <h2 className="text-xl font-bold">{t.money}</h2>
         <p className={`mt-2 text-sm ${muted}`}>{t.estimate}</p>
 
-        <div className="mt-5 rounded-xl border border-emerald-500/40 bg-emerald-500/5 p-5">
+        <div className="mt-5 rounded-2xl border border-emerald-500/40 bg-emerald-500/5 p-5">
           <p className="text-xs font-semibold uppercase text-emerald-700 dark:text-emerald-300">
             {t.moneyNote}
           </p>
@@ -1107,7 +855,7 @@ export default function TrendDetail() {
       </section>
 
       <section className="mt-12">
-        <div className="rounded-xl border border-amber-500/40 bg-amber-500/5 p-6">
+        <div className="rounded-2xl border border-amber-500/40 bg-amber-500/5 p-6">
           <div className="flex items-center gap-2">
             <span className="text-amber-600 dark:text-amber-400">&#9888;</span>
             <h2 className="text-lg font-bold">{t.risks}</h2>
