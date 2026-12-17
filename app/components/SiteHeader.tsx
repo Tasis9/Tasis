@@ -50,12 +50,17 @@ export default function SiteHeader() {
     document.documentElement.classList.toggle('dark', theme === 'dark');
   }, [theme, ready]);
 
+  function logout() {
+    document.cookie = 'sb-access-token=; Max-Age=0; path=/';
+    window.location.reload();
+  }
+
   const nl = lang === 'nl';
   const muted = 'text-slate-500 dark:text-slate-400';
   const select =
     'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100';
   const iconBtn =
-    'flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 text-slate-600 transition hover:border-emerald-500 hover:text-emerald-600 dark:border-slate-600 dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400';
+    'flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 text-slate-600 transition hover:border-emerald-500 hover:text-emerald-600 dark:border-slate-600 dark:text-slate-300 dark:hover:border-amber-400 dark:hover:text-amber-400';
 
   const links = [
     { href: '/', label: 'Home' },
@@ -69,11 +74,13 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/85 backdrop-blur dark:border-slate-800 dark:bg-slate-950/85">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-4">
         <Link href="/" className="flex items-center gap-3">
-          <Logo size={32} />
+          <Logo size={32} className="dark:hidden" />
+          <Logo size={32} className="hidden dark:block" gold />
+
           <span className="flex flex-col leading-tight">
             <span className="text-lg font-bold tracking-tight">
               Tasis{' '}
-              <span className="font-light text-sky-600 dark:text-sky-400">
+              <span className="font-light text-sky-600 dark:font-normal dark:text-amber-300">
                 Europe
               </span>
             </span>
@@ -90,8 +97,8 @@ export default function SiteHeader() {
               href={l.href}
               className={
                 path === l.href
-                  ? 'font-semibold text-emerald-600 dark:text-emerald-400'
-                  : 'text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400'
+                  ? 'font-semibold text-emerald-600 dark:text-amber-300'
+                  : 'text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-amber-300'
               }
             >
               {l.label}
@@ -100,6 +107,13 @@ export default function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link
+            href="/login"
+            className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-emerald-500 dark:border-slate-600 dark:text-slate-200 dark:hover:border-amber-400"
+          >
+            {nl ? 'Inloggen' : 'Sign in'}
+          </Link>
+
           <select
             aria-label="Language"
             value={lang}
@@ -116,7 +130,7 @@ export default function SiteHeader() {
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
             className={
               theme === 'dark'
-                ? iconBtn + ' border-emerald-400 text-emerald-400'
+                ? iconBtn + ' border-amber-400/60 text-amber-300'
                 : iconBtn
             }
           >
