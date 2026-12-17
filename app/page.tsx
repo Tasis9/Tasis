@@ -18,9 +18,11 @@ function scoreBar(score: number) {
 }
 
 const catLabel: Record<string, string> = {
-  Creators: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-  Technologie: 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
-  'E-commerce': 'bg-violet-500/10 text-violet-700 dark:text-violet-300',
+  Creators: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300',
+  Technologie: 'bg-sky-500/15 text-sky-800 dark:text-sky-300',
+  'E-commerce': 'bg-violet-500/15 text-violet-800 dark:text-violet-300',
+  Duurzaamheid: 'bg-teal-500/15 text-teal-800 dark:text-teal-300',
+  Wellness: 'bg-rose-500/15 text-rose-800 dark:text-rose-300',
 };
 
 const trends = [
@@ -57,6 +59,54 @@ const trends = [
     exclusive: true,
   },
   {
+    slug: 'tiktok-shop-europa',
+    name: {
+      nl: 'Verkopen via TikTok Shop in Europa',
+      en: 'Selling through TikTok Shop in Europe',
+    },
+    cat: { nl: 'E-commerce', en: 'E-commerce' },
+    score: 86,
+    growth: '+76%',
+    phase: { nl: 'Vroege groei', en: 'Early growth' },
+    hook: {
+      nl: 'Commissie van 9 tot 18 procent per verkoop',
+      en: 'Commission of 9 to 18 percent per sale',
+    },
+    exclusive: true,
+  },
+  {
+    slug: 'tweedehands-mode',
+    name: {
+      nl: 'Tweedehands mode inkopen en verkopen',
+      en: 'Buying and selling pre-owned fashion',
+    },
+    cat: { nl: 'Duurzaamheid', en: 'Duurzaamheid' },
+    score: 84,
+    growth: '+18%',
+    phase: { nl: 'Groeiend', en: 'Growing' },
+    hook: {
+      nl: 'Britse verkoper: EUR 2.380 netto per maand',
+      en: 'UK reseller: EUR 2,380 net per month',
+    },
+    exclusive: true,
+  },
+  {
+    slug: 'hervulbare-schoonmaak',
+    name: {
+      nl: 'Hervulbare schoonmaakproducten verkopen',
+      en: 'Selling refillable cleaning products',
+    },
+    cat: { nl: 'Duurzaamheid', en: 'Duurzaamheid' },
+    score: 81,
+    growth: '+10,4%',
+    phase: { nl: 'Groeiend', en: 'Growing' },
+    hook: {
+      nl: 'Duitsland groeit 14,5 procent per jaar',
+      en: 'Germany growing 14.5 percent a year',
+    },
+    exclusive: false,
+  },
+  {
     slug: 'refurbished-inkopen',
     name: {
       nl: 'Refurbished toestellen inkopen en doorverkopen',
@@ -69,6 +119,22 @@ const trends = [
     hook: {
       nl: 'Brutomarge rond 38 procent',
       en: 'Gross margin around 38 percent',
+    },
+    exclusive: false,
+  },
+  {
+    slug: 'somatische-wellness',
+    name: {
+      nl: 'Somatische en traditionele wellness verkopen',
+      en: 'Selling somatic and traditional wellness',
+    },
+    cat: { nl: 'Wellness', en: 'Wellness' },
+    score: 76,
+    growth: '+64%',
+    phase: { nl: 'Vroege groei', en: 'Early growth' },
+    hook: {
+      nl: 'Menselijke content verslaat AI-content',
+      en: 'Human content beats AI content',
     },
     exclusive: false,
   },
@@ -85,7 +151,8 @@ export default function Home() {
   const nl = lang === 'nl';
   const muted = 'text-slate-500 dark:text-slate-400';
   const card =
-    'group flex flex-col rounded-xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:hover:border-emerald-500';
+    'group flex flex-col rounded-xl border border-slate-800 bg-slate-900 p-6 text-slate-100 transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900';
+  const cardLabel = 'text-white';
   const badgeGold =
     'rounded border border-amber-500/60 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-700 dark:border-amber-400/60 dark:text-amber-300';
   const badgeGreen =
@@ -135,7 +202,7 @@ export default function Home() {
               <div className="flex items-center justify-between">
                 <span
                   className={`rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${
-                    catLabel[tr.cat.nl] || 'bg-slate-500/10'
+                    catLabel[tr.cat.nl] || 'bg-slate-500/15 text-slate-800'
                   }`}
                 >
                   {tr.cat[lang]}
@@ -147,36 +214,36 @@ export default function Home() {
                 )}
               </div>
 
-              <h3 className="mt-4 text-lg font-semibold leading-snug">
+              <h3 className={`mt-4 text-lg font-semibold leading-snug ${cardLabel}`}>
                 {tr.name[lang]}
               </h3>
 
-              <p className="mt-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+              <p className="mt-2 text-sm font-medium text-emerald-400">
                 {tr.hook[lang]}
               </p>
 
               <div className="mt-5 flex items-center justify-between text-sm">
-                <span className={muted}>
+                <span className="text-slate-300">
                   Score{' '}
                   <span className={`font-bold ${scoreColor(tr.score)}`}>
                     {tr.score}
                   </span>
                 </span>
-                <span className="rounded-full bg-emerald-500/10 px-2 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+                <span className="rounded-full bg-emerald-500/20 px-2 py-1 text-xs font-semibold text-emerald-300">
                   {tr.growth}
                 </span>
               </div>
 
-              <div className="mt-2 h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700">
+              <div className="mt-2 h-1.5 w-full rounded-full bg-slate-700">
                 <div
                   className={`h-1.5 rounded-full ${scoreBar(tr.score)}`}
                   style={{ width: `${tr.score}%` }}
                 />
               </div>
 
-              <div className={`mt-5 flex items-center justify-between text-xs ${muted}`}>
+              <div className="mt-5 flex items-center justify-between text-xs text-slate-400">
                 <span>{tr.phase[lang]}</span>
-                <span className="font-semibold text-emerald-600 opacity-0 transition group-hover:opacity-100 dark:text-emerald-400">
+                <span className="font-semibold text-emerald-400 opacity-0 transition group-hover:opacity-100">
                   {nl ? 'Bekijk kans' : 'View opportunity'} &rarr;
                 </span>
               </div>
@@ -190,25 +257,25 @@ export default function Home() {
           {nl ? 'Zo werkt het' : 'How it works'}
         </h2>
         <div className="mt-6 grid gap-5 md:grid-cols-3">
-          <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
-            <p className="text-2xl font-bold text-emerald-500">1</p>
-            <p className="mt-2 text-sm">
+          <div className="rounded-xl border border-slate-800 bg-slate-900 p-6 text-slate-100">
+            <p className="text-2xl font-bold text-emerald-400">1</p>
+            <p className="mt-2 text-sm text-slate-300">
               {nl
                 ? 'Signalen verzamelen uit Europese bronnen, marktplaatsen en communities.'
                 : 'Signals collected from European sources, marketplaces and communities.'}
             </p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
-            <p className="text-2xl font-bold text-emerald-500">2</p>
-            <p className="mt-2 text-sm">
+          <div className="rounded-xl border border-slate-800 bg-slate-900 p-6 text-slate-100">
+            <p className="text-2xl font-bold text-emerald-400">2</p>
+            <p className="mt-2 text-sm text-slate-300">
               {nl
                 ? 'Trends scoren op groei, versnelling, nieuwheid en betrouwbaarheid.'
                 : 'Trends scored on growth, acceleration, novelty and reliability.'}
             </p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
-            <p className="text-2xl font-bold text-emerald-500">3</p>
-            <p className="mt-2 text-sm">
+          <div className="rounded-xl border border-slate-800 bg-slate-900 p-6 text-slate-100">
+            <p className="text-2xl font-bold text-emerald-400">3</p>
+            <p className="mt-2 text-sm text-slate-300">
               {nl
                 ? 'Per trend zie je het verdienmodel: businessmodel, kosten en opbrengstpotentieel.'
                 : 'Each trend shows the money side: business model, costs and earning potential.'}
