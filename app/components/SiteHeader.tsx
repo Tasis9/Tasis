@@ -51,8 +51,13 @@ export default function SiteHeader() {
   return (
     <header className="border-b border-slate-200 dark:border-slate-800">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-4">
-        <Link href="/" className="flex flex-col">
-          <span className="text-xl font-bold">Tasis</span>
+        <Link href="/" className="flex flex-col leading-tight">
+          <span className="text-xl font-bold">
+            Tasis{' '}
+            <span className="font-light text-emerald-600 dark:text-emerald-400">
+              Europe
+            </span>
+          </span>
           <span className={`text-xs ${muted}`}>
             {nl ? 'Zie wat morgen groeit.' : 'See what grows tomorrow.'}
           </span>
