@@ -78,6 +78,7 @@ export default function SiteHeader() {
     { href: '/trends', label: 'Trends' },
     { href: '/pricing', label: nl ? 'Prijzen' : 'Pricing' },
     { href: '/about', label: nl ? 'Werkwijze' : 'How it works' },
+    { href: '/about-us', label: nl ? 'Over ons' : 'About us' },
   ];
 
   return (
@@ -125,7 +126,15 @@ export default function SiteHeader() {
           <button
             type="button"
             aria-label={theme === 'dark' ? 'Light mode' : 'Dark mode'}
-            title={theme === 'dark' ? (nl ? 'Lichte modus' : 'Light mode') : nl ? 'Donkere modus' : 'Dark mode'}
+            title={
+              theme === 'dark'
+                ? nl
+                  ? 'Lichte modus'
+                  : 'Light mode'
+                : nl
+                ? 'Donkere modus'
+                : 'Dark mode'
+            }
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
             className={
               theme === 'dark'
