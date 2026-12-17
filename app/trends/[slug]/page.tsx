@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
+import PhaseBar from '../../components/PhaseBar';
 import SaveButton from '../../components/SaveButton';
 
 type Lang = 'nl' | 'en';
@@ -79,6 +80,10 @@ const trendData: Record<string, any> = {
       nl: 'Groeit al acht weken op een rij, nog geen teken van afvlakking.',
       en: 'Growing for eight weeks straight, no sign of levelling off yet.',
     },
+    barrier: {
+      nl: 'Je hebt duizend abonnees en vierduizend kijkuren nodig voordat YouTube überhaupt gaat uitbetalen. Dat duurt bij dagelijkse Shorts vaak maanden, niet weken.',
+      en: 'You need a thousand subscribers and four thousand watch hours before YouTube pays out at all. With daily Shorts that often takes months, not weeks.',
+    },
     name: { nl: 'GTA 6 Shortskanaal', en: 'GTA 6 Shorts channel' },
     hook: { nl: 'EUR 500 tot 2.500 per maand na zes maanden', en: 'EUR 500 to 2,500 per month after six months' },
     summary: {
@@ -110,20 +115,21 @@ const trendData: Record<string, any> = {
         {
           model: 'YouTube Shorts-kanaal',
           difficulty: 'Easy',
-          time: 'Enkele weken',
+          time: 'Maanden tot uitbetaling, sponsoring kan eerder',
           cost: 'EUR 0',
           stages: [
-            { label: 'Maand 1', value: 'EUR 0 - 200' },
-            { label: 'Na 6 maanden', value: 'EUR 500 - 2.500' },
-            { label: 'Bovengrens', value: 'EUR 10.000+' },
+            { label: 'Maand 1 - 3', value: 'EUR 0', note: 'opbouwen, nog geen inkomsten' },
+            { label: 'Maand 4 - 9', value: 'EUR 100 - 800', note: 'eerste sponsoring' },
+            { label: 'Na een jaar', value: 'EUR 500 - 2.500', note: 'kanaal en deals lopen' },
           ],
           potential: 'Advertenties alleen: EUR 110 - 800 per maand bij 100K tot 1M abonnees. Sponsoring verdient het meest.',
           tools: ['CapCut', 'YouTube Studio'],
           steps: [
-            'Maak een kanaal met een duidelijke naam rond GTA 6.',
-            'Publiceer dagelijks 2 tot 3 Shorts van 20 tot 40 seconden.',
-            'Gebruik herkenbare beelden en een sterke eerste seconde.',
-            'Bouw daarna sponsordeals en een eigen product op.',
+            'Kies een vaste vorm: bijvoorbeeld 30 seconden gameplay met een harde eerste seconde.',
+            'Publiceer dagelijks twee Shorts, minimaal drie maanden lang, ook als het traag gaat.',
+            'Zet vanaf duizend abonnees een mediakaart met je mailadres in je kanaal.',
+            'Benader zelf kleine game-merken en aanverwante webshops voor sponsoring.',
+            'Bouw daarna een eigen product, zoals presets of een Discord-community.',
           ],
           source: 'air_media_shorts_2026',
         },
@@ -132,20 +138,21 @@ const trendData: Record<string, any> = {
         {
           model: 'YouTube Shorts channel',
           difficulty: 'Easy',
-          time: 'A few weeks',
+          time: 'Months before payout, sponsorship can come sooner',
           cost: 'EUR 0',
           stages: [
-            { label: 'Month 1', value: 'EUR 0 - 200' },
-            { label: 'After 6 months', value: 'EUR 500 - 2,500' },
-            { label: 'Upper range', value: 'EUR 10,000+' },
+            { label: 'Month 1 - 3', value: 'EUR 0', note: 'building, no income yet' },
+            { label: 'Month 4 - 9', value: 'EUR 100 - 800', note: 'first sponsorship' },
+            { label: 'After a year', value: 'EUR 500 - 2,500', note: 'channel and deals running' },
           ],
           potential: 'Ads alone: EUR 110 - 800 per month at 100K to 1M subscribers. Sponsorship earns the most.',
           tools: ['CapCut', 'YouTube Studio'],
           steps: [
-            'Create a channel with a clear GTA 6 name.',
-            'Publish 2 to 3 Shorts of 20 to 40 seconds daily.',
-            'Use recognisable footage and a strong first second.',
-            'Then build sponsorship deals and your own product.',
+            'Pick one fixed format: for example 30 seconds of gameplay with a hard first second.',
+            'Publish two Shorts daily for at least three months, even when it is slow.',
+            'Add a media card with your email once you pass a thousand subscribers.',
+            'Approach small game brands and related webshops yourself for sponsorship.',
+            'Then build your own product, such as presets or a Discord community.',
           ],
           source: 'air_media_shorts_2026',
         },
@@ -156,7 +163,6 @@ const trendData: Record<string, any> = {
       en: ['Competition rises fast around release.', 'Footage may be protected by copyright.', 'Interest may fade quickly after the hype.'],
     },
   },
-
   'ai-video-verkopen': {
     score: 88,
     growth: '+121%',
@@ -167,6 +173,10 @@ const trendData: Record<string, any> = {
     momentum: {
       nl: 'Groeit nog, maar het aanbod neemt sneller toe dan de vraag.',
       en: 'Still growing, but supply is rising faster than demand.',
+    },
+    barrier: {
+      nl: 'Je eerste klant betaalt pas als je hem laat zien dat je het kunt. Reken op twee tot vier weken tot je eerste betaalde video, en dat alleen als je actief bedrijven benadert.',
+      en: 'Your first client only pays once you show them you can do it. Expect two to four weeks to your first paid video, and only if you actively approach businesses.',
     },
     name: { nl: 'AI-video als dienst', en: 'AI video as a service' },
     hook: { nl: 'EUR 200 tot 400 per video', en: 'EUR 200 to 400 per video' },
@@ -191,20 +201,21 @@ const trendData: Record<string, any> = {
         {
           model: 'AI-video als dienst voor lokale bedrijven',
           difficulty: 'Medium',
-          time: 'Enkele weken',
+          time: 'Twee tot vier weken tot eerste betaling',
           cost: 'EUR 30 - 100 per maand',
           stages: [
-            { label: 'Maand 1', value: 'EUR 200 - 800' },
-            { label: 'Na 6 maanden', value: 'EUR 2.000 - 5.000' },
-            { label: 'Bovengrens', value: 'EUR 10.000+' },
+            { label: 'Maand 1', value: 'EUR 200 - 800', note: 'eerste losse klanten' },
+            { label: 'Maand 2 - 6', value: 'EUR 800 - 2.500', note: 'terugkerende klanten' },
+            { label: 'Na een jaar', value: 'EUR 5.000 - 10.000', note: 'vaste pakketten' },
           ],
           potential: 'Per video EUR 200 - 400. Maandretainer EUR 250 - 1.190.',
           tools: ['HeyGen', 'CapCut', 'Canva'],
           steps: [
-            'Kies een type bedrijf, bijvoorbeeld horeca of kapsalons.',
-            'Maak drie voorbeeldvideos zonder dat iemand erom vroeg.',
-            'Bied een maandpakket aan van twaalf videos.',
-            'Lever hetzelfde format aan meerdere klanten.',
+            'Kies één soort bedrijf en maak voor drie bedrijven uit die branche een voorbeeldvideo.',
+            'Stuur elke video persoonlijk op met één zin uitleg en een vaste prijs per video.',
+            'Lever de eerste opdracht binnen een week en vraag om een korte review.',
+            'Bied de tevreden klant een maandpakket aan in plaats van losse videos.',
+            'Herhaal hetzelfde format voor andere bedrijven in dezelfde branche.',
           ],
           source: 'spain_ai_2026',
         },
@@ -213,20 +224,21 @@ const trendData: Record<string, any> = {
         {
           model: 'AI video as a service for local businesses',
           difficulty: 'Medium',
-          time: 'A few weeks',
+          time: 'Two to four weeks to first payment',
           cost: 'EUR 30 - 100 per month',
           stages: [
-            { label: 'Month 1', value: 'EUR 200 - 800' },
-            { label: 'After 6 months', value: 'EUR 2,000 - 5,000' },
-            { label: 'Upper range', value: 'EUR 10,000+' },
+            { label: 'Month 1', value: 'EUR 200 - 800', note: 'first single clients' },
+            { label: 'Month 2 - 6', value: 'EUR 800 - 2,500', note: 'returning clients' },
+            { label: 'After a year', value: 'EUR 5,000 - 10,000', note: 'fixed packages' },
           ],
           potential: 'Per video EUR 200 - 400. Monthly retainer EUR 250 - 1,190.',
           tools: ['HeyGen', 'CapCut', 'Canva'],
           steps: [
-            'Pick one business type, such as restaurants or hair salons.',
-            'Create three sample videos nobody asked for.',
-            'Offer a monthly pack of twelve videos.',
-            'Deliver the same format to multiple clients.',
+            'Pick one business type and make a sample video for three businesses in that sector.',
+            'Send each video personally with one line of explanation and a fixed price per video.',
+            'Deliver the first job within a week and ask for a short review.',
+            'Offer the happy client a monthly pack instead of single videos.',
+            'Repeat the same format for other businesses in the same sector.',
           ],
           source: 'spain_ai_2026',
         },
@@ -237,7 +249,6 @@ const trendData: Record<string, any> = {
       en: ['Lots of supply with the same tools, so price pressure.', 'Platforms may reduce reach for AI content.', 'Quality shows if you do not add your own touch.'],
     },
   },
-
   'tiktok-shop-europa': {
     score: 86,
     growth: '+76%',
@@ -248,6 +259,10 @@ const trendData: Record<string, any> = {
     momentum: {
       nl: 'Nieuwe markt, versnelt nog steeds.',
       en: 'New market, still accelerating.',
+    },
+    barrier: {
+      nl: 'Commissie wordt pas uitbetaald als de bestelling is geleverd en de retourtermijn voorbij is. Je eerste geld komt dus niet meteen, en je hebt een minimale volgersbasis nodig voor het affiliate-programma.',
+      en: 'Commission is only paid once the order is delivered and the return window has passed. Your first money does not arrive immediately, and you need a minimum follower base for the affiliate programme.',
     },
     name: { nl: 'TikTok Shop verkopen', en: 'Selling on TikTok Shop' },
     hook: { nl: 'Commissie van 9 tot 18 procent', en: 'Commission of 9 to 18 percent' },
@@ -264,28 +279,29 @@ const trendData: Record<string, any> = {
       en: 'Small webshops, creators with an audience, and brands looking for a new channel.',
     },
     moneyNote: {
-      nl: 'Affiliate-commissies lopen van 1 tot 80 procent, met een mediaan van 9 procent. Op een product van 30 euro is dat ongeveer 2,70 euro per verkoop.',
-      en: 'Affiliate commissions run from 1 to 80 percent, with a median of 9 percent. On a EUR 30 product that is about EUR 2.70 per sale.',
+      nl: 'Affiliate-commissies lopen van 1 tot 80 procent, met een mediaan van 9 procent. Op een product van 30 euro is dat ongeveer 2,70 euro per verkoop. Je hebt dus veel verkopen nodig voor een serieus bedrag.',
+      en: 'Affiliate commissions run from 1 to 80 percent, with a median of 9 percent. On a EUR 30 product that is about EUR 2.70 per sale. You need many sales for a serious amount.',
     },
     money: {
       nl: [
         {
           model: 'Affiliate-verkoper voor bestaande merken',
           difficulty: 'Easy',
-          time: 'Enkele weken',
+          time: 'Vier tot acht weken tot eerste uitbetaling',
           cost: 'EUR 0',
           stages: [
-            { label: 'Maand 1', value: 'EUR 100 - 500' },
-            { label: 'Na 6 maanden', value: 'EUR 1.000 - 3.000' },
-            { label: 'Bovengrens', value: 'EUR 10.000+' },
+            { label: 'Maand 1 - 2', value: 'EUR 0 - 200', note: 'opbouwen en eerste verkopen' },
+            { label: 'Maand 3 - 6', value: 'EUR 300 - 1.500', note: 'video\'s die blijven verkopen' },
+            { label: 'Na een jaar', value: 'EUR 2.000 - 10.000', note: 'meerdere producten' },
           ],
           potential: 'Commissie 9 tot 18 procent per verkoop.',
           tools: ['TikTok Shop', 'CapCut'],
           steps: [
-            'Kies een categorie waar je zelf verstand van hebt.',
-            'Vraag samples aan bij merken met hoge commissie.',
-            'Publiceer dagelijks een video van 15 tot 30 seconden.',
-            'Meet welke videos verkopen en maak daar meer van.',
+            'Kies één productcategorie waarin je zelf iets kunt uitleggen.',
+            'Vraag samples aan bij merken met een commissie boven de tien procent.',
+            'Publiceer dagelijks een video van 15 tot 30 seconden met een prijs- of dealhaak.',
+            'Kijk na twee weken welke video\'s verkopen en maak daar varianten van.',
+            'Vraag daarna hogere commissie bij merken waar je al verkopen hebt.',
           ],
           source: 'medialabs_2026',
         },
@@ -294,20 +310,21 @@ const trendData: Record<string, any> = {
         {
           model: 'Affiliate seller for existing brands',
           difficulty: 'Easy',
-          time: 'A few weeks',
+          time: 'Four to eight weeks to first payout',
           cost: 'EUR 0',
           stages: [
-            { label: 'Month 1', value: 'EUR 100 - 500' },
-            { label: 'After 6 months', value: 'EUR 1,000 - 3,000' },
-            { label: 'Upper range', value: 'EUR 10,000+' },
+            { label: 'Month 1 - 2', value: 'EUR 0 - 200', note: 'building and first sales' },
+            { label: 'Month 3 - 6', value: 'EUR 300 - 1,500', note: 'videos that keep selling' },
+            { label: 'After a year', value: 'EUR 2,000 - 10,000', note: 'several products' },
           ],
           potential: 'Commission 9 to 18 percent per sale.',
           tools: ['TikTok Shop', 'CapCut'],
           steps: [
-            'Pick a category you know something about.',
-            'Request samples from brands with high commission.',
-            'Publish a 15 to 30 second video daily.',
-            'Measure which videos sell and make more of those.',
+            'Pick one product category you can explain yourself.',
+            'Request samples from brands with commission above ten percent.',
+            'Publish a 15 to 30 second video daily with a price or deal hook.',
+            'After two weeks, see which videos sell and make variations of those.',
+            'Then ask for a higher commission at brands where you already sell.',
           ],
           source: 'medialabs_2026',
         },
@@ -318,7 +335,6 @@ const trendData: Record<string, any> = {
       en: ['Commission rates can change each month.', 'Returns are deducted from your commission.', 'Permits and VAT rules differ per country.'],
     },
   },
-
   'tweedehands-mode': {
     score: 84,
     growth: '+18%',
@@ -329,6 +345,10 @@ const trendData: Record<string, any> = {
     momentum: {
       nl: 'Groot en stabiel, groeit langzaam maar zeker.',
       en: 'Large and stable, growing slowly but surely.',
+    },
+    barrier: {
+      nl: 'De eerste weken gaan op aan inkopen, fotograferen en online zetten. Je eerste verkoop kan binnen een week komen, maar pas bij voldoende voorraad wordt het een vast bedrag per maand.',
+      en: 'The first weeks go into sourcing, photographing and listing. Your first sale can come within a week, but only with enough stock does it become a steady monthly amount.',
     },
     name: { nl: 'Tweedehands mode', en: 'Pre-owned fashion' },
     hook: { nl: 'EUR 2.380 netto per maand', en: 'EUR 2,380 net per month' },
@@ -353,20 +373,21 @@ const trendData: Record<string, any> = {
         {
           model: 'Inkopen bij groothandel en online verkopen',
           difficulty: 'Medium',
-          time: 'Enkele weken',
+          time: 'Eerste verkoop binnen weken, vast inkomen na maanden',
           cost: 'EUR 200 - 500',
           stages: [
-            { label: 'Maand 1', value: 'EUR 200 - 600' },
-            { label: 'Na 6 maanden', value: 'EUR 1.000 - 2.500' },
-            { label: 'Bovengrens', value: 'EUR 4.500+' },
+            { label: 'Maand 1', value: 'EUR 100 - 400', note: 'weinig items, eerste verkopen' },
+            { label: 'Maand 3 - 6', value: 'EUR 500 - 1.500', note: 'voorraad groeit' },
+            { label: 'Na een jaar', value: 'EUR 2.000 - 4.500', note: 'honderden items online' },
           ],
           potential: 'Marge op tweedehands is hoog: inkoop is vaak een derde van de verkoopprijs.',
           tools: ['Vinted', 'Depop', 'eBay'],
           steps: [
-            'Kies een merk of stijl die snel verkoopt.',
-            'Koop per partij in bij een groothandel of kringloop.',
-            'Maak duidelijke fotos en meet elk kledingstuk.',
-            'Verkoop op twee platforms tegelijk voor meer bereik.',
+            'Kies één categorie, bijvoorbeeld denim, workwear of kinderkleding.',
+            'Koop per partij in bij een groothandel, geen losse kringloopstukken.',
+            'Fotografeer in dezelfde stijl en meet elk kledingstuk, dat scheelt retourzendingen.',
+            'Zet dezelfde items op twee platforms tegelijk voor meer bereik.',
+            'Herinvesteer de eerste twee maanden volledig in nieuwe voorraad.',
           ],
           source: 'messina_2026',
         },
@@ -375,20 +396,21 @@ const trendData: Record<string, any> = {
         {
           model: 'Wholesale sourcing and selling online',
           difficulty: 'Medium',
-          time: 'A few weeks',
+          time: 'First sale in weeks, steady income after months',
           cost: 'EUR 200 - 500',
           stages: [
-            { label: 'Month 1', value: 'EUR 200 - 600' },
-            { label: 'After 6 months', value: 'EUR 1,000 - 2,500' },
-            { label: 'Upper range', value: 'EUR 4,500+' },
+            { label: 'Month 1', value: 'EUR 100 - 400', note: 'few items, first sales' },
+            { label: 'Month 3 - 6', value: 'EUR 500 - 1,500', note: 'stock growing' },
+            { label: 'After a year', value: 'EUR 2,000 - 4,500', note: 'hundreds of items listed' },
           ],
           potential: 'Margins on second-hand are high: sourcing is often a third of the sale price.',
           tools: ['Vinted', 'Depop', 'eBay'],
           steps: [
-            'Pick a brand or style that sells fast.',
-            'Buy in batches from a wholesaler or charity shop.',
-            'Take clear photos and measure every garment.',
-            'Sell on two platforms at once for more reach.',
+            'Pick one category, such as denim, workwear or kids clothing.',
+            'Buy in batches from a wholesaler, not single charity shop finds.',
+            'Photograph in the same style and measure every garment, which cuts returns.',
+            'List the same items on two platforms at once for more reach.',
+            'Reinvest the first two months entirely into new stock.',
           ],
           source: 'messina_2026',
         },
@@ -399,7 +421,6 @@ const trendData: Record<string, any> = {
       en: ['Unsold stock costs money and space.', 'Photos and shipping take a lot of time.', 'Items may arrive damaged.'],
     },
   },
-
   'hervulbare-schoonmaak': {
     score: 81,
     growth: '+10,4%',
@@ -410,6 +431,10 @@ const trendData: Record<string, any> = {
     momentum: {
       nl: 'Regelmatige groei, gedreven door strengere verpakkingsregels.',
       en: 'Steady growth, driven by tighter packaging rules.',
+    },
+    barrier: {
+      nl: 'Je koopt eerst in en moet een producent vinden voordat je iets kunt verkopen. Reken op een paar maanden voordat de eerste klanten komen, en op een investering voordat er iets binnenkomt.',
+      en: 'You buy stock and find a producer before you can sell anything. Expect a few months before the first customers arrive, and money going out before any comes in.',
     },
     name: { nl: 'Hervulbare schoonmaak', en: 'Refillable cleaning' },
     hook: { nl: 'Duitsland groeit 14,5 procent per jaar', en: 'Germany grows 14.5 percent a year' },
@@ -434,20 +459,21 @@ const trendData: Record<string, any> = {
         {
           model: 'Eigen merk voor hervulbare schoonmaakmiddelen',
           difficulty: 'Hard',
-          time: 'Enkele maanden',
+          time: 'Maanden, door inkoop en productie',
           cost: 'EUR 1.000 - 3.000',
           stages: [
-            { label: 'Maand 1', value: 'EUR 500 - 1.500' },
-            { label: 'Na 6 maanden', value: 'EUR 3.000 - 8.000' },
-            { label: 'Bovengrens', value: 'EUR 20.000+' },
+            { label: 'Maand 1 - 3', value: 'EUR 0', note: 'product ontwikkelen' },
+            { label: 'Maand 4 - 9', value: 'EUR 500 - 2.000', note: 'eerste klanten' },
+            { label: 'Na een jaar', value: 'EUR 3.000 - 8.000', note: 'abonnementen lopen' },
           ],
           potential: 'Bij herhaalaankopen bouw je omzet op per klant.',
           tools: ['Shopify', 'Groothandel'],
           steps: [
-            'Kies een klein assortiment van drie tot vijf producten.',
-            'Zoek een producent voor tabletten of concentraten.',
-            'Verkoop in een startpakket met een herbruikbare fles.',
-            'Zet daarna een navulabonnement op.',
+            'Begin met drie producten, bijvoorbeeld allesreiniger, glasreiniger en een navulling.',
+            'Zoek een producent die tabletten of concentraten levert, dat scheelt verzendkosten.',
+            'Verkoop een startpakket met een herbruikbare fles en een eerste navulling.',
+            'Zet daarna een navulabonnement op, want daar zit je terugkerende omzet.',
+            'Benader sportscholen en kantoren voor een zakelijk pakket.',
           ],
           source: 'tbrc_2026',
         },
@@ -456,20 +482,21 @@ const trendData: Record<string, any> = {
         {
           model: 'Your own refillable cleaning brand',
           difficulty: 'Hard',
-          time: 'A few months',
+          time: 'Months, due to sourcing and production',
           cost: 'EUR 1,000 - 3,000',
           stages: [
-            { label: 'Month 1', value: 'EUR 500 - 1,500' },
-            { label: 'After 6 months', value: 'EUR 3,000 - 8,000' },
-            { label: 'Upper range', value: 'EUR 20,000+' },
+            { label: 'Month 1 - 3', value: 'EUR 0', note: 'developing the product' },
+            { label: 'Month 4 - 9', value: 'EUR 500 - 2,000', note: 'first customers' },
+            { label: 'After a year', value: 'EUR 3,000 - 8,000', note: 'subscriptions running' },
           ],
           potential: 'Repeat purchases build revenue per customer.',
           tools: ['Shopify', 'Wholesale'],
           steps: [
-            'Pick a small range of three to five products.',
-            'Find a producer for tablets or concentrates.',
-            'Sell a starter kit with a reusable bottle.',
-            'Then set up a refill subscription.',
+            'Start with three products, such as all-purpose, glass cleaner and one refill.',
+            'Find a producer of tablets or concentrates, which saves on shipping.',
+            'Sell a starter kit with a reusable bottle and a first refill.',
+            'Then set up a refill subscription, since that is your recurring revenue.',
+            'Approach gyms and offices for a business pack.',
           ],
           source: 'tbrc_2026',
         },
@@ -480,7 +507,6 @@ const trendData: Record<string, any> = {
       en: ['Permits and rules around chemical products.', 'Startup costs are higher than for services.', 'Large brands are already in this market.'],
     },
   },
-
   'refurbished-inkopen': {
     score: 79,
     growth: '+42%',
@@ -491,6 +517,10 @@ const trendData: Record<string, any> = {
     momentum: {
       nl: 'Groeit nog, maar steeds langzamer.',
       en: 'Still growing, but slower each month.',
+    },
+    barrier: {
+      nl: 'Je koopt eerst toestellen in voordat je iets verkoopt, en defecte toestellen kosten je geld. Reken op een maand of twee voordat je weet of je marge klopt.',
+      en: 'You buy devices before you sell anything, and faulty devices cost you money. Expect a month or two before you know whether your margin holds.',
     },
     name: { nl: 'Refurbished doorverkopen', en: 'Reselling refurbished' },
     hook: { nl: 'Brutomarge rond 38 procent', en: 'Gross margin around 38 percent' },
@@ -507,7 +537,7 @@ const trendData: Record<string, any> = {
       en: 'Price-conscious buyers, students, and businesses buying equipment.',
     },
     moneyNote: {
-      nl: 'De verkoop van refurbished smartphones steeg 38 procent in 2025 en nog eens 39,4 procent in het eerste kwartaal van 2026. De gemiddelde inruilprijs in Europa is 189 euro.',
+      nl: 'De verkoop van refurbished smartphones steeg 38 procent in 2025 en nog een 39,4 procent in het eerste kwartaal van 2026. De gemiddelde inruilprijs in Europa is 189 euro.',
       en: 'Refurbished smartphone sales rose 38 percent in 2025 and another 39.4 percent in the first quarter of 2026. The average trade-in price in Europe is EUR 189.',
     },
     money: {
@@ -515,20 +545,21 @@ const trendData: Record<string, any> = {
         {
           model: 'Inkopen en doorverkopen per categorie',
           difficulty: 'Medium',
-          time: 'Enkele weken',
+          time: 'Een tot twee maanden tot je marge klopt',
           cost: 'EUR 200 - 500',
           stages: [
-            { label: 'Maand 1', value: 'EUR 100 - 400' },
-            { label: 'Na 6 maanden', value: 'EUR 800 - 2.500' },
-            { label: 'Bovengrens', value: 'EUR 10.000+' },
+            { label: 'Maand 1', value: 'EUR 100 - 400', note: 'eerste toestellen' },
+            { label: 'Maand 3 - 6', value: 'EUR 500 - 1.500', note: 'vaste aanvoer' },
+            { label: 'Na een jaar', value: 'EUR 2.000 - 6.000', note: 'eigen voorraad en garantie' },
           ],
           potential: 'Brutomarge ligt rond 38,8 procent.',
           tools: ['Marktplaats', 'Back Market', 'eBay'],
           steps: [
-            'Kies een categorie, bijvoorbeeld laptops of telefoons.',
-            'Koop in met garantie en test elk toestel.',
-            'Maak duidelijke fotos en een eerlijke staatomschrijving.',
-            'Verkoop met eigen garantie van drie maanden.',
+            'Kies één categorie, bijvoorbeeld laptops van een bepaald merk.',
+            'Koop alleen met garantie en test elk toestel meteen bij binnenkomst.',
+            'Beschrijf de staat eerlijk en maak fotos van krassen, dat scheelt klachten.',
+            'Geef drie maanden eigen garantie, dat maakt je duurder maar betrouwbaarder.',
+            'Zet je winst de eerste maanden opzij voor defecte toestellen.',
           ],
           source: 'inside_retail_2026',
         },
@@ -537,20 +568,21 @@ const trendData: Record<string, any> = {
         {
           model: 'Buy and resell within one category',
           difficulty: 'Medium',
-          time: 'A few weeks',
+          time: 'One to two months before your margin holds',
           cost: 'EUR 200 - 500',
           stages: [
-            { label: 'Month 1', value: 'EUR 100 - 400' },
-            { label: 'After 6 months', value: 'EUR 800 - 2,500' },
-            { label: 'Upper range', value: 'EUR 10,000+' },
+            { label: 'Month 1', value: 'EUR 100 - 400', note: 'first devices' },
+            { label: 'Month 3 - 6', value: 'EUR 500 - 1,500', note: 'steady supply' },
+            { label: 'After a year', value: 'EUR 2,000 - 6,000', note: 'own stock and warranty' },
           ],
           potential: 'Gross margin sits around 38.8%.',
           tools: ['Marktplaats', 'Back Market', 'eBay'],
           steps: [
-            'Pick one category, such as laptops or phones.',
-            'Source with warranty and test every device.',
-            'Take clear photos and describe condition honestly.',
-            'Sell with your own three-month warranty.',
+            'Pick one category, such as laptops of a single brand.',
+            'Only buy with warranty and test every device the moment it arrives.',
+            'Describe the condition honestly and photograph scratches, which cuts complaints.',
+            'Give three months of your own warranty, which lets you charge more.',
+            'Set aside your profit in the first months for faulty devices.',
           ],
           source: 'inside_retail_2026',
         },
@@ -561,7 +593,6 @@ const trendData: Record<string, any> = {
       en: ['Faulty devices create costs and complaints.', 'Competition from large platforms with lower prices.', 'Warranty rules require administration.'],
     },
   },
-
   'somatische-wellness': {
     score: 76,
     growth: '+64%',
@@ -572,6 +603,10 @@ const trendData: Record<string, any> = {
     momentum: {
       nl: 'Vroeg en snel stijgend, nog weinig aanbod.',
       en: 'Early and rising fast, still little supply.',
+    },
+    barrier: {
+      nl: 'Je eerste betalende klant komt pas als mensen je vertrouwen, en dat kost tijd. Reken op vier tot acht weken van eerste video tot eerste betaalde sessie.',
+      en: 'Your first paying client only comes once people trust you, and that takes time. Expect four to eight weeks from first video to first paid session.',
     },
     name: { nl: 'Somatische wellness', en: 'Somatic wellness' },
     hook: { nl: 'EUR 60 tot 120 per sessie', en: 'EUR 60 to 120 per session' },
@@ -596,19 +631,20 @@ const trendData: Record<string, any> = {
         {
           model: 'Online begeleiding of cursus',
           difficulty: 'Medium',
-          time: 'Enkele weken',
+          time: 'Vier tot acht weken tot eerste betaling',
           cost: 'EUR 50 - 200',
           stages: [
-            { label: 'Maand 1', value: 'EUR 200 - 800' },
-            { label: 'Na 6 maanden', value: 'EUR 1.500 - 4.000' },
-            { label: 'Bovengrens', value: 'EUR 8.000+' },
+            { label: 'Maand 1', value: 'EUR 100 - 500', note: 'eerste losse sessies' },
+            { label: 'Maand 2 - 6', value: 'EUR 500 - 2.000', note: 'vaste clienten' },
+            { label: 'Na een jaar', value: 'EUR 2.000 - 8.000', note: 'trajecten en groepen' },
           ],
           potential: 'Een sessie levert 60 tot 120 euro op. Een groepscursus met tien deelnemers is 500 euro per ronde.',
           tools: ['Zoom', 'Eigen website', 'Instagram'],
           steps: [
-            'Kies een specifiek probleem dat je oplost.',
-            'Maak tien korte videos waarin je uitlegt hoe je werkt.',
-            'Verkoop eerst losse sessies, daarna een traject.',
+            'Kies één concreet probleem dat je oplost, niet alles tegelijk.',
+            'Maak tien korte videos waarin je laat zien hoe je werkt, met jezelf in beeld.',
+            'Bied de eerste drie sessies tegen een lagere prijs aan in ruil voor een review.',
+            'Verkoop daarna een traject van vier sessies in plaats van losse afspraken.',
             'Start pas met een groepscursus als je een wachtlijst hebt.',
           ],
           source: 'sprout_2026',
@@ -618,19 +654,20 @@ const trendData: Record<string, any> = {
         {
           model: 'Online guidance or a course',
           difficulty: 'Medium',
-          time: 'A few weeks',
+          time: 'Four to eight weeks to first payment',
           cost: 'EUR 50 - 200',
           stages: [
-            { label: 'Month 1', value: 'EUR 200 - 800' },
-            { label: 'After 6 months', value: 'EUR 1,500 - 4,000' },
-            { label: 'Upper range', value: 'EUR 8,000+' },
+            { label: 'Month 1', value: 'EUR 100 - 500', note: 'first single sessions' },
+            { label: 'Month 2 - 6', value: 'EUR 500 - 2,000', note: 'regular clients' },
+            { label: 'After a year', value: 'EUR 2,000 - 8,000', note: 'programmes and groups' },
           ],
           potential: 'A session brings EUR 60 to 120. A group course with ten participants is EUR 500 per round.',
           tools: ['Zoom', 'Own website', 'Instagram'],
           steps: [
-            'Pick a specific problem you solve.',
-            'Make ten short videos explaining how you work.',
-            'Sell single sessions first, then a programme.',
+            'Pick one concrete problem you solve, not everything at once.',
+            'Make ten short videos showing how you work, with yourself on camera.',
+            'Offer the first three sessions at a lower price in return for a review.',
+            'Then sell a programme of four sessions instead of single appointments.',
             'Only start a group course once you have a waiting list.',
           ],
           source: 'sprout_2026',
@@ -651,11 +688,12 @@ const ui = {
     growth: 'Groei',
     phase: 'Fase',
     cost: 'Startkosten',
-    time: 'Tijd tot eerste euro',
+    time: 'Realistische termijn',
     why: 'Waarom deze kans nu werkt',
     audience: 'Voor wie',
     money: 'Hoe je hiermee geld verdient',
     moneyNote: 'Waar het geld vandaan komt',
+    barrier: 'Wat je tegenhoudt in het begin',
     stages: 'Verdienpotentieel in de tijd',
     difficulty: 'Moeilijkheid',
     potential: 'Toelichting opbrengst',
@@ -665,7 +703,7 @@ const ui = {
     risks: 'Risicos',
     cta: 'Bekijk abonnementen',
     ctaText: 'Dit is een premium kans. Met Pro zie je alle kansen zonder limiet.',
-    estimate: 'Alle bedragen zijn schattingen in euro, geen garantie.',
+    estimate: 'Alle bedragen zijn schattingen in euro, geen garantie. Wat jij haalt hangt af van je inzet.',
     demo: 'Alle cijfers op deze pagina zijn demodata.',
   },
   en: {
@@ -674,11 +712,12 @@ const ui = {
     growth: 'Growth',
     phase: 'Phase',
     cost: 'Startup cost',
-    time: 'Time to first euro',
+    time: 'Realistic timeline',
     why: 'Why this opportunity works now',
     audience: 'Who it is for',
     money: 'How to make money with this',
     moneyNote: 'Where the money comes from',
+    barrier: 'What holds you back at the start',
     stages: 'Earning potential over time',
     difficulty: 'Difficulty',
     potential: 'What the payout means',
@@ -688,7 +727,7 @@ const ui = {
     risks: 'Risks',
     cta: 'View plans',
     ctaText: 'This is a premium opportunity. With Pro you see every opportunity without a limit.',
-    estimate: 'All amounts are estimates in euro, not a guarantee.',
+    estimate: 'All amounts are estimates in euro, not a guarantee. What you achieve depends on your effort.',
     demo: 'All figures on this page are demo data.',
   },
 };
@@ -777,7 +816,7 @@ export default function TrendDetail() {
 
       <p className={`mt-4 ${muted}`}>{trend.summary[lang]}</p>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-4">
+      <div className="mt-8 grid gap-4 sm:grid-cols-3">
         <div className={card}>
           <p className={label}>{t.score}</p>
           <p className={`mt-1 text-2xl font-bold ${scoreColor(trend.score)}`}>
@@ -792,18 +831,18 @@ export default function TrendDetail() {
           </p>
         </div>
         <div className={card}>
-          <p className={label}>{t.phase}</p>
-          <p className={`mt-1 text-lg font-bold ${phaseColor(trend.phase.en)}`}>
-            {trend.phase[lang]}
-          </p>
-        </div>
-        <div className={card}>
-          <p className={label}>{t.time}</p>
-          <p className="mt-1 text-lg font-bold">{money.time}</p>
+          <p className={label}>{t.cost}</p>
+          <p className="mt-1 text-lg font-bold">{money.cost}</p>
         </div>
       </div>
 
-      <p className={`mt-3 text-sm ${muted}`}>{trend.momentum[lang]}</p>
+      <div className={card + ' mt-6'}>
+        <PhaseBar
+          phase={trend.phaseKey}
+          momentum={trend.momentum[lang]}
+          nl={lang === 'nl'}
+        />
+      </div>
 
       {trend.exclusive && (
         <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-amber-500/60 bg-amber-500/10 p-5">
@@ -829,32 +868,48 @@ export default function TrendDetail() {
           <p className="mt-2 text-sm">{trend.moneyNote[lang]}</p>
         </div>
 
+        <div className="mt-5 rounded-2xl border border-amber-500/40 bg-amber-500/5 p-5">
+          <p className="text-xs font-semibold uppercase text-amber-700 dark:text-amber-300">
+            {t.barrier}
+          </p>
+          <p className="mt-2 text-sm">{trend.barrier[lang]}</p>
+        </div>
+
         <div className="mt-6">
-          <p className={label}>{t.stages}</p>
-          <div className="mt-3 grid gap-3 sm:grid-cols-3">
-            {money.stages.map((s: any) => (
-              <div key={s.label} className={card}>
-                <p className={label}>{s.label}</p>
-                <p className="mt-1 font-bold">{s.value}</p>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <p className={label}>{t.stages}</p>
+            <p className={`text-xs ${muted}`}>
+              {t.time}: <span className="font-semibold">{money.time}</span>
+            </p>
+          </div>
+          <div className="mt-3 grid gap-3">
+            {money.stages.map((s: any, i: number) => (
+              <div key={s.label} className={card + ' flex items-start gap-4'}>
+                <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-emerald-500/15 text-sm font-bold text-emerald-700 dark:text-emerald-300">
+                  {i + 1}
+                </span>
+                <div>
+                  <p className={`text-xs font-semibold uppercase tracking-wide ${muted}`}>
+                    {s.label}
+                  </p>
+                  <p className="mt-1 text-lg font-bold">{s.value}</p>
+                  {s.note && <p className={`mt-1 text-xs ${muted}`}>{s.note}</p>}
+                </div>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="mt-6">
+        <div className="mt-8">
           <h3 className="text-lg font-semibold">{money.model}</h3>
 
           <p className={`mt-4 ${label}`}>{t.potential}</p>
           <p className="mt-1 text-sm">{money.potential}</p>
 
-          <div className="mt-5 grid gap-4 sm:grid-cols-3">
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div>
               <p className={label}>{t.difficulty}</p>
               <p className="mt-1 font-medium">{money.difficulty}</p>
-            </div>
-            <div>
-              <p className={label}>{t.cost}</p>
-              <p className="mt-1 font-medium">{money.cost}</p>
             </div>
             <div>
               <p className={label}>{t.tools}</p>
