@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import PhaseBar from '../../components/PhaseBar';
+import SaveButton from '../../components/SaveButton';
 
 type Lang = 'nl' | 'en';
 
@@ -51,10 +52,6 @@ const sources: Record<string, { label: string; url: string }> = {
     label: 'Inside Retail: Harris Technology, 38,8% marge (2026)',
     url: 'https://insideretail.com.au/business/financial/harris-technology-continues-re-commerce-revolution-202609',
   },
-  niq_2026: {
-    label: 'NIQ: refurbished marktcijfers 2025-2026',
-    url: 'https://nielseniq.com/global/de/news-center/2026/besser-als-neu-refurbished-produkte-gewinnen-spurbar-an-marktanteil',
-  },
   lengow_2026: {
     label: 'Lengow / Kalodata: TikTok Shop Europa (nov 2026)',
     url: 'https://blog.lengow.com/how-tiktok-shop-is-performing-in-poland-the-netherlands-and-europe-s-other-newer-markets',
@@ -62,10 +59,6 @@ const sources: Record<string, { label: string; url: string }> = {
   medialabs_2026: {
     label: 'MediaLabs: TikTok Shop affiliate-commissies (dec 2026)',
     url: 'https://medialabs-co.com/blog/tiktok-shop-affiliate-commission-rates',
-  },
-  decision_pattern_2026: {
-    label: 'The Decision Pattern: Europese tweedehands mode (2026)',
-    url: 'https://thedecisionpattern.com/market/second-hand-fashion-europe',
   },
   messina_2026: {
     label: 'Messina Wholesale: inkomsten Britse verkoper (2026)',
@@ -75,17 +68,9 @@ const sources: Record<string, { label: string; url: string }> = {
     label: 'The Business Research Company: hervulbare schoonmaak (2026)',
     url: 'https://www.thebusinessresearchcompany.com/report/refillable-cleaning-products-market-report',
   },
-  fmi_2026: {
-    label: 'Future Market Insights: hervulbare huishoudreinigers (2026)',
-    url: 'https://www.futuremarketinsights.com/reports/refillable-household-cleaners-market',
-  },
   sprout_2026: {
     label: 'Sprout Social: sociale trends 2027 (dec 2026)',
     url: 'https://sproutsocial.com/insights/social-media-trends/',
-  },
-  vogue_2026: {
-    label: 'Vogue: TikTok-trends van 2026 (dec 2026)',
-    url: 'https://www.vogue.com/article/from-optimization-to-slopaganda-the-tiktok-trends-that-defined-2026',
   },
 };
 
@@ -135,7 +120,7 @@ const trendData: Record<string, any> = {
           time: 'Enkele weken',
           cost: 'EUR 0',
           levels: 'EUR 0 - 200 in maand 1 | EUR 500 - 2.500 na 6 maanden | EUR 10.000+ met meerdere kanalen',
-          potential: 'Advertenties alleen: EUR 120 - 860 per maand bij 100K tot 1M abonnees. Sponsoring verdient het meest.',
+          potential: 'Advertenties alleen: EUR 120 - 860 per maand bij 100K tot 1M abonnees.',
           tools: ['CapCut', 'YouTube Studio'],
           steps: [
             'Maak een kanaal met een duidelijke naam rond GTA 6.',
@@ -153,7 +138,7 @@ const trendData: Record<string, any> = {
           time: 'A few weeks',
           cost: 'EUR 0',
           levels: 'EUR 0 - 200 in month 1 | EUR 500 - 2,500 after 6 months | EUR 10,000+ with multiple channels',
-          potential: 'Ads alone: EUR 120 - 860 per month at 100K to 1M subscribers. Sponsorship earns the most.',
+          potential: 'Ads alone: EUR 120 - 860 per month at 100K to 1M subscribers.',
           tools: ['CapCut', 'YouTube Studio'],
           steps: [
             'Create a channel with a clear GTA 6 name.',
@@ -170,6 +155,7 @@ const trendData: Record<string, any> = {
       en: ['Competition rises fast around release.', 'Footage may be protected by copyright.', 'Interest may fade quickly after the hype.'],
     },
   },
+
   'ai-video-verkopen': {
     score: 88,
     growth: '+121%',
@@ -242,6 +228,7 @@ const trendData: Record<string, any> = {
       en: ['Lots of supply with the same tools, so price pressure.', 'Platforms may reduce reach for AI content.', 'Quality shows if you do not add your own touch.'],
     },
   },
+
   'tiktok-shop-europa': {
     score: 86,
     growth: '+76%',
@@ -314,6 +301,7 @@ const trendData: Record<string, any> = {
       en: ['Commission rates can change each month.', 'Returns are deducted from your commission.', 'Permits and VAT rules differ per country.'],
     },
   },
+
   'tweedehands-mode': {
     score: 84,
     growth: '+18%',
@@ -386,6 +374,7 @@ const trendData: Record<string, any> = {
       en: ['Unsold stock costs money and space.', 'Photos and shipping take a lot of time.', 'Items may arrive damaged.'],
     },
   },
+
   'hervulbare-schoonmaak': {
     score: 81,
     growth: '+10,4%',
@@ -458,6 +447,7 @@ const trendData: Record<string, any> = {
       en: ['Permits and rules around chemical products.', 'Startup costs are higher than for services.', 'Large brands are already in this market.'],
     },
   },
+
   'refurbished-inkopen': {
     score: 79,
     growth: '+42%',
@@ -495,7 +485,7 @@ const trendData: Record<string, any> = {
           time: 'Enkele weken',
           cost: 'EUR 200 - 500',
           levels: 'EUR 100 - 400 in maand 1 | EUR 800 - 2.500 na 6 maanden | EUR 10.000+ met eigen voorraad en team',
-          potential: 'Brutomarge ligt rond 38,8 procent. Gereviseerde telefoons halen meer dan twee keer de marge van nieuwe.',
+          potential: 'Brutomarge ligt rond 38,8 procent.',
           tools: ['Marktplaats', 'Back Market', 'eBay'],
           steps: [
             'Kies een categorie, bijvoorbeeld laptops of telefoons.',
@@ -513,7 +503,7 @@ const trendData: Record<string, any> = {
           time: 'A few weeks',
           cost: 'EUR 200 - 500',
           levels: 'EUR 100 - 400 in month 1 | EUR 800 - 2,500 after 6 months | EUR 10,000+ with own stock and a team',
-          potential: 'Gross margin sits around 38.8%. Refurbished phones earn more than twice the margin of new ones.',
+          potential: 'Gross margin sits around 38.8%.',
           tools: ['Marktplaats', 'Back Market', 'eBay'],
           steps: [
             'Pick one category, such as laptops or phones.',
@@ -530,6 +520,7 @@ const trendData: Record<string, any> = {
       en: ['Faulty devices create costs and complaints.', 'Competition from large platforms with lower prices.', 'Warranty rules require administration.'],
     },
   },
+
   'somatische-wellness': {
     score: 76,
     growth: '+64%',
@@ -694,12 +685,26 @@ export default function TrendDetail() {
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-12">
-      <Link
-        href="/trends"
-        className="text-sm text-emerald-600 underline dark:text-emerald-400"
-      >
-        &larr; {t.back}
-      </Link>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <Link
+          href="/trends"
+          className="text-sm text-emerald-600 underline dark:text-emerald-400"
+        >
+          &larr; {t.back}
+        </Link>
+        <SaveButton
+          nl={lang === 'nl'}
+          trend={{
+            slug,
+            name: trend.name,
+            hook: trend.hook,
+            cat: trend.cat,
+            score: trend.score,
+            growth: trend.growth,
+            exclusive: trend.exclusive,
+          }}
+        />
+      </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-2">
         <span
