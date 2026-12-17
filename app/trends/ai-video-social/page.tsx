@@ -154,10 +154,11 @@ export default function Page() {
   }, []);
 
   const t = ui[lang];
-  const nl = lang === 'nl';
   const card =
     'rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900';
   const muted = 'text-slate-500 dark:text-slate-400';
+  const badgeGold =
+    'rounded border border-amber-500/60 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-700 dark:border-amber-400/60 dark:text-amber-300';
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
@@ -168,9 +169,7 @@ export default function Page() {
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <h1 className="text-3xl font-bold">{trend.name[lang]}</h1>
-          <span className="rounded bg-amber-500/20 px-2 py-1 text-xs font-semibold tracking-wide text-amber-700 dark:text-amber-300">
-            Premium
-          </span>
+          <span className={badgeGold}>Pro</span>
         </div>
 
         <p className={`mt-4 text-lg ${muted}`}>{trend.summary[lang]}</p>
