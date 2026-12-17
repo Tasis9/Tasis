@@ -5,11 +5,45 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 type Lang = 'nl' | 'en';
-type Theme = 'light' | 'dark' | 'system';
+type Theme = 'light' | 'dark';
+
+function SunIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+    </svg>
+  );
+}
 
 export default function SiteHeader() {
   const [lang, setLang] = useState<Lang>('en');
-  const [theme, setTheme] = useState<Theme>('system');
+  const [theme, setTheme] = useState<Theme>('light');
   const [ready, setReady] = useState(false);
   const path = usePathname();
 
@@ -29,21 +63,19 @@ export default function SiteHeader() {
   useEffect(() => {
     if (!ready) return;
     localStorage.setItem('tasis-theme', theme);
-    const dark =
-      theme === 'dark' ||
-      (theme === 'system' &&
-        window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.classList.toggle('dark', dark);
+    document.documentElement.classList.toggle('dark', theme === 'dark');
   }, [theme, ready]);
 
   const nl = lang === 'nl';
   const muted = 'text-slate-500 dark:text-slate-400';
-  const btn =
+  const select =
     'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100';
+  const iconBtn =
+    'flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 text-slate-600 transition hover:border-emerald-500 hover:text-emerald-600 dark:border-slate-600 dark:text-slate-300 dark:hover:border-emerald-400 dark:hover:text-emerald-400';
 
   const links = [
     { href: '/', label: 'Home' },
-    { href: '/trends', label: nl ? 'Trends' : 'Trends' },
+    { href: '/trends', label: 'Trends' },
     { href: '/pricing', label: nl ? 'Prijzen' : 'Pricing' },
     { href: '/about', label: nl ? 'Werkwijze' : 'How it works' },
   ];
@@ -84,21 +116,25 @@ export default function SiteHeader() {
             aria-label="Language"
             value={lang}
             onChange={(e) => setLang(e.target.value as Lang)}
-            className={btn}
+            className={select}
           >
             <option value="nl">NL</option>
             <option value="en">EN</option>
           </select>
-          <select
-            aria-label="Theme"
-            value={theme}
-            onChange={(e) => setTheme(e.target.value as Theme)}
-            className={btn}
+
+          <button
+            type="button"
+            aria-label={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            title={theme === 'dark' ? (nl ? 'Lichte modus' : 'Light mode') : nl ? 'Donkere modus' : 'Dark mode'}
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            className={
+              theme === 'dark'
+                ? iconBtn + ' border-emerald-400 text-emerald-400'
+                : iconBtn
+            }
           >
-            <option value="light">{nl ? 'Licht' : 'Light'}</option>
-            <option value="dark">{nl ? 'Donker' : 'Dark'}</option>
-            <option value="system">{nl ? 'Systeem' : 'System'}</option>
-          </select>
+            {theme === 'dark' ? <MoonIcon /> : <SunIcon />}
+          </button>
         </div>
       </div>
     </header>
