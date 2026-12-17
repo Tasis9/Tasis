@@ -60,8 +60,8 @@ export default function SiteHeader() {
   const links = [
     { href: '/', label: 'Home' },
     { href: '/trends', label: 'Trends' },
+    { href: '/favorites', label: nl ? 'Favorieten' : 'Favourites' },
     { href: '/pricing', label: nl ? 'Prijzen' : 'Pricing' },
-    { href: '/about', label: nl ? 'Werkwijze' : 'How it works' },
     { href: '/about-us', label: nl ? 'Over ons' : 'About us' },
   ];
 
