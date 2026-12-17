@@ -2,17 +2,17 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { theme, scoreTier } from './theme';
+import { scoreTier } from './theme';
 import Logo from './components/Logo';
 
 type Lang = 'nl' | 'en';
 
 const catLabel: Record<string, string> = {
-  Creators: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-  Technologie: 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
-  'E-commerce': 'bg-violet-500/10 text-violet-700 dark:text-violet-300',
-  Duurzaamheid: 'bg-teal-500/10 text-teal-700 dark:text-teal-300',
-  Wellness: 'bg-rose-500/10 text-rose-700 dark:text-rose-300',
+  Creators: 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300',
+  Technologie: 'bg-sky-500/10 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300',
+  'E-commerce': 'bg-violet-500/10 text-violet-700 dark:bg-violet-500/10 dark:text-violet-300',
+  Duurzaamheid: 'bg-teal-500/10 text-teal-700 dark:bg-teal-500/10 dark:text-teal-300',
+  Wellness: 'bg-rose-500/10 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300',
 };
 
 const trends = [
@@ -98,9 +98,9 @@ export default function Home() {
   const nl = lang === 'nl';
   const muted = 'text-slate-600 dark:text-slate-400';
   const card =
-    'group flex flex-col rounded-2xl border border-slate-700/40 bg-gradient-to-b from-slate-900 to-slate-950 p-6 text-slate-100 shadow-xl shadow-slate-900/10 ring-1 ring-slate-900/5 transition hover:-translate-y-0.5 hover:border-emerald-500/60 hover:shadow-2xl dark:border-slate-700 dark:shadow-none';
+    'group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:shadow-none';
   const badgeGold =
-    'rounded border border-amber-500/60 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-300';
+    'rounded border border-amber-500/60 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-700 dark:border-amber-400/60 dark:text-amber-300';
   const badgeGreen =
     'rounded bg-emerald-500 px-2 py-1 text-xs font-semibold text-white';
 
@@ -108,7 +108,8 @@ export default function Home() {
     <main className="mx-auto max-w-5xl px-6 py-12">
       <section className="flex flex-col items-start">
         <div className="flex items-center gap-3">
-          <Logo size={40} />
+          <Logo size={36} className="dark:hidden" />
+          <Logo size={36} className="hidden dark:block" gold />
           <span className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
             {t.badge}
           </span>
@@ -165,7 +166,7 @@ export default function Home() {
                 <div className="flex items-center justify-between">
                   <span
                     className={`rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${
-                      catLabel[tr.cat.nl] || 'bg-slate-800 text-slate-300'
+                      catLabel[tr.cat.nl] || 'bg-slate-500/10'
                     }`}
                   >
                     {tr.cat[lang]}
@@ -177,18 +178,20 @@ export default function Home() {
                   )}
                 </div>
 
-                <h3 className="mt-4 text-lg font-semibold leading-snug text-white">
+                <h3 className="mt-4 text-lg font-semibold leading-snug">
                   {tr.name[lang]}
                 </h3>
 
-                <p className="mt-2 text-sm font-medium text-emerald-300">
+                <p className="mt-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
                   {tr.hook[lang]}
                 </p>
 
                 <div className="mt-5 flex items-center justify-between text-sm">
-                  <span className="text-slate-300">
+                  <span className={muted}>
                     {t.scoreLabel}{' '}
-                    <span className="font-bold text-white">{tr.score}</span>
+                    <span className="font-bold text-slate-900 dark:text-white">
+                      {tr.score}
+                    </span>
                   </span>
                   <span
                     className="rounded-full px-2 py-1 text-xs font-semibold"
@@ -198,16 +201,16 @@ export default function Home() {
                   </span>
                 </div>
 
-                <div className="mt-2 h-1.5 w-full rounded-full bg-slate-700">
+                <div className="mt-2 h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700">
                   <div
                     className="h-1.5 rounded-full"
                     style={{ width: `${tr.score}%`, backgroundColor: tier.color }}
                   />
                 </div>
 
-                <div className="mt-5 flex items-center justify-between text-xs text-slate-400">
+                <div className={`mt-5 flex items-center justify-between text-xs ${muted}`}>
                   <span>{tr.phase[lang]}</span>
-                  <span className="font-semibold text-emerald-400 opacity-0 transition group-hover:opacity-100">
+                  <span className="font-semibold text-emerald-600 opacity-0 transition group-hover:opacity-100 dark:text-emerald-400">
                     {t.open} &rarr;
                   </span>
                 </div>
@@ -220,21 +223,20 @@ export default function Home() {
       <section className="mt-20">
         <h2 className="text-2xl font-bold tracking-tight">{t.howTitle}</h2>
         <div className="mt-6 grid gap-5 md:grid-cols-3">
-          <div className="rounded-2xl border border-slate-700/40 bg-gradient-to-b from-slate-900 to-slate-950 p-6 text-slate-100 shadow-xl shadow-slate-900/10 ring-1 ring-slate-900/5 dark:border-slate-700 dark:shadow-none">
-            <p className="text-2xl font-bold text-emerald-400">1</p>
-            <h3 className="mt-2 font-semibold text-white">{t.step1h}</h3>
-            <p className="mt-2 text-sm text-slate-300">{t.step1p}</p>
-          </div>
-          <div className="rounded-2xl border border-slate-700/40 bg-gradient-to-b from-slate-900 to-slate-950 p-6 text-slate-100 shadow-xl shadow-slate-900/10 ring-1 ring-slate-900/5 dark:border-slate-700 dark:shadow-none">
-            <p className="text-2xl font-bold text-emerald-400">2</p>
-            <h3 className="mt-2 font-semibold text-white">{t.step2h}</h3>
-            <p className="mt-2 text-sm text-slate-300">{t.step2p}</p>
-          </div>
-          <div className="rounded-2xl border border-slate-700/40 bg-gradient-to-b from-slate-900 to-slate-950 p-6 text-slate-100 shadow-xl shadow-slate-900/10 ring-1 ring-slate-900/5 dark:border-slate-700 dark:shadow-none">
-            <p className="text-2xl font-bold text-emerald-400">3</p>
-            <h3 className="mt-2 font-semibold text-white">{t.step3h}</h3>
-            <p className="mt-2 text-sm text-slate-300">{t.step3p}</p>
-          </div>
+          {[1, 2, 3].map((n) => (
+            <div
+              key={n}
+              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:shadow-none"
+            >
+              <p className="text-2xl font-bold text-emerald-500">{n}</p>
+              <h3 className="mt-2 font-semibold">
+                {n === 1 ? t.step1h : n === 2 ? t.step2h : t.step3h}
+              </h3>
+              <p className={`mt-2 text-sm ${muted}`}>
+                {n === 1 ? t.step1p : n === 2 ? t.step2p : t.step3p}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 
