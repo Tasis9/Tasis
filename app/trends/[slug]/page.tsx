@@ -547,10 +547,10 @@ export default function TrendDetail() {
   const slug = typeof params?.slug === 'string' ? params.slug : '';
   const { lang } = useLang();
 
-  useEffect(() => {
-    const saved = localStorage.getItem('tasis-lang') as Lang | null;
-    if (saved) setLang(saved);
-  }, []);
+  export default function TrendDetail() {
+  const params = useParams();
+  const slug = typeof params?.slug === 'string' ? params.slug : '';
+  const { lang } = useLang();
 
   const trend = trendData[slug];
 
