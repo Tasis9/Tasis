@@ -14,6 +14,11 @@ const catLabel: Record<string, string> = {
   Automatisering: 'bg-indigo-500/10 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300',
 };
 
+const phaseNames = {
+  nl: { front: 'Koploper', early: 'Nu instappen', growing: 'Volop kans', saturated: 'Te laat voor instap' },
+  en: { front: 'Front runner', early: 'Enter now', growing: 'Wide open', saturated: 'Too late to enter' },
+};
+
 const trends = [
   { slug: 'ai-automatisering', name: { nl: 'AI-automatisering voor bedrijven', en: 'AI automation for businesses' }, cat: { nl: 'Automatisering', en: 'Automatisering' }, score: 93, phaseKey: 'early', hook: { nl: 'EUR 1.800 tot 4.500 per opdracht', en: 'EUR 1,800 to 4,500 per project' }, sources: 3, freshness: 'dec 2026', tag: 'fastest' },
   { slug: 'gta-6-shorts', name: { nl: 'GTA 6 Shortskanaal', en: 'GTA 6 Shorts channel' }, cat: { nl: 'Creators', en: 'Creators' }, score: 92, phaseKey: 'early', hook: { nl: 'EUR 500 tot 2.500 per maand', en: 'EUR 500 to 2,500 per month' }, sources: 3, freshness: 'dec 2026', tag: 'new' },
@@ -91,11 +96,6 @@ const ui = {
   },
 };
 
-const phaseNames = {
-  nl: { front: 'Koploper', early: 'Nu instappen', growing: 'Volop kans', saturated: 'Te laat voor instap' },
-  en: { front: 'Front runner', early: 'Enter now', growing: 'Wide open', saturated: 'Too late to enter' },
-};
-
 export default function HomePage() {
   const { lang } = useLang();
   const [cat, setCat] = useState('all');
@@ -134,8 +134,8 @@ export default function HomePage() {
             {tr.cat[lang]}
           </span>
 
-          <div className="flex flex-none items-center gap-3">
-            <div className="flex w-20 flex-col items-center">
+          <div className="flex flex-none items-start gap-3">
+            <div className="flex w-24 flex-col items-center">
               <div
                 className="flex h-14 w-14 items-center justify-center rounded-full border-4"
                 style={{ borderColor: tier.color, color: tier.color }}
