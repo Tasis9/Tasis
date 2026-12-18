@@ -246,7 +246,7 @@ export default function TrendsPage() {
                   </div>
                 </div>
 
-                <Link href={`/trends/${tr.slug}`} className="mt-5 block">
+                <Link href={`/trends/${tr.slug}`} className="mt-5 block min-h-[3.4rem]">
                   <h2 className="text-lg font-bold leading-snug tracking-tight hover:text-emerald-600 dark:hover:text-emerald-400">
                     {tr.name[lang]}
                   </h2>
