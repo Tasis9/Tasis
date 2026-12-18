@@ -1,12 +1,11 @@
 'use client';
 
-import { useState } from 'react';
-import { useLang } from '../../components/LanguageProvider';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import PhaseBar from '../../components/PhaseBar';
 import SaveButton from '../../components/SaveButton';
 import ToolList from '../../components/ToolList';
+import { useLang } from '../../components/LanguageProvider';
 
 type Lang = 'nl' | 'en';
 
