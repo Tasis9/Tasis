@@ -114,13 +114,13 @@ export default function HomePage() {
   );
   const top3 = trends.slice(0, 3);
 
-  const cardView = (tr: (typeof trends)[number]) => {
+    const cardView = (tr: (typeof trends)[number]) => {
     const tier = scoreTier(tr.score);
     const plan = planFor(tr.score, tr.phaseKey, tr.sources);
     const tierLabel =
       tr.score >= 75 ? t.tiers.high : tr.score >= 50 ? t.tiers.mid : t.tiers.low;
     return (
-      <Link key={tr.slug} href={`/trends/${tr.slug}`} className={card}>
+      <div key={tr.slug} className={card}>
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2">
             <span
@@ -131,7 +131,9 @@ export default function HomePage() {
             >
               {tr.cat[lang]}
             </span>
-            <span className={planClass[plan]}>{planLabel[plan][lang]}</span>
+            <Link href={`/pricing?plan=${plan}`} className={planClass[plan]}>
+              {planLabel[plan][lang]}
+            </Link>
             <span className={`w-full text-xs ${muted}`}>{planNote[plan][lang]}</span>
           </div>
 
@@ -148,7 +150,11 @@ export default function HomePage() {
           </div>
         </div>
 
-        <h3 className="mt-5 text-xl font-bold leading-snug tracking-tight">{tr.name[lang]}</h3>
+        <Link href={`/trends/${tr.slug}`} className="mt-5 block">
+          <h3 className="text-xl font-bold leading-snug tracking-tight hover:text-emerald-600 dark:hover:text-emerald-400">
+            {tr.name[lang]}
+          </h3>
+        </Link>
 
         <div className="mt-4 rounded-xl border border-emerald-500/25 bg-emerald-500/5 px-4 py-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
@@ -165,11 +171,14 @@ export default function HomePage() {
           <span>
             {tr.sources} {t.sourcesWord} &middot; {t.updated} {tr.freshness}
           </span>
-          <span className="font-semibold text-emerald-600 transition group-hover:translate-x-0.5 dark:text-emerald-400">
+          <Link
+            href={`/trends/${tr.slug}`}
+            className="font-semibold text-emerald-600 transition hover:translate-x-0.5 dark:text-emerald-400"
+          >
             {t.open} &rarr;
-          </span>
+          </Link>
         </div>
-      </Link>
+      </div>
     );
   };
 
