@@ -1,9 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
-
-type Lang = 'nl' | 'en';
+import { useLang } from '../components/LanguageProvider';
 
 const ui = {
   nl: {
@@ -93,13 +91,7 @@ const ui = {
 };
 
 export default function AboutUsPage() {
-  const [lang, setLang] = useState<Lang>('en');
-
-  useEffect(() => {
-    const saved = localStorage.getItem('tasis-lang') as Lang | null;
-    if (saved) setLang(saved);
-  }, []);
-
+  const { lang } = useLang();
   const t = ui[lang];
   const nl = lang === 'nl';
   const muted = 'text-slate-500 dark:text-slate-400';
