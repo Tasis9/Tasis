@@ -604,15 +604,14 @@ export default function TrendDetail() {
 
       <p className={`mt-4 ${muted}`}>{trend.summary[lang]}</p>
 
-      {/* Kerncijfers, direct zichtbaar */}
-      <div className={card + ' mt-8'}>
-        <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
-          <div>
+           <div className={card + ' mt-8'}>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
+          <div className="min-w-0">
             <p className={label}>{t.score}</p>
             <p className={`mt-2 text-3xl font-bold ${scoreColor(trend.score)}`}>{trend.score}</p>
             <p className={`mt-1 text-xs ${muted}`}>/100</p>
           </div>
-          <div>
+          <div className="min-w-0">
             <p className={label}>{t.growth}</p>
             <p className="mt-2 text-3xl font-bold text-emerald-600 dark:text-emerald-400">
               {trend.growth}
@@ -621,13 +620,13 @@ export default function TrendDetail() {
               {lang === 'nl' ? 'laatste periode' : 'last period'}
             </p>
           </div>
-          <div>
+          <div className="min-w-0">
             <p className={label}>{t.cost}</p>
-            <p className="mt-2 text-lg font-bold leading-snug">{money.cost}</p>
+            <p className="mt-2 text-sm font-semibold leading-snug">{money.cost}</p>
           </div>
-          <div>
+          <div className="min-w-0">
             <p className={label}>{t.time}</p>
-            <p className="mt-2 text-sm font-semibold leading-snug">{money.time}</p>
+            <p className="mt-2 text-sm leading-snug">{money.time}</p>
           </div>
         </div>
       </div>
