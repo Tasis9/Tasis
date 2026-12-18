@@ -15,17 +15,6 @@ function scoreColor(score: number) {
   return 'text-slate-500 dark:text-slate-400';
 }
 
-function phaseColor(phase: string) {
-  const p = phase.toLowerCase();
-  if (p.includes('vroege') || p.includes('early'))
-    return 'text-emerald-600 dark:text-emerald-400';
-  if (p.includes('groeiend') || p.includes('growing'))
-    return 'text-sky-600 dark:text-sky-400';
-  if (p.includes('verzadigd') || p.includes('saturated'))
-    return 'text-amber-600 dark:text-amber-400';
-  return 'text-slate-500 dark:text-slate-400';
-}
-
 const catLabel: Record<string, string> = {
   Creators: 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300',
   Technologie: 'bg-sky-500/10 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300',
@@ -54,7 +43,6 @@ const sources: Record<string, { label: string; url: string }> = {
   tbrc_2026: { label: 'The Business Research Company: hervulbare schoonmaak (2026)', url: 'https://www.thebusinessresearchcompany.com/report/refillable-cleaning-products-market-report' },
   sprout_2026: { label: 'Sprout Social: sociale trends 2027 (dec 2026)', url: 'https://sproutsocial.com/insights/social-media-trends/' },
 };
-
 const toolSets: Record<string, any> = {
   'ai-automatisering': {
     nl: [
@@ -219,7 +207,6 @@ const toolSets: Record<string, any> = {
     ],
   },
 };
-
 const trendData: Record<string, any> = {
   'ai-automatisering': {
     score: 93, growth: '+187%', phaseKey: 'early',
@@ -502,14 +489,13 @@ const trendData: Record<string, any> = {
     risks: { nl: ['Gezondheidsclaims zijn aan regels gebonden.', 'Je moet zelf zichtbaar durven zijn.', 'De markt is vol met niet-opgeleide aanbieders.'], en: ['Health claims are bound by rules.', 'You have to be visible yourself.', 'The market is full of untrained providers.'] },
   },
 };
-
 const ui = {
   nl: {
     back: 'Terug naar trends', score: 'Tasis Opportunity Score', growth: 'Groei', phase: 'Fase',
     cost: 'Startkosten', time: 'Realistische termijn', why: 'Waarom deze kans nu werkt', audience: 'Voor wie',
     money: 'Hoe je hiermee geld verdient', moneyNote: 'Waar het geld vandaan komt',
     barrier: 'Wat je tegenhoudt in het begin', tools: 'Wat je nodig hebt', more: 'Meer informatie',
-    work: 'Wat het je kost aan tijd', workHours: 'Tijd per week', workRoute: 'Route',
+    work: 'Wat het je kost aan tijd', workHours: 'Tijd per week',
     stages: 'Verdienpotentieel in de tijd', difficulty: 'Moeilijkheid', potential: 'Toelichting opbrengst',
     steps: 'Stappenplan', source: 'Bron', sources: 'Bronnen', risks: 'Risicos',
     cta: 'Bekijk abonnementen',
@@ -522,7 +508,7 @@ const ui = {
     cost: 'Startup cost', time: 'Realistic timeline', why: 'Why this opportunity works now', audience: 'Who it is for',
     money: 'How to make money with this', moneyNote: 'Where the money comes from',
     barrier: 'What holds you back at the start', tools: 'What you need', more: 'More information',
-    work: 'What it costs you in time', workHours: 'Hours per week', workRoute: 'Route',
+    work: 'What it costs you in time', workHours: 'Hours per week',
     stages: 'Earning potential over time', difficulty: 'Difficulty', potential: 'What the payout means',
     steps: 'Playbook', source: 'Source', sources: 'Sources', risks: 'Risks',
     cta: 'View plans',
@@ -617,9 +603,7 @@ export default function TrendDetail() {
 
           <div>
             <p className={label}>{t.phase}</p>
-            <p className={`mt-2 text-2xl font-bold ${phaseColor(trend.phase.en)}`}>
-              {trend.phase[lang]}
-            </p>
+            <p className="mt-2 text-2xl font-bold">{trend.phase[lang]}</p>
           </div>
         </div>
 
