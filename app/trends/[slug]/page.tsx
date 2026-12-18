@@ -6,6 +6,7 @@ import PhaseBar from '../../components/PhaseBar';
 import SaveButton from '../../components/SaveButton';
 import ToolList from '../../components/ToolList';
 import { useLang } from '../../components/LanguageProvider';
+import { planFor, planLabel, planNote, planClass } from '../../theme';
 
 type Lang = 'nl' | 'en';
 
@@ -256,7 +257,7 @@ const toolSets: Record<string, any> = {
 
 const trendData: Record<string, any> = {
   'ai-automatisering': {
-    score: 93, growth: '+187%', phaseKey: 'early',
+    score: 93, sources: 3, growth: '+187%', phaseKey: 'early',
     phase: { nl: 'Vroege groei', en: 'Early growth' }, cat: 'Automatisering', exclusive: true,
     cost: 'EUR 0 - 80 per maand',
     momentum: { nl: 'De vraag groeit sneller dan het aanbod van mensen die het kunnen bouwen.', en: 'Demand is growing faster than the supply of people who can build it.' },
@@ -284,7 +285,7 @@ const trendData: Record<string, any> = {
     risks: { nl: ['Klanten verwachten soms meer dan een automatisch proces kan.', 'Je moet zelf kunnen uitleggen wat er technisch gebeurt.', 'Prijsdruk zodra AI-tools het bouwen makkelijker maken.'], en: ['Clients sometimes expect more than an automated process can do.', 'You must be able to explain what happens technically.', 'Price pressure once AI tools make building easier.'] },
   },
   'kinderspeelgoed': {
-    score: 83, growth: '+231%', phaseKey: 'growing',
+    score: 83, sources: 1, growth: '+231%', phaseKey: 'growing',
     phase: { nl: 'Groeiend', en: 'Growing' }, cat: 'E-commerce', exclusive: true,
     cost: 'EUR 0 om te starten',
     momentum: { nl: 'De vraag naar educatief en duurzaam speelgoed groeit harder dan het aanbod in kleine niches.', en: 'Demand for educational and sustainable toys is growing faster than supply in small niches.' },
@@ -312,7 +313,7 @@ const trendData: Record<string, any> = {
     risks: { nl: ['Zonder testrapport mag je het product niet verkopen.', 'Speelgoed met kleine onderdelen kent leeftijdsbeperkingen.', 'Defecten kosten je de volle prijs.'], en: ['Without a test report you may not sell the product.', 'Toys with small parts carry age restrictions.', 'Defects cost you the full price.'] },
   },
   'betaalde-nieuwsbrief': {
-    score: 80, growth: '+96%', phaseKey: 'growing',
+    score: 80, sources: 3, growth: '+96%', phaseKey: 'growing',
     phase: { nl: 'Groeiend', en: 'Growing' }, cat: 'Creators', exclusive: false,
     cost: 'EUR 0 om te starten',
     momentum: { nl: 'De markt is volwassen geworden: de mediaan prijs is tien dollar per maand, en zakelijke niches verdienen het meest.', en: 'The market has matured: the median price is ten dollars a month, and business niches earn the most.' },
@@ -340,7 +341,7 @@ const trendData: Record<string, any> = {
     risks: { nl: ['De helft van de nieuwsbrieven verdient niets terug.', 'Je moet wekelijks blijven schrijven.', 'Lezers zeggen op na zes tot twintig maanden.'], en: ['Half of all newsletters earn nothing back.', 'You must keep writing weekly.', 'Subscribers churn after six to twenty months.'] },
   },
   'gta-6-shorts': {
-    score: 92, growth: '+148%', phaseKey: 'early',
+    score: 92, sources: 3, growth: '+148%', phaseKey: 'early',
     phase: { nl: 'Vroege groei', en: 'Early growth' }, cat: 'Creators', exclusive: true,
     cost: 'EUR 0 - 40 per maand',
     momentum: { nl: 'Groeit al acht weken op een rij, nog geen teken van afvlakking.', en: 'Growing for eight weeks straight, no sign of levelling off yet.' },
@@ -396,7 +397,7 @@ const trendData: Record<string, any> = {
     risks: { nl: ['Veel aanbod met dezelfde tools, dus prijsdruk.', 'Platforms kunnen AI-content minder bereik geven.', 'Kwaliteit valt op als je niets aanpast.'], en: ['Lots of supply with the same tools, so price pressure.', 'Platforms may reduce reach for AI content.', 'Quality shows if you do not add your own touch.'] },
   },
   'tiktok-shop-europa': {
-    score: 86, growth: '+76%', phaseKey: 'early',
+    score: 86, sources: 2, growth: '+76%', phaseKey: 'early',
     phase: { nl: 'Vroege groei', en: 'Early growth' }, cat: 'E-commerce', exclusive: true,
     cost: 'EUR 0 - 50 per maand',
     momentum: { nl: 'Nieuwe markt, versnelt nog steeds.', en: 'New market, still accelerating.' },
@@ -424,7 +425,7 @@ const trendData: Record<string, any> = {
     risks: { nl: ['Commissies kunnen per maand veranderen.', 'Retouren gaan van je commissie af.', 'Vergunningen en btw-regels per land verschillen.'], en: ['Commission rates can change each month.', 'Returns are deducted from your commission.', 'Permits and VAT rules differ per country.'] },
   },
   'tweedehands-mode': {
-    score: 84, growth: '+18%', phaseKey: 'growing',
+    score: 84, sources: 1, growth: '+18%', phaseKey: 'growing',
     phase: { nl: 'Groeiend', en: 'Growing' }, cat: 'Duurzaamheid', exclusive: true,
     cost: 'EUR 200 - 500 eenmalig',
     momentum: { nl: 'Groot en stabiel, groeit langzaam maar zeker.', en: 'Large and stable, growing slowly but surely.' },
@@ -452,7 +453,7 @@ const trendData: Record<string, any> = {
     risks: { nl: ['Onverkochte voorraad kost geld en ruimte.', 'Fotos en verzending kosten veel tijd.', 'Kleding kan beschadigd aankomen.'], en: ['Unsold stock costs money and space.', 'Photos and shipping take a lot of time.', 'Items may arrive damaged.'] },
   },
   'hervulbare-schoonmaak': {
-    score: 81, growth: '+10,4%', phaseKey: 'growing',
+    score: 81, sources: 1, growth: '+10,4%', phaseKey: 'growing',
     phase: { nl: 'Groeiend', en: 'Growing' }, cat: 'Duurzaamheid', exclusive: false,
     cost: 'EUR 1.000 - 3.000 eenmalig',
     momentum: { nl: 'Regelmatige groei, gedreven door strengere verpakkingsregels.', en: 'Steady growth, driven by tighter packaging rules.' },
@@ -480,7 +481,7 @@ const trendData: Record<string, any> = {
     risks: { nl: ['Vergunningen en regels rond chemische producten.', 'Opstartkosten zijn hoger dan bij diensten.', 'Grote merken zitten al in deze markt.'], en: ['Permits and rules around chemical products.', 'Startup costs are higher than for services.', 'Large brands are already in this market.'] },
   },
   'refurbished-inkopen': {
-    score: 79, growth: '+42%', phaseKey: 'saturated',
+    score: 79, sources: 1, growth: '+42%', phaseKey: 'saturated',
     phase: { nl: 'Verzadigd', en: 'Saturated' }, cat: 'E-commerce', exclusive: false,
     cost: 'EUR 200 - 500 eenmalig',
     momentum: { nl: 'Groeit nog, maar steeds langzamer.', en: 'Still growing, but slower each month.' },
@@ -508,7 +509,7 @@ const trendData: Record<string, any> = {
     risks: { nl: ['Defecte toestellen zorgen voor kosten en klachten.', 'Concurrentie van grote platforms met lagere prijzen.', 'Regels rond garantie vragen administratie.'], en: ['Faulty devices create costs and complaints.', 'Competition from large platforms with lower prices.', 'Warranty rules require administration.'] },
   },
   'somatische-wellness': {
-    score: 76, growth: '+64%', phaseKey: 'early',
+    score: 76, sources: 1, growth: '+64%', phaseKey: 'early',
     phase: { nl: 'Vroege groei', en: 'Early growth' }, cat: 'Wellness', exclusive: false,
     cost: 'EUR 0 om te starten',
     momentum: { nl: 'Vroeg en snel stijgend, nog weinig aanbod.', en: 'Early and rising fast, still little supply.' },
@@ -536,7 +537,7 @@ const trendData: Record<string, any> = {
     risks: { nl: ['Gezondheidsclaims zijn aan regels gebonden.', 'Je moet zelf zichtbaar durven zijn.', 'De markt is vol met niet-opgeleide aanbieders.'], en: ['Health claims are bound by rules.', 'You have to be visible yourself.', 'The market is full of untrained providers.'] },
   },
   'muziek-ai-persona': {
-    score: 82, growth: '+58%', phaseKey: 'growing',
+    score: 82, sources: 3, growth: '+58%', phaseKey: 'growing',
     phase: { nl: 'Volop kans', en: 'Wide open' }, cat: 'Creators', exclusive: true,
     cost: 'EUR 0 - 40 per maand',
     momentum: { nl: 'De markt groeit, en het algoritme is vervangen door betaald bereik dat je zelf stuurt.', en: 'The market is growing, and the algorithm has been replaced by paid reach you control yourself.' },
@@ -683,6 +684,7 @@ export default function TrendDetail() {
   const badgeGreen = 'rounded bg-emerald-500 px-2 py-1 text-xs font-semibold text-white';
   const catClass = catLabel[trend.cat] || 'bg-slate-500/10 text-slate-700 dark:text-slate-300';
   const money = trend.money[lang][0];
+  const plan = planFor(trend.score, trend.phaseKey, trend.sources || 1);
   const sourceKeys = [money.source, money.source2, money.source3].filter(Boolean);
 
   return (
