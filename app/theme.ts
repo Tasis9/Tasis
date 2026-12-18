@@ -128,6 +128,14 @@ export const planLabel: Record<Plan, { nl: string; en: string }> = {
   pro: { nl: 'Pro', en: 'Pro' },
 };
 
+// Wat je per niveau krijgt, zodat Gratis niet hetzelfde lijkt als de rest
+export const planNote: Record<Plan, { nl: string; en: string }> = {
+  free: { nl: 'Volledige trend, gratis', en: 'Full trend, free' },
+  starter: { nl: 'Inclusief verdienmodel en stappenplan', en: 'Includes the money model and playbook' },
+  starterPlus: { nl: 'Inclusief tools en kosten per tool', en: 'Includes tools and what each costs' },
+  pro: { nl: 'Inclusief bronnen, cijfers en volledige analyse', en: 'Includes sources, numbers and full analysis' },
+};
+
 // Oplopende reeks: grijs, grijs, groen, goud
 export const planClass: Record<Plan, string> = {
   free: 'rounded bg-slate-500/15 px-2 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300',
