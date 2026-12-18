@@ -98,7 +98,7 @@ export function catLabel(name: string): string {
   return map[name] || 'bg-slate-500/10 text-slate-700 dark:text-slate-300';
 }
 
-// --- Abonnement per trend, automatisch berekend ---
+// --- Abonnement per trend, automatisch berekend uit fase, score en bronnen ---
 
 export type Plan = 'free' | 'starter' | 'starterPlus' | 'pro';
 
@@ -128,9 +128,10 @@ export const planLabel: Record<Plan, { nl: string; en: string }> = {
   pro: { nl: 'Pro', en: 'Pro' },
 };
 
+// Oplopende reeks: grijs, grijs, groen, goud
 export const planClass: Record<Plan, string> = {
   free: 'rounded bg-slate-500/15 px-2 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300',
-  starter: 'rounded bg-sky-500/15 px-2 py-1 text-xs font-semibold text-sky-700 dark:text-sky-300',
+  starter: 'rounded bg-slate-500/15 px-2 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300',
   starterPlus: 'rounded bg-emerald-500/15 px-2 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300',
   pro: 'rounded border border-amber-500/50 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-700 dark:border-amber-400/60 dark:text-amber-300',
 };
