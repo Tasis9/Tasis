@@ -1,26 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
-
-type Lang = 'nl' | 'en';
+import { useLang } from './LanguageProvider';
 
 export default function SiteFooter() {
-  const [lang, setLang] = useState<Lang>('en');
-
-  useEffect(() => {
-    const saved = localStorage.getItem('tasis-lang') as Lang | null;
-    if (saved) setLang(saved);
-
-    const onLang = (e: Event) => {
-      const next = (e as CustomEvent).detail as Lang;
-      if (next === 'nl' || next === 'en') setLang(next);
-    };
-    window.addEventListener('tasis-lang-change', onLang);
-    return () => window.removeEventListener('tasis-lang-change', onLang);
-  }, []);
-
-  const nl = lang === 'nl';
+  const { nl } = useLang();
   const muted = 'text-slate-500 dark:text-slate-400';
   const link =
     'text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-amber-300';
