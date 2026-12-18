@@ -58,7 +58,6 @@ const ui = {
     newsletterPlaceholder: 'Je e-mailadres',
     newsletterCta: 'Aanmelden',
     newsletterDone: 'Bedankt, je staat op de lijst.',
-    tiers: { high: 'Sterk', mid: 'Gemiddeld', low: 'Zwak' },
   },
   en: {
     badge: 'New',
@@ -89,8 +88,12 @@ const ui = {
     newsletterPlaceholder: 'Your email address',
     newsletterCta: 'Subscribe',
     newsletterDone: 'Thank you, you are on the list.',
-    tiers: { high: 'Strong', mid: 'Average', low: 'Weak' },
   },
+};
+
+const phaseNames = {
+  nl: { front: 'Koploper', early: 'Nu instappen', growing: 'Volop kans', saturated: 'Te laat voor instap' },
+  en: { front: 'Front runner', early: 'Enter now', growing: 'Wide open', saturated: 'Too late to enter' },
 };
 
 export default function HomePage() {
@@ -117,8 +120,8 @@ export default function HomePage() {
   const cardView = (tr: (typeof trends)[number]) => {
     const tier = scoreTier(tr.score);
     const plan = planFor(tr.score, tr.phaseKey, tr.sources);
-    const tierLabel =
-      tr.score >= 75 ? t.tiers.high : tr.score >= 50 ? t.tiers.mid : t.tiers.low;
+    const phaseName =
+      phaseNames[lang][tr.phaseKey as keyof typeof phaseNames['nl']] || tr.phaseKey;
     return (
       <div key={tr.slug} className={card}>
         <div className="flex flex-wrap items-start justify-between gap-4">
@@ -132,15 +135,15 @@ export default function HomePage() {
           </span>
 
           <div className="flex flex-none items-center gap-3">
-            <div className="flex flex-col items-center">
+            <div className="flex w-20 flex-col items-center">
               <div
                 className="flex h-14 w-14 items-center justify-center rounded-full border-4"
                 style={{ borderColor: tier.color, color: tier.color }}
               >
                 <span className="text-lg font-bold">{tr.score}</span>
               </div>
-              <span className="mt-1 text-xs font-semibold" style={{ color: tier.color }}>
-                {tierLabel}
+              <span className="mt-1 text-center text-xs font-semibold" style={{ color: tier.color }}>
+                {phaseName}
               </span>
             </div>
 
