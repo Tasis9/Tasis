@@ -5,8 +5,8 @@ type Props = {
 };
 
 const labels = {
-  nl: ['Ontstaan', 'Vroege groei', 'Groeiend', 'Verzadigd'],
-  en: ['Emerging', 'Early growth', 'Growing', 'Saturated'],
+  nl: ['Koploper', 'Nu instappen', 'Volop kans', 'Te laat voor instap'],
+  en: ['Front runner', 'Enter now', 'Wide open', 'Too late to enter'],
 };
 
 const order = ['emerging', 'early', 'growing', 'saturated'] as const;
@@ -21,8 +21,8 @@ export default function PhaseBar({ phase, momentum, nl = false }: Props) {
       : idx === 1
       ? 'bg-emerald-500'
       : idx === 2
-      ? 'bg-emerald-600'
-      : 'bg-amber-500';
+      ? 'bg-amber-500'
+      : 'bg-slate-400 dark:bg-slate-600';
 
   const text =
     idx === 0
@@ -30,16 +30,33 @@ export default function PhaseBar({ phase, momentum, nl = false }: Props) {
       : idx === 1
       ? 'text-emerald-600 dark:text-emerald-400'
       : idx === 2
-      ? 'text-emerald-700 dark:text-emerald-400'
-      : 'text-amber-600 dark:text-amber-400';
+      ? 'text-amber-600 dark:text-amber-400'
+      : 'text-slate-500 dark:text-slate-400';
+
+  const verdict =
+    idx === 0
+      ? nl
+        ? 'Nog bijna niemand actief. Wie hier begint, bouwt voorsprong op zonder concurrentie.'
+        : 'Almost nobody is active yet. Starting here builds a lead with no competition.'
+      : idx === 1
+      ? nl
+        ? 'De vraag groeit en het aanbod is nog klein. Dit is meestal het gunstigste moment.'
+        : 'Demand is growing and supply is still small. This is usually the best moment.'
+      : idx === 2
+      ? nl
+        ? 'De markt groeit, maar er komt concurrentie bij. Onderscheid jezelf of kies een deelmarkt.'
+        : 'The market is growing, but competition is arriving. Differentiate or pick a sub-market.'
+      : nl
+      ? 'De ruimte is grotendeels bezet. Alleen kansrijk met een eigen draai of lagere kosten.'
+      : 'Most of the room is taken. Only worthwhile with your own angle or lower costs.';
 
   const width = ((idx + 1) / order.length) * 100;
 
   return (
     <div>
-      <div className="flex items-baseline justify-between">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-          {nl ? 'Fase in de markt' : 'Market phase'}
+          {nl ? 'Kans in de markt' : 'Where the market is'}
         </p>
         <p className={`text-sm font-bold ${text}`}>{steps[idx]}</p>
       </div>
@@ -55,7 +72,7 @@ export default function PhaseBar({ phase, momentum, nl = false }: Props) {
             className={
               i === idx
                 ? `text-xs font-semibold ${text}`
-                : 'text-xs text-slate-500 dark:text-slate-400'
+                : 'text-xs text-slate-400 dark:text-slate-500'
             }
           >
             {s}
@@ -63,8 +80,10 @@ export default function PhaseBar({ phase, momentum, nl = false }: Props) {
         ))}
       </div>
 
+      <p className={`mt-4 text-sm font-medium ${text}`}>{verdict}</p>
+
       {momentum && (
-        <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">{momentum}</p>
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{momentum}</p>
       )}
     </div>
   );
