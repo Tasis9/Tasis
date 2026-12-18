@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { scoreTier } from '../theme';
+import { scoreTier } from './theme';
 
 type Lang = 'nl' | 'en';
 
