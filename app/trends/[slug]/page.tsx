@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useLang } from '../../components/LanguageProvider';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import PhaseBar from '../../components/PhaseBar';
@@ -545,7 +546,7 @@ const ui = {
 export default function TrendDetail() {
   const params = useParams();
   const slug = typeof params?.slug === 'string' ? params.slug : '';
-  const [lang, setLang] = useState<Lang>('en');
+  const { lang } = useLang();
 
   useEffect(() => {
     const saved = localStorage.getItem('tasis-lang') as Lang | null;
