@@ -24,15 +24,6 @@ export default function PhaseBar({ phase, momentum, nl = false }: Props) {
       ? 'bg-amber-500'
       : 'bg-slate-400 dark:bg-slate-600';
 
-  const text =
-    idx === 0
-      ? 'text-sky-600 dark:text-sky-400'
-      : idx === 1
-      ? 'text-emerald-600 dark:text-emerald-400'
-      : idx === 2
-      ? 'text-amber-600 dark:text-amber-400'
-      : 'text-slate-500 dark:text-slate-400';
-
   const verdict =
     idx === 0
       ? nl
@@ -58,7 +49,9 @@ export default function PhaseBar({ phase, momentum, nl = false }: Props) {
         <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
           {nl ? 'Kans in de markt' : 'Where the market is'}
         </p>
-        <p className={`text-sm font-bold ${text}`}>{steps[idx]}</p>
+        <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+          {steps[idx]}
+        </p>
       </div>
 
       <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
@@ -71,7 +64,7 @@ export default function PhaseBar({ phase, momentum, nl = false }: Props) {
             key={s}
             className={
               i === idx
-                ? `text-xs font-semibold ${text}`
+                ? 'text-xs font-semibold text-slate-700 dark:text-slate-200'
                 : 'text-xs text-slate-400 dark:text-slate-500'
             }
           >
@@ -80,10 +73,10 @@ export default function PhaseBar({ phase, momentum, nl = false }: Props) {
         ))}
       </div>
 
-      <p className={`mt-4 text-sm font-medium ${text}`}>{verdict}</p>
+      <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">{verdict}</p>
 
       {momentum && (
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{momentum}</p>
+        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{momentum}</p>
       )}
     </div>
   );
