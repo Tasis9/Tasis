@@ -32,11 +32,12 @@ export const theme = {
     low: { min: 0, label: 'Zwak', color: '#94a3b8' },
   },
 
+  // Vier fases, gelijk aan de PhaseBar
   phase: {
-    emerging: { nl: 'Ontstaan', en: 'Emerging', color: '#0ea5e9' },
-    early: { nl: 'Vroege groei', en: 'Early growth', color: '#10b981' },
-    growing: { nl: 'Groeiend', en: 'Growing', color: '#059669' },
-    saturated: { nl: 'Verzadigd', en: 'Saturated', color: '#f59e0b' },
+    front: { nl: 'Koploper', en: 'Front runner', color: '#0284c7' },
+    early: { nl: 'Nu instappen', en: 'Enter now', color: '#10b981' },
+    growing: { nl: 'Volop kans', en: 'Wide open', color: '#f59e0b' },
+    saturated: { nl: 'Te laat voor instap', en: 'Too late to enter', color: '#ef4444' },
   },
 
   type: {
@@ -62,4 +63,37 @@ export function scoreTier(score: number) {
 
 export function phaseMeta(key: keyof typeof theme.phase) {
   return theme.phase[key];
+}
+
+// Tailwind-klassen voor de fasekleur in het cijferblok
+export function phaseColor(phase: string): string {
+  switch (phase) {
+    case 'front':
+      return 'text-sky-600 dark:text-sky-400';
+    case 'early':
+      return 'text-emerald-600 dark:text-emerald-400';
+    case 'growing':
+      return 'text-amber-600 dark:text-amber-400';
+    case 'saturated':
+      return 'text-rose-600 dark:text-rose-400';
+    default:
+      return 'text-slate-600 dark:text-slate-400';
+  }
+}
+
+export function phaseLabel(phase: string, nl: boolean): string {
+  const key = (phase in theme.phase ? phase : 'early') as keyof typeof theme.phase;
+  return nl ? theme.phase[key].nl : theme.phase[key].en;
+}
+
+export function catLabel(name: string): string {
+  const map: Record<string, string> = {
+    Creators: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
+    Technologie: 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
+    'E-commerce': 'bg-violet-500/10 text-violet-700 dark:text-violet-300',
+    Duurzaamheid: 'bg-teal-500/10 text-teal-700 dark:text-teal-300',
+    Wellness: 'bg-rose-500/10 text-rose-700 dark:text-rose-300',
+    Automatisering: 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300',
+  };
+  return map[name] || 'bg-slate-500/10 text-slate-700 dark:text-slate-300';
 }
