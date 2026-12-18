@@ -71,7 +71,6 @@ const ui = {
 };
 
 export default function TrendsPage() {
-  const [lang, setLang] = useState<Lang>('en');
   const [filter, setFilter] = useState('all');
   const [view, setView] = useState('all');
   const [query, setQuery] = useState('');
