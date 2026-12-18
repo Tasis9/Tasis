@@ -252,6 +252,8 @@ const toolSets: Record<string, any> = {
       { job: 'Paid reach', name: 'Sound.me or Content Rewards', free: 'No free tier.', paid: 'Campaigns from USD 250, about USD 1 to 1.50 per thousand views.', detail: 'This gets hundreds of creators using your track, which works better than an ad people skip.', source: { label: 'sound.me', url: 'https://sound.me/' } },
     ],
   },
+};
+
 const trendData: Record<string, any> = {
   'ai-automatisering': {
     score: 93, growth: '+187%', phaseKey: 'early',
