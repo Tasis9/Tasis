@@ -11,18 +11,20 @@ const labels = {
 
 const order = ['emerging', 'early', 'growing', 'saturated'] as const;
 
+const stepColor = [
+  'text-sky-600 dark:text-sky-400',
+  'text-emerald-600 dark:text-emerald-400',
+  'text-amber-600 dark:text-amber-400',
+  'text-rose-600 dark:text-rose-400',
+];
+
+const fillColor = ['bg-sky-500', 'bg-emerald-500', 'bg-amber-500', 'bg-rose-500'];
+
 export default function PhaseBar({ phase, momentum, nl = false }: Props) {
   const idx = order.indexOf(phase);
   const steps = nl ? labels.nl : labels.en;
 
-  const fill =
-    idx === 0
-      ? 'bg-sky-500'
-      : idx === 1
-      ? 'bg-emerald-500'
-      : idx === 2
-      ? 'bg-amber-500'
-      : 'bg-slate-400 dark:bg-slate-600';
+  const fill = fillColor[idx] || 'bg-slate-400';
 
   const verdict =
     idx === 0
@@ -49,7 +51,7 @@ export default function PhaseBar({ phase, momentum, nl = false }: Props) {
         <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
           {nl ? 'Kans in de markt' : 'Where the market is'}
         </p>
-        <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+        <p className={`text-sm font-semibold ${stepColor[idx] || 'text-slate-700 dark:text-slate-200'}`}>
           {steps[idx]}
         </p>
       </div>
@@ -64,8 +66,8 @@ export default function PhaseBar({ phase, momentum, nl = false }: Props) {
             key={s}
             className={
               i === idx
-                ? 'text-xs font-semibold text-slate-700 dark:text-slate-200'
-                : 'text-xs text-slate-400 dark:text-slate-500'
+                ? `text-xs font-semibold ${stepColor[i]}`
+                : `text-xs ${stepColor[i]} opacity-40`
             }
           >
             {s}
