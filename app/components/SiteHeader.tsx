@@ -37,6 +37,14 @@ export default function SiteHeader() {
     if (l) setLang(l);
     if (th) setTheme(th);
     setReady(true);
+
+    // luister naar een taalwissel uit een ander onderdeel
+    const onLang = (e: Event) => {
+      const next = (e as CustomEvent).detail as Lang;
+      if (next === 'nl' || next === 'en') setLang(next);
+    };
+    window.addEventListener('tasis-lang-change', onLang);
+    return () => window.removeEventListener('tasis-lang-change', onLang);
   }, []);
 
   useEffect(() => {
@@ -49,6 +57,12 @@ export default function SiteHeader() {
     localStorage.setItem('tasis-theme', theme);
     document.documentElement.classList.toggle('dark', theme === 'dark');
   }, [theme, ready]);
+
+  const changeLang = (next: Lang) => {
+    setLang(next);
+    localStorage.setItem('tasis-lang', next);
+    window.dispatchEvent(new CustomEvent('tasis-lang-change', { detail: next }));
+  };
 
   const nl = lang === 'nl';
   const muted = 'text-slate-500 dark:text-slate-400';
@@ -112,7 +126,7 @@ export default function SiteHeader() {
           <select
             aria-label="Language"
             value={lang}
-            onChange={(e) => setLang(e.target.value as Lang)}
+            onChange={(e) => changeLang(e.target.value as Lang)}
             className={select}
           >
             <option value="nl">NL</option>
@@ -123,11 +137,7 @@ export default function SiteHeader() {
             type="button"
             aria-label={theme === 'dark' ? 'Light mode' : 'Dark mode'}
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            className={
-              theme === 'dark'
-                ? iconBtn + ' border-amber-400/60 text-amber-300'
-                : iconBtn
-            }
+            className={theme === 'dark' ? iconBtn + ' border-amber-400/60 text-amber-300' : iconBtn}
           >
             {theme === 'dark' ? <MoonIcon /> : <SunIcon />}
           </button>
