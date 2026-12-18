@@ -15,6 +15,29 @@ function scoreColor(score: number) {
   return 'text-slate-500 dark:text-slate-400';
 }
 
+function phaseColor(key: string) {
+  if (key === 'emerging') return 'text-sky-600 dark:text-sky-400';
+  if (key === 'early') return 'text-emerald-600 dark:text-emerald-400';
+  if (key === 'growing') return 'text-amber-600 dark:text-amber-400';
+  return 'text-slate-500 dark:text-slate-400';
+}
+
+function phaseLabel(key: string, nl: boolean) {
+  const nlLabels: Record<string, string> = {
+    emerging: 'Koploper',
+    early: 'Nu instappen',
+    growing: 'Volop kans',
+    saturated: 'Te laat voor instap',
+  };
+  const enLabels: Record<string, string> = {
+    emerging: 'Front runner',
+    early: 'Enter now',
+    growing: 'Wide open',
+    saturated: 'Too late to enter',
+  };
+  return nl ? nlLabels[key] || '' : enLabels[key] || '';
+}
+
 const catLabel: Record<string, string> = {
   Creators: 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300',
   Technologie: 'bg-sky-500/10 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300',
@@ -43,84 +66,85 @@ const sources: Record<string, { label: string; url: string }> = {
   tbrc_2026: { label: 'The Business Research Company: hervulbare schoonmaak (2026)', url: 'https://www.thebusinessresearchcompany.com/report/refillable-cleaning-products-market-report' },
   sprout_2026: { label: 'Sprout Social: sociale trends 2027 (dec 2026)', url: 'https://sproutsocial.com/insights/social-media-trends/' },
 };
+
 const toolSets: Record<string, any> = {
   'ai-automatisering': {
     nl: [
       { job: 'Automatiseringen bouwen', name: 'n8n of Make', free: 'Beide hebben een gratis plan om te leren en kleine workflows te bouwen.', paid: 'Betaald plan zodra je meer runs of self-hosting wilt.', detail: 'n8n en Make zijn de standaard tools voor het koppelen van systemen. Een beginner rekent 45 tot 75 dollar per uur, een gevorderde 95 tot 155.', source: { label: 'n8n.io/pricing', url: 'https://n8n.io/pricing/' } },
-      { job: 'Eenvoudige koppelingen', name: 'Zapier', free: 'Gratis plan met beperkte taken per maand.', paid: 'Betaald plan voor meer taken en complexere flows.', detail: 'Voor simpele koppelingen tussen twee apps is Zapier sneller dan n8n, maar je betaalt per taak.', source: { label: 'zapier.com/pricing', url: 'https://zapier.com/pricing' } },
-      { job: 'AI in de workflow', name: 'OpenAI of Claude API', free: 'Beperkte gratis tegoeden om te testen.', paid: 'Per gebruik, meestal enkele euro per klant per maand.', detail: 'Je bouwt AI in bestaande processen, bijvoorbeeld het samenvatten van inkomende mail. Dit is de snelst groeiende dienst in 2026.', source: { label: 'openai.com/api/pricing', url: 'https://openai.com/api/pricing/' } },
-      { job: 'Klantafspraken', name: 'Calendly', free: 'Gratis voor een paar afspraaktypes.', paid: 'Betaald voor meer types en teams.', detail: 'Laat klanten zelf een kennismaking inplannen. Dat scheelt dag mailen en je ziet direct wie serieus is.', source: { label: 'calendly.com/pricing', url: 'https://calendly.com/pricing' } },
-      { job: 'Administratie en facturen', name: 'Spreadsheet of Moneybird', free: 'Een spreadsheet is gratis.', paid: 'Boekhoudsoftware vanaf ongeveer tien euro per maand.', detail: 'Houd per klant bij wat je hebt gebouwd en wat je maandelijks onderhoud kost.', source: { label: 'moneybird.com', url: 'https://www.moneybird.com/' } },
+      { job: 'Eenvoudige koppelingen', name: 'Zapier', free: 'Gratis plan met beperkte taken per maand.', paid: 'Betaald plan voor meer taken en complexere flows.', detail: 'Voor simpele koppelingen tussen twee apps is Zapier sneller, maar je betaalt per taak.', source: { label: 'zapier.com/pricing', url: 'https://zapier.com/pricing' } },
+      { job: 'AI in de workflow', name: 'OpenAI of Claude API', free: 'Beperkte gratis tegoeden om te testen.', paid: 'Per gebruik, meestal enkele euro per klant per maand.', detail: 'Je bouwt AI in bestaande processen, zoals het samenvatten van inkomende mail.', source: { label: 'openai.com/api/pricing', url: 'https://openai.com/api/pricing/' } },
+      { job: 'Klantafspraken', name: 'Calendly', free: 'Gratis voor een paar afspraaktypes.', paid: 'Betaald voor meer types en teams.', detail: 'Laat klanten zelf een kennismaking inplannen.', source: { label: 'calendly.com/pricing', url: 'https://calendly.com/pricing' } },
+      { job: 'Administratie', name: 'Spreadsheet of Moneybird', free: 'Een spreadsheet is gratis.', paid: 'Boekhoudsoftware vanaf ongeveer tien euro per maand.', detail: 'Houd per klant bij wat je hebt gebouwd en wat het onderhoud kost.', source: { label: 'moneybird.com', url: 'https://www.moneybird.com/' } },
     ],
     en: [
-      { job: 'Building automations', name: 'n8n or Make', free: 'Both have a free plan to learn and build small workflows.', paid: 'Paid plan once you need more runs or self-hosting.', detail: 'n8n and Make are the standard tools for connecting systems. A beginner charges $45 to $75 an hour, an advanced builder $95 to $155.', source: { label: 'n8n.io/pricing', url: 'https://n8n.io/pricing/' } },
-      { job: 'Simple connections', name: 'Zapier', free: 'Free plan with limited tasks per month.', paid: 'Paid plan for more tasks and complex flows.', detail: 'For simple links between two apps Zapier is faster, but you pay per task.', source: { label: 'zapier.com/pricing', url: 'https://zapier.com/pricing' } },
-      { job: 'AI in the workflow', name: 'OpenAI or Claude API', free: 'Limited free credits to test.', paid: 'Per usage, usually a few euro per client per month.', detail: 'You build AI into existing processes, such as summarising incoming mail. This is the fastest growing service in 2026.', source: { label: 'openai.com/api/pricing', url: 'https://openai.com/api/pricing/' } },
+      { job: 'Building automations', name: 'n8n or Make', free: 'Both have a free plan to learn and build small workflows.', paid: 'Paid plan once you need more runs or self-hosting.', detail: 'n8n and Make are the standard tools for connecting systems.', source: { label: 'n8n.io/pricing', url: 'https://n8n.io/pricing/' } },
+      { job: 'Simple connections', name: 'Zapier', free: 'Free plan with limited tasks per month.', paid: 'Paid plan for more tasks and complex flows.', detail: 'For simple links between two apps Zapier is faster.', source: { label: 'zapier.com/pricing', url: 'https://zapier.com/pricing' } },
+      { job: 'AI in the workflow', name: 'OpenAI or Claude API', free: 'Limited free credits to test.', paid: 'Per usage, usually a few euro per client per month.', detail: 'You build AI into existing processes.', source: { label: 'openai.com/api/pricing', url: 'https://openai.com/api/pricing/' } },
       { job: 'Client calls', name: 'Calendly', free: 'Free for a few appointment types.', paid: 'Paid for more types and teams.', detail: 'Let clients book an intro call themselves.', source: { label: 'calendly.com/pricing', url: 'https://calendly.com/pricing' } },
-      { job: 'Admin and invoices', name: 'A spreadsheet or Moneybird', free: 'A spreadsheet is free.', paid: 'Accounting software from about ten euro a month.', detail: 'Track per client what you built and what maintenance costs.', source: { label: 'moneybird.com', url: 'https://www.moneybird.com/' } },
+      { job: 'Admin', name: 'A spreadsheet or Moneybird', free: 'A spreadsheet is free.', paid: 'Accounting software from about ten euro a month.', detail: 'Track per client what you built and what maintenance costs.', source: { label: 'moneybird.com', url: 'https://www.moneybird.com/' } },
     ],
   },
   'kinderspeelgoed': {
     nl: [
-      { job: 'Verkopen zonder voorraad', name: 'Een Europese leverancierslijst', free: 'Lijsten met groothandelaren zijn gratis te bekijken.', paid: 'Sommige platforms vragen een abonnement voor toegang.', detail: 'Je test een product zonder het eerst in te kopen. Vraag altijd testrapporten voor speelgoed: in de EU is de CE-markering en EN 71-test verplicht.', source: { label: 'droppery.io', url: 'https://droppery.io/' } },
-      { job: 'Webshop', name: 'Bolt of Shopify', free: 'Bolt is gratis te bouwen en te publiceren.', paid: 'Shopify vraagt een maandbedrag; Bolt vraagt alleen een domein.', detail: 'Begin gratis, test of mensen bestellen en stap pas over als je omzet hebt.', source: { label: 'bolt.new', url: 'https://bolt.new/' } },
-      { job: 'Productfotos', name: 'Snapseed en Canva', free: 'Allebei gratis voor fotos en eenvoudige bewerkingen.', paid: 'Canva betaald voor meer functies.', detail: 'Fotografeer in daglicht op een rustige achtergrond. Bij kinderspeelgoed werkt een echte speelfoto beter dan een productfoto op wit.', source: { label: 'canva.com/pricing', url: 'https://www.canva.com/pricing' } },
-      { job: 'Productteksten', name: 'Claude of ChatGPT', free: 'Gratis plan is genoeg voor teksten.', paid: 'Betaald plan voor langere gesprekken.', detail: 'Let op: teksten voor kinderspeelgoed moeten kloppen met de veiligheidseisen. Laat claims over leeftijd en materiaal altijd kloppen met het testrapport.', source: { label: 'claude.ai', url: 'https://claude.ai/' } },
-      { job: 'Bestellingen en voorraad', name: 'Spreadsheet', free: 'Gratis.', paid: 'Niet nodig in het begin.', detail: 'Houd bij wat je inkoopt, wat je verkoopt en hoeveel er retour komt.', source: { label: 'docs.google.com', url: 'https://docs.google.com/' } },
+      { job: 'Verkopen zonder voorraad', name: 'Een Europese leverancierslijst', free: 'Lijsten met groothandelaren zijn gratis te bekijken.', paid: 'Sommige platforms vragen een abonnement.', detail: 'Je test een product zonder het eerst in te kopen. Vraag altijd testrapporten: CE-markering en EN 71 zijn verplicht.', source: { label: 'droppery.io', url: 'https://droppery.io/' } },
+      { job: 'Webshop', name: 'Bolt of Shopify', free: 'Bolt is gratis te bouwen en te publiceren.', paid: 'Shopify vraagt een maandbedrag; Bolt vraagt alleen een domein.', detail: 'Begin gratis en stap pas over als je omzet hebt.', source: { label: 'bolt.new', url: 'https://bolt.new/' } },
+      { job: 'Productfotos', name: 'Snapseed en Canva', free: 'Allebei gratis.', paid: 'Canva betaald voor meer functies.', detail: 'Fotografeer in daglicht op een rustige achtergrond.', source: { label: 'canva.com/pricing', url: 'https://www.canva.com/pricing' } },
+      { job: 'Productteksten', name: 'Claude of ChatGPT', free: 'Gratis plan is genoeg.', paid: 'Betaald plan voor langere gesprekken.', detail: 'Laat claims over leeftijd en materiaal kloppen met het testrapport.', source: { label: 'claude.ai', url: 'https://claude.ai/' } },
+      { job: 'Voorraad', name: 'Spreadsheet', free: 'Gratis.', paid: 'Niet nodig in het begin.', detail: 'Houd bij wat je inkoopt, verkoopt en retour krijgt.', source: { label: 'docs.google.com', url: 'https://docs.google.com/' } },
     ],
     en: [
-      { job: 'Selling without stock', name: 'A European supplier list', free: 'Supplier lists are free to browse.', paid: 'Some platforms charge a subscription for access.', detail: 'You test a product without buying it first. Always ask for test reports: CE marking and EN 71 testing are mandatory in the EU.', source: { label: 'droppery.io', url: 'https://droppery.io/' } },
-      { job: 'Webshop', name: 'Bolt or Shopify', free: 'Bolt is free to build and publish.', paid: 'Shopify charges monthly; Bolt only needs a domain.', detail: 'Start free, test if people order, and only switch once you have revenue.', source: { label: 'bolt.new', url: 'https://bolt.new/' } },
-      { job: 'Product photos', name: 'Snapseed and Canva', free: 'Both free for photos and simple edits.', paid: 'Canva paid for more features.', detail: 'Shoot in daylight on a calm background.', source: { label: 'canva.com/pricing', url: 'https://www.canva.com/pricing' } },
-      { job: 'Product copy', name: 'Claude or ChatGPT', free: 'Free plan is enough for copy.', paid: 'Paid plan for longer conversations.', detail: 'Copy for kids toys must match the safety requirements.', source: { label: 'claude.ai', url: 'https://claude.ai/' } },
-      { job: 'Orders and stock', name: 'A spreadsheet', free: 'Free.', paid: 'Not needed at the start.', detail: 'Track what you buy, sell and how much comes back.', source: { label: 'docs.google.com', url: 'https://docs.google.com/' } },
+      { job: 'Selling without stock', name: 'A European supplier list', free: 'Supplier lists are free to browse.', paid: 'Some platforms charge a subscription.', detail: 'Test a product without buying it first. Always ask for test reports.', source: { label: 'droppery.io', url: 'https://droppery.io/' } },
+      { job: 'Webshop', name: 'Bolt or Shopify', free: 'Bolt is free to build and publish.', paid: 'Shopify charges monthly; Bolt only needs a domain.', detail: 'Start free and only switch once you have revenue.', source: { label: 'bolt.new', url: 'https://bolt.new/' } },
+      { job: 'Product photos', name: 'Snapseed and Canva', free: 'Both free.', paid: 'Canva paid for more features.', detail: 'Shoot in daylight on a calm background.', source: { label: 'canva.com/pricing', url: 'https://www.canva.com/pricing' } },
+      { job: 'Product copy', name: 'Claude or ChatGPT', free: 'Free plan is enough.', paid: 'Paid plan for longer conversations.', detail: 'Align age and material claims with the test report.', source: { label: 'claude.ai', url: 'https://claude.ai/' } },
+      { job: 'Stock', name: 'A spreadsheet', free: 'Free.', paid: 'Not needed at the start.', detail: 'Track what you buy, sell and how much comes back.', source: { label: 'docs.google.com', url: 'https://docs.google.com/' } },
     ],
   },
   'betaalde-nieuwsbrief': {
     nl: [
-      { job: 'Nieuwsbrief versturen', name: 'beehiiv of Substack', free: 'Beide zijn gratis te starten; Substack rekent tien procent van je abonnementen.', paid: 'beehiiv betaald voor meer functies en eigen domein.', detail: 'Je bouwt een lijst en laat mensen betalen voor extra afleveringen. De mediaan prijs is al sinds 2024 tien dollar per maand.', source: { label: 'beehiiv.com/pricing', url: 'https://www.beehiiv.com/pricing' } },
-      { job: 'Betaald abonnement', name: 'Stripe of Mollie', free: 'Geen maandprijs, wel kosten per transactie.', paid: 'Per transactie, ongeveer een paar procent.', detail: 'Zet pas een betaald niveau aan als je een paar honderd lezers hebt.', source: { label: 'stripe.com/nl/pricing', url: 'https://stripe.com/nl/pricing' } },
-      { job: 'Onderwerpen vinden', name: 'TikTok Creative Center en Google Trends', free: 'Gratis.', paid: 'Niet nodig.', detail: 'Schrijf over wat mensen nu zoeken. Een B2B-nieuwsbrief brengt tot vijf tot tien keer meer op dan een hobbyonderwerp.', source: { label: 'trends.google.nl', url: 'https://trends.google.nl/' } },
-      { job: 'Eigen archief', name: 'Bolt', free: 'Gratis bouwen en publiceren.', paid: 'Eigen domein ongeveer tien euro per jaar.', detail: 'Een eenvoudige pagina met je archief en een inschrijfformulier is genoeg.', source: { label: 'bolt.new', url: 'https://bolt.new/' } },
+      { job: 'Nieuwsbrief versturen', name: 'beehiiv of Substack', free: 'Beide zijn gratis te starten; Substack rekent tien procent.', paid: 'beehiiv betaald voor meer functies en eigen domein.', detail: 'De mediaan prijs is al sinds 2024 tien dollar per maand.', source: { label: 'beehiiv.com/pricing', url: 'https://www.beehiiv.com/pricing' } },
+      { job: 'Betaald abonnement', name: 'Stripe of Mollie', free: 'Geen maandprijs, wel kosten per transactie.', paid: 'Per transactie, ongeveer een paar procent.', detail: 'Zet pas een betaald niveau aan bij een paar honderd lezers.', source: { label: 'stripe.com/nl/pricing', url: 'https://stripe.com/nl/pricing' } },
+      { job: 'Onderwerpen vinden', name: 'TikTok Creative Center en Google Trends', free: 'Gratis.', paid: 'Niet nodig.', detail: 'Een zakelijke nieuwsbrief brengt vijf tot tien keer meer op dan een hobbyonderwerp.', source: { label: 'trends.google.nl', url: 'https://trends.google.nl/' } },
+      { job: 'Eigen archief', name: 'Bolt', free: 'Gratis bouwen en publiceren.', paid: 'Eigen domein ongeveer tien euro per jaar.', detail: 'Een pagina met je archief en een inschrijfformulier is genoeg.', source: { label: 'bolt.new', url: 'https://bolt.new/' } },
     ],
     en: [
-      { job: 'Sending the newsletter', name: 'beehiiv or Substack', free: 'Both free to start; Substack takes ten percent of your subscriptions.', paid: 'beehiiv paid for more features and a custom domain.', detail: 'You build a list and let people pay for extra issues.', source: { label: 'beehiiv.com/pricing', url: 'https://www.beehiiv.com/pricing' } },
+      { job: 'Sending the newsletter', name: 'beehiiv or Substack', free: 'Both free to start; Substack takes ten percent.', paid: 'beehiiv paid for more features and a custom domain.', detail: 'The median price has been ten dollars a month since 2024.', source: { label: 'beehiiv.com/pricing', url: 'https://www.beehiiv.com/pricing' } },
       { job: 'Paid subscription', name: 'Stripe or Mollie', free: 'No monthly fee, but a cost per transaction.', paid: 'Per transaction, a few percent.', detail: 'Only turn on a paid tier once you have a few hundred readers.', source: { label: 'stripe.com/pricing', url: 'https://stripe.com/pricing' } },
-      { job: 'Finding topics', name: 'TikTok Creative Center and Google Trends', free: 'Free.', paid: 'Not needed.', detail: 'Write about what people search now.', source: { label: 'trends.google.com', url: 'https://trends.google.com/' } },
-      { job: 'Your own archive', name: 'Bolt', free: 'Free to build and publish.', paid: 'A custom domain about ten euro a year.', detail: 'A simple page with your archive and a signup form is enough.', source: { label: 'bolt.new', url: 'https://bolt.new/' } },
+      { job: 'Finding topics', name: 'TikTok Creative Center and Google Trends', free: 'Free.', paid: 'Not needed.', detail: 'A business newsletter earns five to ten times more than a hobby topic.', source: { label: 'trends.google.com', url: 'https://trends.google.com/' } },
+      { job: 'Your own archive', name: 'Bolt', free: 'Free to build and publish.', paid: 'A custom domain about ten euro a year.', detail: 'A page with your archive and a signup form is enough.', source: { label: 'bolt.new', url: 'https://bolt.new/' } },
     ],
   },
   'gta-6-shorts': {
     nl: [
-      { job: 'Filmen', name: 'Camera van je telefoon', free: 'Ja, de camera die je al hebt is genoeg.', paid: 'Niet nodig om te beginnen.', detail: 'Kies 9:16 en blijf daarbij, dan staat alles recht in je profiel.', source: { label: 'capcut.com', url: 'https://www.capcut.com/' } },
-      { job: 'Montage', name: 'CapCut', free: 'Monteren, knippen en ondertitels kunnen gratis. Sommige sjablonen en effecten zijn betaald.', paid: 'Pro geeft extra sjablonen en opslag.', detail: 'Knip elke stilte eruit, houd drie woorden per ondertitel in beeld en zet je sterkste seconde vooraan.', source: { label: 'capcut.com', url: 'https://www.capcut.com/' } },
-      { job: 'Gratis alternatief', name: 'Edits en YouTube Create', free: 'Allebei gratis zonder watermerk.', paid: 'Niet nodig.', detail: 'Edits is van Instagram en werkt prettig voor Reels. YouTube Create publiceert direct naar Shorts.', source: { label: 'youtube.com/create', url: 'https://www.youtube.com/create' } },
-      { job: 'Ondertitels', name: 'CapCut of Submagic', free: 'CapCut doet automatische ondertitels gratis.', paid: 'Submagic geeft bewegende ondertitels vanaf ongeveer vijftien euro per maand.', detail: 'Controleer elke regel. Houd tekst binnen het veilige gebied van 820 bij 1260 pixels.', source: { label: 'submagic.co', url: 'https://www.submagic.co/' } },
-      { job: 'Trending geluid', name: 'TikTok Creative Center', free: 'Gratis, geen account nodig.', paid: 'Niet nodig.', detail: 'Zoek elke maandag vijf geluiden die nu stijgen en plan ze voor de week.', source: { label: 'creativecenter.tiktok.com', url: 'https://ads.tiktok.com/business/creativecenter/' } },
-      { job: 'Onderzoek', name: 'vidIQ', free: 'Gratis plan met beperkte credits.', paid: 'Betaald plan voor meer credits en diepere cijfers.', detail: 'Zie welke zoekwoorden opkomen en welke kanalen nu groeien in jouw onderwerp.', source: { label: 'vidiq.com', url: 'https://vidiq.com/' } },
+      { job: 'Filmen', name: 'Camera van je telefoon', free: 'De camera die je al hebt is genoeg.', paid: 'Niet nodig om te beginnen.', detail: 'Kies 9:16 en blijf daarbij.', source: { label: 'capcut.com', url: 'https://www.capcut.com/' } },
+      { job: 'Montage', name: 'CapCut', free: 'Monteren, knippen en ondertitels kunnen gratis.', paid: 'Pro geeft extra sjablonen en opslag.', detail: 'Knip elke stilte eruit en zet je sterkste seconde vooraan.', source: { label: 'capcut.com', url: 'https://www.capcut.com/' } },
+      { job: 'Gratis alternatief', name: 'Edits en YouTube Create', free: 'Allebei gratis zonder watermerk.', paid: 'Niet nodig.', detail: 'Edits is van Instagram; YouTube Create publiceert direct naar Shorts.', source: { label: 'youtube.com/create', url: 'https://www.youtube.com/create' } },
+      { job: 'Ondertitels', name: 'CapCut of Submagic', free: 'CapCut doet automatische ondertitels gratis.', paid: 'Submagic vanaf ongeveer vijftien euro per maand.', detail: 'Houd tekst binnen het veilige gebied van 820 bij 1260 pixels.', source: { label: 'submagic.co', url: 'https://www.submagic.co/' } },
+      { job: 'Trending geluid', name: 'TikTok Creative Center', free: 'Gratis, geen account nodig.', paid: 'Niet nodig.', detail: 'Zoek elke maandag vijf stijgende geluiden en plan ze.', source: { label: 'creativecenter.tiktok.com', url: 'https://ads.tiktok.com/business/creativecenter/' } },
+      { job: 'Onderzoek', name: 'vidIQ', free: 'Gratis plan met beperkte credits.', paid: 'Betaald plan voor meer credits.', detail: 'Zie welke zoekwoorden opkomen in jouw onderwerp.', source: { label: 'vidiq.com', url: 'https://vidiq.com/' } },
       { job: 'Omslagbeeld', name: 'Canva', free: 'Gratis plan is genoeg voor eenvoudige omslagen.', paid: 'Betaald plan voor meer functies.', detail: 'Maak een vast sjabloon met je eigen naam en kleur.', source: { label: 'canva.com/pricing', url: 'https://www.canva.com/pricing/' } },
     ],
     en: [
       { job: 'Filming', name: 'Your phone camera', free: 'The camera you already have is enough.', paid: 'Not needed to start.', detail: 'Pick 9:16 and stick to it.', source: { label: 'capcut.com', url: 'https://www.capcut.com/' } },
-      { job: 'Editing', name: 'CapCut', free: 'Cutting and auto captions are free. Some templates and effects are paid.', paid: 'Pro adds templates and storage.', detail: 'Cut every silence and put your strongest second first.', source: { label: 'capcut.com', url: 'https://www.capcut.com/' } },
-      { job: 'Free alternative', name: 'Edits and YouTube Create', free: 'Both free, no watermark.', paid: 'Not needed.', detail: 'Edits comes from Instagram; YouTube Create publishes straight to Shorts.', source: { label: 'youtube.com/create', url: 'https://www.youtube.com/create' } },
-      { job: 'Captions', name: 'CapCut or Submagic', free: 'CapCut does free auto captions.', paid: 'Submagic gives animated captions from about fifteen euro a month.', detail: 'Always read every line and keep text inside the safe zone.', source: { label: 'submagic.co', url: 'https://www.submagic.co/' } },
-      { job: 'Trending sound', name: 'TikTok Creative Center', free: 'Free, no account needed.', paid: 'Not needed.', detail: 'Every Monday, find five rising sounds and plan them.', source: { label: 'creativecenter.tiktok.com', url: 'https://ads.tiktok.com/business/creativecenter/' } },
-      { job: 'Research', name: 'vidIQ', free: 'Free plan with limited credits.', paid: 'Paid plan for more credits.', detail: 'See which keywords are rising in your topic.', source: { label: 'vidiq.com', url: 'https://vidiq.com/' } },
-      { job: 'Thumbnail', name: 'Canva', free: 'Free plan is enough for simple thumbnails.', paid: 'Paid plan for more features.', detail: 'Build one template with your own name and colour.', source: { label: 'canva.com/pricing', url: 'https://www.canva.com/pricing/' } },
+      { job: 'Editing', name: 'CapCut', free: 'Cutting and auto captions are free.', paid: 'Pro adds templates and storage.', detail: 'Cut every silence and put your strongest second first.', source: { label: 'capcut.com', url: 'https://www.capcut.com/' } },
+      { job: 'Free alternative', name: 'Edits and YouTube Create', free: 'Both free, no watermark.', paid: 'Not needed.', detail: 'Edits comes from Instagram; YouTube Create publishes to Shorts.', source: { label: 'youtube.com/create', url: 'https://www.youtube.com/create' } },
+      { job: 'Captions', name: 'CapCut or Submagic', free: 'CapCut does free auto captions.', paid: 'Submagic from about fifteen euro a month.', detail: 'Keep text inside the safe zone.', source: { label: 'submagic.co', url: 'https://www.submagic.co/' } },
+      { job: 'Trending sound', name: 'TikTok Creative Center', free: 'Free, no account needed.', paid: 'Not needed.', detail: 'Every Monday, find five rising sounds.', source: { label: 'creativecenter.tiktok.com', url: 'https://ads.tiktok.com/business/creativecenter/' } },
+      { job: 'Research', name: 'vidIQ', free: 'Free plan with limited credits.', paid: 'Paid plan for more credits.', detail: 'See which keywords are rising.', source: { label: 'vidiq.com', url: 'https://vidiq.com/' } },
+      { job: 'Thumbnail', name: 'Canva', free: 'Free plan is enough.', paid: 'Paid plan for more features.', detail: 'Build one template with your own name and colour.', source: { label: 'canva.com/pricing', url: 'https://www.canva.com/pricing/' } },
     ],
   },
   'ai-video-verkopen': {
     nl: [
       { job: 'Script en haak', name: 'Claude of ChatGPT', free: 'Gratis plan is genoeg voor scripts en haken.', paid: 'Betaald plan voor langere gesprekken.', detail: 'Vraag om vijf haken van maximaal acht woorden.', source: { label: 'claude.ai', url: 'https://claude.ai/' } },
-      { job: 'Avatar of presentator', name: 'HeyGen', free: 'Gratis proef met watermerk en beperkte lengte.', paid: 'Betaald vanaf ongeveer dertig euro per maand.', detail: 'Handig bij veel videos met dezelfde presentator. Voor lokale klanten werkt zelf filmen vaak beter.', source: { label: 'heygen.com/pricing', url: 'https://www.heygen.com/pricing' } },
-      { job: 'Stem', name: 'ElevenLabs', free: 'Gratis tegoed, zonder commerciele licentie.', paid: 'Betaald vanaf ongeveer zes euro per maand.', detail: 'Let op de licentie: voor werk dat je doorverkoopt heb je een betaald plan nodig.', source: { label: 'elevenlabs.io/pricing', url: 'https://elevenlabs.io/pricing' } },
+      { job: 'Avatar', name: 'HeyGen', free: 'Gratis proef met watermerk.', paid: 'Betaald vanaf ongeveer dertig euro per maand.', detail: 'Voor lokale klanten werkt zelf filmen vaak beter.', source: { label: 'heygen.com/pricing', url: 'https://www.heygen.com/pricing' } },
+      { job: 'Stem', name: 'ElevenLabs', free: 'Gratis tegoed, zonder commerciele licentie.', paid: 'Betaald vanaf ongeveer zes euro per maand.', detail: 'Voor werk dat je doorverkoopt heb je een betaald plan nodig.', source: { label: 'elevenlabs.io/pricing', url: 'https://elevenlabs.io/pricing' } },
       { job: 'Beeld genereren', name: 'Runway of Kling', free: 'Beperkte gratis credits.', paid: 'Betaald vanaf ongeveer twaalf euro per maand.', detail: 'Gebruik het voor sfeerbeelden, niet voor het hele filmpje.', source: { label: 'runwayml.com', url: 'https://runwayml.com/' } },
       { job: 'Montage', name: 'CapCut', free: 'Gratis voor knippen en ondertitels.', paid: 'Betaald plan voor sjablonen en opslag.', detail: 'Zet alle varianten in hetzelfde project.', source: { label: 'capcut.com', url: 'https://www.capcut.com/' } },
     ],
     en: [
-      { job: 'Script and hook', name: 'Claude or ChatGPT', free: 'Free plan is enough for scripts.', paid: 'Paid plan for longer conversations.', detail: 'Ask for five hooks of at most eight words.', source: { label: 'claude.ai', url: 'https://claude.ai/' } },
-      { job: 'Avatar or presenter', name: 'HeyGen', free: 'Free trial with watermark.', paid: 'Paid from about thirty euro a month.', detail: 'Useful for many videos with the same presenter.', source: { label: 'heygen.com/pricing', url: 'https://www.heygen.com/pricing' } },
+      { job: 'Script and hook', name: 'Claude or ChatGPT', free: 'Free plan is enough.', paid: 'Paid plan for longer conversations.', detail: 'Ask for five hooks of at most eight words.', source: { label: 'claude.ai', url: 'https://claude.ai/' } },
+      { job: 'Avatar', name: 'HeyGen', free: 'Free trial with watermark.', paid: 'Paid from about thirty euro a month.', detail: 'For local clients filming yourself often works better.', source: { label: 'heygen.com/pricing', url: 'https://www.heygen.com/pricing' } },
       { job: 'Voice', name: 'ElevenLabs', free: 'Free credits, no commercial licence.', paid: 'Paid from about six euro a month.', detail: 'For work you resell you need a paid plan.', source: { label: 'elevenlabs.io/pricing', url: 'https://elevenlabs.io/pricing' } },
       { job: 'Generating footage', name: 'Runway or Kling', free: 'Limited free credits.', paid: 'Paid from about twelve euro a month.', detail: 'Use it for mood shots, not the whole clip.', source: { label: 'runwayml.com', url: 'https://runwayml.com/' } },
       { job: 'Editing', name: 'CapCut', free: 'Free for cutting and captions.', paid: 'Paid plan for templates and storage.', detail: 'Keep all variants in one project.', source: { label: 'capcut.com', url: 'https://www.capcut.com/' } },
@@ -128,7 +152,7 @@ const toolSets: Record<string, any> = {
   },
   'tiktok-shop-europa': {
     nl: [
-      { job: 'Verkopen', name: 'TikTok Shop Seller Center', free: 'Gratis account, je betaalt commissie per verkoop.', paid: 'Geen maandprijs, wel commissie en advertentiekosten.', detail: 'Koppel je producten en houd per product bij welke video verkoopt.', source: { label: 'seller-nl.tiktok.com', url: 'https://seller-nl.tiktok.com/' } },
+      { job: 'Verkopen', name: 'TikTok Shop Seller Center', free: 'Gratis account, je betaalt commissie per verkoop.', paid: 'Geen maandprijs, wel commissie en advertentiekosten.', detail: 'Houd per product bij welke video verkoopt.', source: { label: 'seller-nl.tiktok.com', url: 'https://seller-nl.tiktok.com/' } },
       { job: 'Video maken', name: 'CapCut', free: 'Gratis voor knippen en ondertitels.', paid: 'Betaald plan voor sjablonen.', detail: 'Begin elke video met de prijs of de deal in beeld.', source: { label: 'capcut.com', url: 'https://www.capcut.com/' } },
       { job: 'Trends en geluid', name: 'TikTok Creative Center', free: 'Gratis.', paid: 'Niet nodig.', detail: 'Kijk wekelijks welke producten en geluiden stijgen.', source: { label: 'creativecenter.tiktok.com', url: 'https://ads.tiktok.com/business/creativecenter/' } },
       { job: 'Productfotos', name: 'Photoroom of Snapseed', free: 'Snapseed is gratis.', paid: 'Photoroom betaald voor onbeperkt achtergronden verwijderen.', detail: 'Een product op een rustige achtergrond in daglicht verkoopt het beste.', source: { label: 'photoroom.com/pricing', url: 'https://www.photoroom.com/pricing' } },
@@ -148,7 +172,7 @@ const toolSets: Record<string, any> = {
       { job: 'Eigen site', name: 'Bolt', free: 'Gratis bouwen en publiceren.', paid: 'Een domein kost ongeveer tien euro per jaar.', detail: 'Een eigen site is pas nodig als je vaste klanten krijgt.', source: { label: 'bolt.new', url: 'https://bolt.new/' } },
       { job: 'Fotos maken', name: 'Snapseed', free: 'Volledig gratis.', paid: 'Niet nodig.', detail: 'Fotografeer in daglicht, dezelfde hoek en achtergrond.', source: { label: 'snapseed.online', url: 'https://snapseed.online/' } },
       { job: 'Op meerdere platforms', name: 'Een crosslisting-tool', free: 'Meestal alleen een proefperiode.', paid: 'Ongeveer negen tot vijftien euro per maand.', detail: 'Zet dezelfde advertentie op Vinted en Depop in een keer.', source: { label: 'vendoo.co', url: 'https://vendoo.co/' } },
-      { job: 'Voorraad en marge', name: 'Spreadsheet', free: 'Gratis.', paid: 'Betaalde apps zijn nu niet nodig.', detail: 'Noteer per item inkoop, verkoop, verzending en platformkosten.', source: { label: 'docs.google.com', url: 'https://docs.google.com/' } },
+      { job: 'Voorraad en marge', name: 'Spreadsheet', free: 'Gratis.', paid: 'Betaalde apps zijn nu niet nodig.', detail: 'Noteer per item inkoop, verkoop, verzending en kosten.', source: { label: 'docs.google.com', url: 'https://docs.google.com/' } },
     ],
     en: [
       { job: 'Selling', name: 'Vinted, Depop, eBay', free: 'On Vinted the buyer pays the fees.', paid: 'Depop takes a small percentage per sale.', detail: 'Start where you sell quickly, then add a second platform.', source: { label: 'vinted.nl', url: 'https://www.vinted.nl/' } },
@@ -161,14 +185,14 @@ const toolSets: Record<string, any> = {
   'hervulbare-schoonmaak': {
     nl: [
       { job: 'Webshop', name: 'Bolt of Shopify', free: 'Bolt is gratis te bouwen en te publiceren.', paid: 'Shopify rekent maandelijks.', detail: 'Begin gratis om te testen of mensen bestellen.', source: { label: 'shopify.com/pricing', url: 'https://www.shopify.com/pricing' } },
-      { job: 'Administratie en accounts', name: 'Supabase', free: 'Gratis voor een klein project.', paid: 'Betaald plan zodra je groter wordt.', detail: 'Hiermee laat je klanten inloggen en hun bestellingen terugzien.', source: { label: 'supabase.com/pricing', url: 'https://supabase.com/pricing' } },
+      { job: 'Accounts', name: 'Supabase', free: 'Gratis voor een klein project.', paid: 'Betaald plan zodra je groter wordt.', detail: 'Hiermee laat je klanten inloggen en bestellingen terugzien.', source: { label: 'supabase.com/pricing', url: 'https://supabase.com/pricing' } },
       { job: 'Etiketten en fotos', name: 'Canva', free: 'Gratis plan is genoeg voor etiketten.', paid: 'Betaald plan voor meer functies.', detail: 'Maak een etiket met naam, inhoud en dosering.', source: { label: 'canva.com/pricing', url: 'https://www.canva.com/pricing' } },
-      { job: 'Navulabonnement', name: 'Betaalfunctie van je webshop', free: 'Niet gratis, je betaalt per transactie.', paid: 'Per transactie, geen maandprijs.', detail: 'De omzet zit in herhaalaankopen, niet in de eerste verkoop.', source: { label: 'mollie.com/nl/pricing', url: 'https://www.mollie.com/nl/pricing' } },
+      { job: 'Navulabonnement', name: 'Betaalfunctie van je webshop', free: 'Niet gratis, je betaalt per transactie.', paid: 'Per transactie, geen maandprijs.', detail: 'De omzet zit in herhaalaankopen.', source: { label: 'mollie.com/nl/pricing', url: 'https://www.mollie.com/nl/pricing' } },
       { job: 'Voorraad', name: 'Spreadsheet', free: 'Gratis.', paid: 'Niet nodig in het begin.', detail: 'Houd bij wat je inkoopt en verkoopt.', source: { label: 'docs.google.com', url: 'https://docs.google.com/' } },
     ],
     en: [
       { job: 'Webshop', name: 'Bolt or Shopify', free: 'Bolt is free to build and publish.', paid: 'Shopify charges monthly.', detail: 'Start free to test whether people order.', source: { label: 'shopify.com/pricing', url: 'https://www.shopify.com/pricing' } },
-      { job: 'Accounts and data', name: 'Supabase', free: 'Free for a small project.', paid: 'Paid plan once you grow.', detail: 'This lets customers log in and see their orders.', source: { label: 'supabase.com/pricing', url: 'https://supabase.com/pricing' } },
+      { job: 'Accounts', name: 'Supabase', free: 'Free for a small project.', paid: 'Paid plan once you grow.', detail: 'This lets customers log in and see their orders.', source: { label: 'supabase.com/pricing', url: 'https://supabase.com/pricing' } },
       { job: 'Labels and photos', name: 'Canva', free: 'The free plan is enough for labels.', paid: 'Paid plan for more features.', detail: 'Make a label with name, contents and dosage.', source: { label: 'canva.com/pricing', url: 'https://www.canva.com/pricing' } },
       { job: 'Refill subscription', name: 'Your webshop payment', free: 'Not free, you pay per transaction.', paid: 'Per transaction, no monthly fee.', detail: 'Revenue comes from repeat purchases.', source: { label: 'mollie.com/en/pricing', url: 'https://www.mollie.com/en/pricing' } },
       { job: 'Stock', name: 'A spreadsheet', free: 'Free.', paid: 'Not needed at the start.', detail: 'Track what you buy and sell.', source: { label: 'docs.google.com', url: 'https://docs.google.com/' } },
@@ -179,14 +203,14 @@ const toolSets: Record<string, any> = {
       { job: 'Verkopen', name: 'Marktplaats, Back Market, eBay', free: 'Adverteren kan gratis.', paid: 'Sommige platforms rekenen een percentage per verkoop.', detail: 'Begin waar kopers al zoeken naar jouw categorie.', source: { label: 'marktplaats.nl', url: 'https://www.marktplaats.nl/' } },
       { job: 'Testen', name: 'Testsoftware van de fabrikant', free: 'Gratis.', paid: 'Niet nodig.', detail: 'Test accu, scherm, camera en verbinding meteen bij binnenkomst.', source: { label: 'support.apple.com', url: 'https://support.apple.com/' } },
       { job: 'Fotos van de staat', name: 'Snapseed', free: 'Gratis.', paid: 'Niet nodig.', detail: 'Fotografeer krassen en deuken eerlijk.', source: { label: 'snapseed.online', url: 'https://snapseed.online/' } },
-      { job: 'Garantie en administratie', name: 'Spreadsheet', free: 'Gratis.', paid: 'Niet nodig.', detail: 'Noteer per toestel de inkoopdatum, het serienummer en de garantieperiode.', source: { label: 'docs.google.com', url: 'https://docs.google.com/' } },
+      { job: 'Garantie', name: 'Spreadsheet', free: 'Gratis.', paid: 'Niet nodig.', detail: 'Noteer per toestel de inkoopdatum, het serienummer en de garantie.', source: { label: 'docs.google.com', url: 'https://docs.google.com/' } },
       { job: 'Verzending', name: 'Een vervoerder met verzekering', free: 'Niet gratis, je betaalt per pakket.', paid: 'Verzekering kost iets extra.', detail: 'Verstuur met track en trace en leg de waarde vast.', source: { label: 'postnl.nl', url: 'https://www.postnl.nl/' } },
     ],
     en: [
       { job: 'Selling', name: 'Marktplaats, Back Market, eBay', free: 'Listing can be free.', paid: 'Some platforms charge a percentage per sale.', detail: 'Start where buyers search your category.', source: { label: 'marktplaats.nl', url: 'https://www.marktplaats.nl/' } },
       { job: 'Testing', name: 'The manufacturer test software', free: 'Free.', paid: 'Not needed.', detail: 'Test battery, screen, camera and connectivity on arrival.', source: { label: 'support.apple.com', url: 'https://support.apple.com/' } },
       { job: 'Photos of the condition', name: 'Snapseed', free: 'Free.', paid: 'Not needed.', detail: 'Photograph scratches and dents honestly.', source: { label: 'snapseed.online', url: 'https://snapseed.online/' } },
-      { job: 'Warranty and records', name: 'A spreadsheet', free: 'Free.', paid: 'Not needed.', detail: 'Note purchase date, serial number and warranty period.', source: { label: 'docs.google.com', url: 'https://docs.google.com/' } },
+      { job: 'Warranty', name: 'A spreadsheet', free: 'Free.', paid: 'Not needed.', detail: 'Note purchase date, serial number and warranty period.', source: { label: 'docs.google.com', url: 'https://docs.google.com/' } },
       { job: 'Shipping', name: 'A carrier with insurance', free: 'Not free, you pay per parcel.', paid: 'Insurance costs a little more.', detail: 'Ship with tracking and record the value.', source: { label: 'postnl.nl', url: 'https://www.postnl.nl/' } },
     ],
   },
@@ -196,7 +220,7 @@ const toolSets: Record<string, any> = {
       { job: 'Boeken en betalen', name: 'Calendly en Mollie of Stripe', free: 'Calendly heeft een gratis plan.', paid: 'Per transactie.', detail: 'Laat klanten zelf kiezen en meteen betalen.', source: { label: 'calendly.com/pricing', url: 'https://calendly.com/pricing' } },
       { job: 'Video maken', name: 'Camera en CapCut', free: 'Beide gratis.', paid: 'Betaald plan alleen voor sjablonen.', detail: 'Jezelf in beeld werkt hier beter dan een AI-presentator.', source: { label: 'capcut.com', url: 'https://www.capcut.com/' } },
       { job: 'Geluid', name: 'Adobe Podcast', free: 'Gratis om spraak schoner te maken.', paid: 'Niet nodig.', detail: 'Haal ruis en galm eruit.', source: { label: 'podcast.adobe.com', url: 'https://podcast.adobe.com/' } },
-      { job: 'Eigen pagina', name: 'Bolt', free: 'Gratis bouwen en publiceren.', paid: 'Domein ongeveer tien euro per jaar.', detail: 'Een pagina met je aanbod, prijs en een boekingsknop is genoeg.', source: { label: 'bolt.new', url: 'https://bolt.new/' } },
+      { job: 'Eigen pagina', name: 'Bolt', free: 'Gratis bouwen en publiceren.', paid: 'Domein ongeveer tien euro per jaar.', detail: 'Een pagina met je aanbod, prijs en boekingsknop is genoeg.', source: { label: 'bolt.new', url: 'https://bolt.new/' } },
     ],
     en: [
       { job: 'Running sessions', name: 'Zoom or Google Meet', free: 'Free for calls up to a certain length.', paid: 'Paid for longer sessions and recording.', detail: 'Test your audio before the first session.', source: { label: 'zoom.us/pricing', url: 'https://zoom.us/pricing' } },
@@ -222,12 +246,12 @@ const trendData: Record<string, any> = {
     moneyNote: { nl: 'Je verkoopt een besparing in uren in plaats van een product. Reken op nul tot achthonderd euro in de eerste drie maanden, daarna 1.500 tot 4.000 euro per maand zodra je vier tot acht vaste klanten hebt.', en: 'You sell saved hours rather than a product. Expect zero to eight hundred euro in the first three months, then EUR 1,500 to 4,000 a month once you have four to eight regular clients.' },
     work: {
       nl: [
-        { route: 'Gratis, zelf doen', hours: '20 tot 30 uur per week', note: 'Je leert n8n of Make zelf en bouwt je eerste workflows zonder hulp.' },
-        { route: 'Betaald, met tools', hours: '8 tot 15 uur per week', note: 'Met een betaald account en AI-templates bouw je sneller. Je betaalt dertig tot tachtig euro per maand.' },
+        { route: 'Gratis, zelf doen', hours: '20 tot 30 uur', note: 'Je leert n8n of Make zelf en bouwt je eerste workflows zonder hulp.' },
+        { route: 'Betaald, met tools', hours: '8 tot 15 uur', note: 'Met een betaald account en AI-templates bouw je sneller. Je betaalt dertig tot tachtig euro per maand.' },
       ],
       en: [
-        { route: 'Free, doing it yourself', hours: '20 to 30 hours a week', note: 'You teach yourself n8n or Make and build your first workflows.' },
-        { route: 'Paid, with tools', hours: '8 to 15 hours a week', note: 'A paid account and AI templates let you build faster. You pay thirty to eighty euro a month.' },
+        { route: 'Free, doing it yourself', hours: '20 to 30 hours', note: 'You teach yourself n8n or Make and build your first workflows.' },
+        { route: 'Paid, with tools', hours: '8 to 15 hours', note: 'A paid account and AI templates let you build faster. You pay thirty to eighty euro a month.' },
       ],
     },
     money: {
@@ -250,12 +274,12 @@ const trendData: Record<string, any> = {
     moneyNote: { nl: 'Speelgoed heeft een hoge marge, maar je moet testen en etiketteren volgens de regels. Reken op tien tot twintig euro winst per bestelling.', en: 'Toys carry a high margin, but you must test and label according to the rules. Expect ten to twenty euro profit per order.' },
     work: {
       nl: [
-        { route: 'Gratis, zelf doen', hours: '15 tot 25 uur per week', note: 'Je fotografeert zelf, schrijft zelf teksten en verstuurt zelf.' },
-        { route: 'Betaald, met tools', hours: '6 tot 12 uur per week', note: 'Met AI-teksten, professionele fotos en een leverancier die direct verzendt houd je alleen controle en service over.' },
+        { route: 'Gratis, zelf doen', hours: '15 tot 25 uur', note: 'Je fotografeert zelf, schrijft zelf teksten en verstuurt zelf.' },
+        { route: 'Betaald, met tools', hours: '6 tot 12 uur', note: 'Met AI-teksten, professionele fotos en een leverancier die direct verzendt houd je alleen controle en service over.' },
       ],
       en: [
-        { route: 'Free, doing it yourself', hours: '15 to 25 hours a week', note: 'You shoot photos, write copy and ship yourself.' },
-        { route: 'Paid, with tools', hours: '6 to 12 hours a week', note: 'With AI copy, professional photos and a supplier that ships directly you keep only control and service.' },
+        { route: 'Free, doing it yourself', hours: '15 to 25 hours', note: 'You shoot photos, write copy and ship yourself.' },
+        { route: 'Paid, with tools', hours: '6 to 12 hours', note: 'With AI copy, professional photos and a supplier that ships directly you keep only control and service.' },
       ],
     },
     money: {
@@ -278,12 +302,12 @@ const trendData: Record<string, any> = {
     moneyNote: { nl: 'Bij 5.000 lezers in een creators-niche levert dat ongeveer 300 euro per maand aan abonnementen op, plus sponsoring. Bij 15.000 lezers in een zakelijke niche loopt dat op tot 7.200 euro per maand.', en: 'At 5,000 readers in a creator niche that brings about EUR 300 a month in subscriptions, plus sponsorship. At 15,000 readers in a business niche that rises to EUR 7,200 a month.' },
     work: {
       nl: [
-        { route: 'Gratis, zelf doen', hours: '6 tot 12 uur per week', note: 'Je schrijft zelf en verstuurt via een gratis platform. Weinig kosten, maar je groeit langzaam.' },
-        { route: 'Betaald, met tools', hours: '3 tot 6 uur per week', note: 'Met AI-hulp bij research en een betaald platform houd je meer tijd over voor inhoud.' },
+        { route: 'Gratis, zelf doen', hours: '6 tot 12 uur', note: 'Je schrijft zelf en verstuurt via een gratis platform. Weinig kosten, maar je groeit langzaam.' },
+        { route: 'Betaald, met tools', hours: '3 tot 6 uur', note: 'Met AI-hulp bij research en een betaald platform houd je meer tijd over voor inhoud.' },
       ],
       en: [
-        { route: 'Free, doing it yourself', hours: '6 to 12 hours a week', note: 'You write and send through a free platform. Little cost, but slow growth.' },
-        { route: 'Paid, with tools', hours: '3 to 6 hours a week', note: 'AI help on research and a paid platform leave you more time for content.' },
+        { route: 'Free, doing it yourself', hours: '6 to 12 hours', note: 'You write and send through a free platform. Little cost, but slow growth.' },
+        { route: 'Paid, with tools', hours: '3 to 6 hours', note: 'AI help on research and a paid platform leave you more time for content.' },
       ],
     },
     money: {
@@ -306,12 +330,12 @@ const trendData: Record<string, any> = {
     moneyNote: { nl: 'Shorts betalen in Europa ongeveer 0,04 tot 0,06 euro per 1.000 views. Het geld komt uit sponsoring, eigen producten en langere videos.', en: 'Shorts pay about EUR 0.04 to 0.06 per 1,000 views in Europe. The money comes from sponsorship, your own products and longer videos.' },
     work: {
       nl: [
-        { route: 'Gratis, zelf doen', hours: '15 tot 25 uur per week', note: 'Elke dag twee tot drie videos maken kost je een uur of drie per dag, zeven dagen per week.' },
-        { route: 'Betaald, met tools', hours: '5 tot 10 uur per week', note: 'Met betaalde sjablonen, een clipper en AI-ondertitels gaat het sneller. Je betaalt twintig tot veertig euro per maand.' },
+        { route: 'Gratis, zelf doen', hours: '15 tot 25 uur', note: 'Elke dag twee tot drie videos maken kost je een uur of drie per dag, zeven dagen per week.' },
+        { route: 'Betaald, met tools', hours: '5 tot 10 uur', note: 'Met betaalde sjablonen, een clipper en AI-ondertitels gaat het sneller. Je betaalt twintig tot veertig euro per maand.' },
       ],
       en: [
-        { route: 'Free, doing it yourself', hours: '15 to 25 hours a week', note: 'Two to three videos a day costs about three hours daily, seven days a week.' },
-        { route: 'Paid, with tools', hours: '5 to 10 hours a week', note: 'Paid templates, a clipper and AI captions speed it up. You pay twenty to forty euro a month.' },
+        { route: 'Free, doing it yourself', hours: '15 to 25 hours', note: 'Two to three videos a day costs about three hours daily, seven days a week.' },
+        { route: 'Paid, with tools', hours: '5 to 10 hours', note: 'Paid templates, a clipper and AI captions speed it up. You pay twenty to forty euro a month.' },
       ],
     },
     money: {
@@ -334,12 +358,12 @@ const trendData: Record<string, any> = {
     moneyNote: { nl: 'Bedrijven betalen per video, niet per maand. Een studio vraagt 200 tot 400 euro per video en 250 tot 1.190 euro per maand voor een contentpakket.', en: 'Businesses pay per video, not per month. A studio charges EUR 200 to 400 per video and EUR 250 to 1,190 per month.' },
     work: {
       nl: [
-        { route: 'Gratis, zelf filmen', hours: '12 tot 20 uur per week', note: 'Je filmt zelf en monteert zelf. Meer werk, maar vaak geloofwaardiger bij lokale klanten.' },
-        { route: 'Betaald, met AI-tools', hours: '4 tot 10 uur per week', note: 'Met avatar, AI-stem en automatische ondertitels maak je in een uur wat anders een dag kost. Je betaalt zestig tot honderd euro per maand.' },
+        { route: 'Gratis, zelf filmen', hours: '12 tot 20 uur', note: 'Je filmt zelf en monteert zelf. Meer werk, maar vaak geloofwaardiger bij lokale klanten.' },
+        { route: 'Betaald, met AI-tools', hours: '4 tot 10 uur', note: 'Met avatar, AI-stem en automatische ondertitels maak je in een uur wat anders een dag kost. Je betaalt zestig tot honderd euro per maand.' },
       ],
       en: [
-        { route: 'Free, filming yourself', hours: '12 to 20 hours a week', note: 'You film and edit yourself. More work, but often more credible with local clients.' },
-        { route: 'Paid, with AI tools', hours: '4 to 10 hours a week', note: 'An avatar, AI voice and auto captions turn a day of work into an hour. You pay sixty to a hundred euro a month.' },
+        { route: 'Free, filming yourself', hours: '12 to 20 hours', note: 'You film and edit yourself. More work, but often more credible with local clients.' },
+        { route: 'Paid, with AI tools', hours: '4 to 10 hours', note: 'An avatar, AI voice and auto captions turn a day of work into an hour. You pay sixty to a hundred euro a month.' },
       ],
     },
     money: {
@@ -362,12 +386,12 @@ const trendData: Record<string, any> = {
     moneyNote: { nl: 'Affiliate-commissies lopen van 1 tot 80 procent, met een mediaan van 9 procent. Op een product van 30 euro is dat ongeveer 2,70 euro.', en: 'Affiliate commissions run from 1 to 80 percent, with a median of 9 percent. On a EUR 30 product that is about EUR 2.70.' },
     work: {
       nl: [
-        { route: 'Gratis, zelf doen', hours: '10 tot 18 uur per week', note: 'Elke dag een video maken en zelf samples regelen is elke dag een uur of twee werk.' },
-        { route: 'Betaald, met tools', hours: '4 tot 8 uur per week', note: 'Met sjablonen, een clipper en betaalde advertenties bereik je sneller meer kopers. Je betaalt twintig tot vijftig euro per maand.' },
+        { route: 'Gratis, zelf doen', hours: '10 tot 18 uur', note: 'Elke dag een video maken en zelf samples regelen is elke dag een uur of twee werk.' },
+        { route: 'Betaald, met tools', hours: '4 tot 8 uur', note: 'Met sjablonen, een clipper en betaalde advertenties bereik je sneller meer kopers. Je betaalt twintig tot vijftig euro per maand.' },
       ],
       en: [
-        { route: 'Free, doing it yourself', hours: '10 to 18 hours a week', note: 'Making a video daily and arranging samples yourself is an hour or two every day.' },
-        { route: 'Paid, with tools', hours: '4 to 8 hours a week', note: 'Templates, a clipper and paid ads reach more buyers faster. You pay twenty to fifty euro a month.' },
+        { route: 'Free, doing it yourself', hours: '10 to 18 hours', note: 'Making a video daily and arranging samples yourself is an hour or two every day.' },
+        { route: 'Paid, with tools', hours: '4 to 8 hours', note: 'Templates, a clipper and paid ads reach more buyers faster. You pay twenty to fifty euro a month.' },
       ],
     },
     money: {
@@ -390,12 +414,12 @@ const trendData: Record<string, any> = {
     moneyNote: { nl: 'Een verkoper met 400 items en 25 procent maandelijkse doorverkoop haalt ongeveer 2.380 euro netto per maand, maar dat is pas na maanden opbouwen.', en: 'A seller with 400 items and 25 percent monthly sell-through takes about EUR 2,380 net per month, but only after months of building.' },
     work: {
       nl: [
-        { route: 'Gratis, zelf doen', hours: '20 tot 30 uur per week', note: 'Inkopen, fotograferen, beschrijven en verzenden doe je allemaal zelf.' },
-        { route: 'Betaald, met tools', hours: '10 tot 18 uur per week', note: 'Met een advertentieprogramma zet je in een keer op Vinted en Depop. Je betaalt tien tot dertig euro per maand.' },
+        { route: 'Gratis, zelf doen', hours: '20 tot 30 uur', note: 'Inkopen, fotograferen, beschrijven en verzenden doe je allemaal zelf.' },
+        { route: 'Betaald, met tools', hours: '10 tot 18 uur', note: 'Met een advertentieprogramma zet je in een keer op Vinted en Depop. Je betaalt tien tot dertig euro per maand.' },
       ],
       en: [
-        { route: 'Free, doing it yourself', hours: '20 to 30 hours a week', note: 'Sourcing, photographing, describing and shipping are all yours.' },
-        { route: 'Paid, with tools', hours: '10 to 18 hours a week', note: 'A listing app puts items on Vinted and Depop at once. You pay ten to thirty euro a month.' },
+        { route: 'Free, doing it yourself', hours: '20 to 30 hours', note: 'Sourcing, photographing, describing and shipping are all yours.' },
+        { route: 'Paid, with tools', hours: '10 to 18 hours', note: 'A listing app puts items on Vinted and Depop at once. You pay ten to thirty euro a month.' },
       ],
     },
     money: {
@@ -418,12 +442,12 @@ const trendData: Record<string, any> = {
     moneyNote: { nl: 'Dit is een markt met vaste herhaalaankopen, dus de omzet per klant is lager maar terugkerend. Reken op 20 tot 30 euro per klant per maand.', en: 'This is a market with repeat purchases, so revenue per customer is lower but recurring. Expect EUR 20 to 30 per customer per month.' },
     work: {
       nl: [
-        { route: 'Gratis, zelf doen', hours: '25 tot 35 uur per week', note: 'Inkopen, etiketten maken, verzenden en klanten helpen doe je allemaal zelf.' },
-        { route: 'Betaald, met tools', hours: '12 tot 20 uur per week', note: 'Een leverancier die direct verzendt scheelt veel uren. Je betaalt dertig tot tachtig euro per maand.' },
+        { route: 'Gratis, zelf doen', hours: '25 tot 35 uur', note: 'Inkopen, etiketten maken, verzenden en klanten helpen doe je allemaal zelf.' },
+        { route: 'Betaald, met tools', hours: '12 tot 20 uur', note: 'Een leverancier die direct verzendt scheelt veel uren. Je betaalt dertig tot tachtig euro per maand.' },
       ],
       en: [
-        { route: 'Free, doing it yourself', hours: '25 to 35 hours a week', note: 'Buying, making labels, shipping and helping customers are all yours.' },
-        { route: 'Paid, with tools', hours: '12 to 20 hours a week', note: 'A supplier that ships directly saves many hours. You pay thirty to eighty euro a month.' },
+        { route: 'Free, doing it yourself', hours: '25 to 35 hours', note: 'Buying, making labels, shipping and helping customers are all yours.' },
+        { route: 'Paid, with tools', hours: '12 to 20 hours', note: 'A supplier that ships directly saves many hours. You pay thirty to eighty euro a month.' },
       ],
     },
     money: {
@@ -446,12 +470,12 @@ const trendData: Record<string, any> = {
     moneyNote: { nl: 'De verkoop van refurbished smartphones steeg 38 procent in 2025 en nog eens 39,4 procent in het eerste kwartaal van 2026. Reken op tien tot dertig euro winst per toestel.', en: 'Refurbished smartphone sales rose 38 percent in 2025 and another 39.4 percent in the first quarter of 2026. Expect ten to thirty euro profit per device.' },
     work: {
       nl: [
-        { route: 'Gratis, zelf doen', hours: '15 tot 25 uur per week', note: 'Testen, fotograferen, beschrijven en verzenden doe je zelf.' },
-        { route: 'Betaald, met tools', hours: '8 tot 15 uur per week', note: 'Testsoftware en een groothandel die direct levert schelen tijd.' },
+        { route: 'Gratis, zelf doen', hours: '15 tot 25 uur', note: 'Testen, fotograferen, beschrijven en verzenden doe je zelf.' },
+        { route: 'Betaald, met tools', hours: '8 tot 15 uur', note: 'Testsoftware en een groothandel die direct levert schelen tijd.' },
       ],
       en: [
-        { route: 'Free, doing it yourself', hours: '15 to 25 hours a week', note: 'Testing, photographing, describing and shipping are yours.' },
-        { route: 'Paid, with tools', hours: '8 to 15 hours a week', note: 'Test software and a wholesaler that delivers directly save time.' },
+        { route: 'Free, doing it yourself', hours: '15 to 25 hours', note: 'Testing, photographing, describing and shipping are yours.' },
+        { route: 'Paid, with tools', hours: '8 to 15 hours', note: 'Test software and a wholesaler that delivers directly save time.' },
       ],
     },
     money: {
@@ -474,12 +498,12 @@ const trendData: Record<string, any> = {
     moneyNote: { nl: 'Menselijkheid maakt hier het verschil. Wie zelf op camera staat verslaat geautomatiseerde content, en dat maakt hogere prijzen mogelijk.', en: 'Humanity is the difference here. Someone who appears on camera beats automated content.' },
     work: {
       nl: [
-        { route: 'Gratis, zelf doen', hours: '10 tot 18 uur per week', note: 'Filmen, monteren, publiceren en sessies geven doe je zelf.' },
-        { route: 'Betaald, met tools', hours: '6 tot 12 uur per week', note: 'Een boekingssysteem en automatische betaling schelen administratie.' },
+        { route: 'Gratis, zelf doen', hours: '10 tot 18 uur', note: 'Filmen, monteren, publiceren en sessies geven doe je zelf.' },
+        { route: 'Betaald, met tools', hours: '6 tot 12 uur', note: 'Een boekingssysteem en automatische betaling schelen administratie.' },
       ],
       en: [
-        { route: 'Free, doing it yourself', hours: '10 to 18 hours a week', note: 'Filming, editing, publishing and running sessions are yours.' },
-        { route: 'Paid, with tools', hours: '6 to 12 hours a week', note: 'A booking system and automatic payment save admin.' },
+        { route: 'Free, doing it yourself', hours: '10 to 18 hours', note: 'Filming, editing, publishing and running sessions are yours.' },
+        { route: 'Paid, with tools', hours: '6 to 12 hours', note: 'A booking system and automatic payment save admin.' },
       ],
     },
     money: {
@@ -603,7 +627,9 @@ export default function TrendDetail() {
 
           <div>
             <p className={label}>{t.phase}</p>
-            <p className="mt-2 text-2xl font-bold">{trend.phase[lang]}</p>
+            <p className={`mt-2 text-2xl font-bold ${phaseColor(trend.phaseKey)}`}>
+              {phaseLabel(trend.phaseKey, lang === 'nl')}
+            </p>
           </div>
         </div>
 
