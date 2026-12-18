@@ -11,12 +11,19 @@ export default function SiteFooter() {
   useEffect(() => {
     const saved = localStorage.getItem('tasis-lang') as Lang | null;
     if (saved) setLang(saved);
+
+    const onLang = (e: Event) => {
+      const next = (e as CustomEvent).detail as Lang;
+      if (next === 'nl' || next === 'en') setLang(next);
+    };
+    window.addEventListener('tasis-lang-change', onLang);
+    return () => window.removeEventListener('tasis-lang-change', onLang);
   }, []);
 
   const nl = lang === 'nl';
   const muted = 'text-slate-500 dark:text-slate-400';
   const link =
-    'text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400';
+    'text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-amber-300';
 
   const pages = [
     { href: '/trends', label: 'Trends' },
@@ -32,7 +39,7 @@ export default function SiteFooter() {
           <div>
             <p className="text-lg font-bold">
               Tasis{' '}
-              <span className="font-light text-sky-600 dark:text-sky-400">
+              <span className="font-light text-sky-600 dark:font-normal dark:text-amber-300">
                 Europe
               </span>
             </p>
@@ -85,9 +92,7 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <div
-          className={`mt-10 border-t border-slate-200 pt-6 text-xs dark:border-slate-800 ${muted}`}
-        >
+        <div className={`mt-10 border-t border-slate-200 pt-6 text-xs dark:border-slate-800 ${muted}`}>
           <p>
             {nl
               ? 'Alle getoonde cijfers zijn demodata en schattingen, bedoeld om richting te geven en niet als garantie op inkomsten.'
