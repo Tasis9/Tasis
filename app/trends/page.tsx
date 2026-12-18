@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { scoreTier, planFor, planLabel, planClass } from '../theme';
+import { scoreTier, planFor, planLabel, planNote, planClass } from '../theme';
 import { useLang } from '../components/LanguageProvider';
 
 const catLabel: Record<string, string> = {
@@ -21,6 +21,7 @@ const trends = [
   { slug: 'tiktok-shop-europa', name: { nl: 'TikTok Shop verkopen', en: 'Selling on TikTok Shop' }, cat: { nl: 'E-commerce', en: 'E-commerce' }, score: 86, phaseKey: 'early', growth: '+76%', hook: { nl: 'Commissie van 9 tot 18 procent', en: 'Commission of 9 to 18 percent' }, exclusive: true, sources: 6, freshness: 'nov 2026', tag: 'new' },
   { slug: 'tweedehands-mode', name: { nl: 'Tweedehands mode', en: 'Pre-owned fashion' }, cat: { nl: 'Duurzaamheid', en: 'Duurzaamheid' }, score: 84, phaseKey: 'growing', growth: '+18%', hook: { nl: 'EUR 2.380 netto per maand', en: 'EUR 2,380 net per month' }, exclusive: true, sources: 8, freshness: 'jul 2026', tag: 'popular' },
   { slug: 'kinderspeelgoed', name: { nl: 'Educatief kinderspeelgoed', en: 'Educational kids toys' }, cat: { nl: 'E-commerce', en: 'E-commerce' }, score: 83, phaseKey: 'growing', growth: '+231%', hook: { nl: 'Tien tot twintig euro winst per bestelling', en: 'Ten to twenty euro profit per order' }, exclusive: true, sources: 1, freshness: 'nov 2026', tag: 'fastest' },
+  { slug: 'muziek-ai-persona', name: { nl: 'Muziek AI persona', en: 'Music AI persona' }, cat: { nl: 'Creators', en: 'Creators' }, score: 82, phaseKey: 'growing', growth: '+58%', hook: { nl: 'EUR 0,003 tot 0,005 per stream', en: 'EUR 0.003 to 0.005 per stream' }, exclusive: true, sources: 3, freshness: 'dec 2026', tag: 'new' },
   { slug: 'hervulbare-schoonmaak', name: { nl: 'Hervulbare schoonmaak', en: 'Refillable cleaning' }, cat: { nl: 'Duurzaamheid', en: 'Duurzaamheid' }, score: 81, phaseKey: 'growing', growth: '+10,4%', hook: { nl: 'Duitsland groeit 14,5 procent per jaar', en: 'Germany grows 14.5 percent a year' }, exclusive: false, sources: 5, freshness: 'sep 2026', tag: 'popular' },
   { slug: 'betaalde-nieuwsbrief', name: { nl: 'Betaalde nieuwsbrief', en: 'Paid newsletter' }, cat: { nl: 'Creators', en: 'Creators' }, score: 80, phaseKey: 'growing', growth: '+96%', hook: { nl: 'EUR 4.500 per maand bij 300 betalers', en: 'EUR 4,500 a month with 300 paying readers' }, exclusive: false, sources: 3, freshness: 'jun 2026', tag: 'popular' },
   { slug: 'refurbished-inkopen', name: { nl: 'Refurbished doorverkopen', en: 'Reselling refurbished' }, cat: { nl: 'E-commerce', en: 'E-commerce' }, score: 79, phaseKey: 'saturated', growth: '+42%', hook: { nl: 'Brutomarge rond 38 procent', en: 'Gross margin around 38 percent' }, exclusive: false, sources: 1, freshness: 'okt 2026', tag: 'popular' },
@@ -228,6 +229,7 @@ export default function TrendsPage() {
                       {tr.cat[lang]}
                     </span>
                     <span className={planClass[plan]}>{planLabel[plan][lang]}</span>
+                    <span className={`w-full text-xs ${muted}`}>{planNote[plan][lang]}</span>
                   </div>
 
                   <div className="flex flex-none flex-col items-center">
