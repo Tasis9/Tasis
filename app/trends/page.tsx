@@ -39,7 +39,7 @@ const ui = {
     sort: 'Sorteren',
     sortScore: 'Hoogste score',
     minScore: 'Minimale score',
-    onlyPro: 'Alleen premium',
+    onlyPro: 'Alleen Pro',
     none: 'Geen kansen gevonden met deze filters.',
     reset: 'Filters wissen',
     tiers: { high: 'Sterk', mid: 'Gemiddeld', low: 'Zwak' },
@@ -58,7 +58,7 @@ const ui = {
     sort: 'Sort by',
     sortScore: 'Highest score',
     minScore: 'Minimum score',
-    onlyPro: 'Premium only',
+    onlyPro: 'Pro only',
     none: 'No opportunities match these filters.',
     reset: 'Clear filters',
     tiers: { high: 'Strong', mid: 'Average', low: 'Weak' },
@@ -232,12 +232,12 @@ export default function TrendsPage() {
 
                   <div className="flex flex-none flex-col items-center">
                     <div
-                      className="flex h-14 w-14 items-center justify-center rounded-full border-4"
+                      className="flex h-16 w-16 items-center justify-center rounded-full border-4"
                       style={{ borderColor: tier.color, color: tier.color }}
                     >
-                      <span className="text-lg font-bold">{tr.score}</span>
+                      <span className="text-xl font-bold">{tr.score}</span>
                     </div>
-                    <span className="mt-1 text-xs font-semibold" style={{ color: tier.color }}>
+                    <span className="mt-1.5 text-xs font-semibold" style={{ color: tier.color }}>
                       {tierLabel}
                     </span>
                   </div>
@@ -247,17 +247,22 @@ export default function TrendsPage() {
                   {tr.name[lang]}
                 </h2>
 
-                <p className="mt-2 text-base font-medium text-emerald-700 dark:text-emerald-400">
-                  {tr.hook[lang]}
-                </p>
+                <div className="mt-4 rounded-xl border border-emerald-500/25 bg-emerald-500/5 px-4 py-3">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
+                    {lang === 'nl' ? 'Opbrengst' : 'Earnings'}
+                  </p>
+                  <p className="mt-1 text-base font-semibold text-emerald-700 dark:text-emerald-300">
+                    {tr.hook[lang]}
+                  </p>
+                </div>
 
                 <div
-                  className={`mt-5 flex items-center justify-between border-t border-slate-200 pt-4 text-xs dark:border-slate-700 ${muted}`}
+                  className={`mt-auto flex items-center justify-between border-t border-slate-200 pt-4 text-xs dark:border-slate-700 ${muted}`}
                 >
                   <span>
                     {tr.sources} {t.sourcesWord} &middot; {t.updated} {tr.freshness}
                   </span>
-                  <span className="font-semibold text-emerald-600 opacity-0 transition group-hover:opacity-100 dark:text-emerald-400">
+                  <span className="font-semibold text-emerald-600 transition group-hover:translate-x-0.5 dark:text-emerald-400">
                     {t.open} &rarr;
                   </span>
                 </div>
