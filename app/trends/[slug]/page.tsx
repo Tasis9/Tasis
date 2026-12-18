@@ -579,11 +579,7 @@ export default function TrendDetail() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link href="/trends" className="text-sm text-emerald-600 underline dark:text-emerald-400">
           &larr; {t.back}
-        </Link>
 
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <Link href="/trends" className="text-sm text-emerald-600 underline dark:text-emerald-400">
-          &larr; {t.back}
         </Link>
         <SaveButton
           nl={lang === 'nl'}
