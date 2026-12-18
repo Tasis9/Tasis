@@ -230,7 +230,8 @@ export default function TrendsPage() {
                   <div className="flex flex-col gap-2">
                     <span
                       className={`self-start rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${
-                        catLabel[tr.cat.nl] || 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                        catLabel[tr.cat.nl] ||
+                        'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
                       }`}
                     >
                       {tr.cat[lang]}
@@ -263,8 +264,12 @@ export default function TrendsPage() {
                   {tr.hook[lang]}
                 </p>
 
-                <div className={`mt-5 flex items-center justify-between border-t border-slate-200 pt-4 text-xs dark:border-slate-700 ${muted}`}>
-                  <span>{tr.sources} {t.sourcesWord} &middot; {t.updated} {tr.freshness}</span>
+                <div
+                  className={`mt-5 flex items-center justify-between border-t border-slate-200 pt-4 text-xs dark:border-slate-700 ${muted}`}
+                >
+                  <span>
+                    {tr.sources} {t.sourcesWord} &middot; {t.updated} {tr.freshness}
+                  </span>
                   <span className="font-semibold text-emerald-600 opacity-0 transition group-hover:opacity-100 dark:text-emerald-400">
                     {t.open} &rarr;
                   </span>
