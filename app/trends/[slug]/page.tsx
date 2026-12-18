@@ -234,7 +234,6 @@ const toolSets: Record<string, any> = {
       { job: 'Your own page', name: 'Bolt', free: 'Free to build and publish.', paid: 'A domain about ten euro a year.', detail: 'A page with your offer, price and a booking button is enough.', source: { label: 'bolt.new', url: 'https://bolt.new/' } },
     ],
   },
-};
   'muziek-ai-persona': {
     nl: [
       { job: 'Muziek maken', name: 'Treblo', free: 'Gratis en onbeperkt liedjes op het nieuwste model, en je krijgt de rechten op wat je maakt.', paid: 'Pro kost 6,67 euro per maand bij jaarafrekening, 9,99 maandelijks. Voorrang in de wachtrij en geen advertenties.', detail: 'Dit is de hoofdtool. De gratis laag is de enige die commercieel gebruik toestaat zonder abonnement.', source: { label: 'treblo.com', url: 'https://treblo.com/' } },
@@ -534,7 +533,6 @@ const trendData: Record<string, any> = {
     },
     risks: { nl: ['Gezondheidsclaims zijn aan regels gebonden.', 'Je moet zelf zichtbaar durven zijn.', 'De markt is vol met niet-opgeleide aanbieders.'], en: ['Health claims are bound by rules.', 'You have to be visible yourself.', 'The market is full of untrained providers.'] },
   },
-};
   'muziek-ai-persona': {
     score: 82, growth: '+58%', phaseKey: 'growing',
     phase: { nl: 'Volop kans', en: 'Wide open' }, cat: 'Creators', exclusive: true,
@@ -622,6 +620,8 @@ const trendData: Record<string, any> = {
       ],
     },
   },
+};
+
 const ui = {
   nl: {
     back: 'Terug naar trends', score: 'Tasis Opportunity Score', growth: 'Groei', phase: 'Fase',
