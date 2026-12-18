@@ -44,8 +44,6 @@ const ui = {
     topIntro: 'De trends met de hoogste Tasis Opportunity Score deze week.',
     allTitle: 'Alle trends',
     allIntro: 'Filter op categorie en zie wat er speelt.',
-    score: 'Score',
-    growth: 'Groei',
     open: 'Bekijk kans',
     sourcesWord: 'bronnen',
     updated: 'bijgewerkt',
@@ -74,8 +72,6 @@ const ui = {
     topIntro: 'The trends with the highest Tasis Opportunity Score this week.',
     allTitle: 'All trends',
     allIntro: 'Filter by category and see what is moving.',
-    score: 'Score',
-    growth: 'Growth',
     open: 'View opportunity',
     sourcesWord: 'sources',
     updated: 'updated',
@@ -124,7 +120,7 @@ export default function HomePage() {
       phaseNames[lang][tr.phaseKey as keyof typeof phaseNames['nl']] || tr.phaseKey;
     return (
       <div key={tr.slug} className={card}>
-        <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <span
             className={`rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${
               catLabel[tr.cat.nl] ||
@@ -134,26 +130,24 @@ export default function HomePage() {
             {tr.cat[lang]}
           </span>
 
-          <div className="flex flex-none items-start gap-3">
-            <div className="flex w-24 flex-col items-center">
-              <div
-                className="flex h-14 w-14 items-center justify-center rounded-full border-4"
-                style={{ borderColor: tier.color, color: tier.color }}
-              >
-                <span className="text-lg font-bold">{tr.score}</span>
-              </div>
-              <span className="mt-1 text-center text-xs font-semibold" style={{ color: tier.color }}>
-                {phaseName}
-              </span>
-            </div>
-
+          <div className="flex items-center gap-3">
             <Link href={`/pricing?plan=${plan}`} className={planClass[plan]}>
               {planLabel[plan][lang]}
             </Link>
+            <div
+              className="flex h-14 w-14 flex-none items-center justify-center rounded-full border-4"
+              style={{ borderColor: tier.color, color: tier.color }}
+            >
+              <span className="text-lg font-bold">{tr.score}</span>
+            </div>
           </div>
         </div>
 
-        <Link href={`/trends/${tr.slug}`} className="mt-5 block min-h-[3.4rem]">
+        <p className="mt-2 text-right text-xs font-semibold" style={{ color: tier.color }}>
+          {phaseName}
+        </p>
+
+        <Link href={`/trends/${tr.slug}`} className="mt-4 block min-h-[3.4rem]">
           <h3 className="text-lg font-bold leading-snug tracking-tight hover:text-emerald-600 dark:hover:text-emerald-400">
             {tr.name[lang]}
           </h3>
