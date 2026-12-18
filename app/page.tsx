@@ -25,6 +25,7 @@ const trends = [
   { slug: 'betaalde-nieuwsbrief', name: { nl: 'Betaalde nieuwsbrief', en: 'Paid newsletter' }, cat: { nl: 'Creators', en: 'Creators' }, score: 80, phaseKey: 'growing', growth: '+96%', hook: { nl: 'EUR 4.500 per maand bij 300 betalers', en: 'EUR 4,500 a month with 300 paying readers' }, exclusive: false, sources: 3, freshness: 'jun 2026', tag: 'popular' },
   { slug: 'refurbished-inkopen', name: { nl: 'Refurbished doorverkopen', en: 'Reselling refurbished' }, cat: { nl: 'E-commerce', en: 'E-commerce' }, score: 79, phaseKey: 'saturated', growth: '+42%', hook: { nl: 'Brutomarge rond 38 procent', en: 'Gross margin around 38 percent' }, exclusive: false, sources: 1, freshness: 'okt 2026', tag: 'popular' },
   { slug: 'somatische-wellness', name: { nl: 'Somatische wellness', en: 'Somatic wellness' }, cat: { nl: 'Wellness', en: 'Wellness' }, score: 76, phaseKey: 'early', growth: '+64%', hook: { nl: 'EUR 60 tot 120 per sessie', en: 'EUR 60 to 120 per session' }, exclusive: false, sources: 1, freshness: 'dec 2026', tag: 'fastest' },
+  { slug: 'muziek-ai-persona', name: { nl: 'Muziek AI persona', en: 'Music AI persona' }, cat: { nl: 'Creators', en: 'Creators' }, score: 82, phaseKey: 'growing', hook: { nl: 'EUR 0,003 tot 0,005 per stream', en: 'EUR 0.003 to 0.005 per stream' }, exclusive: true, sources: 3, freshness: 'dec 2026', tag: 'new' },
 ];
 
 const ui = {
