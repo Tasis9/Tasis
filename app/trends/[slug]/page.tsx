@@ -547,11 +547,6 @@ export default function TrendDetail() {
   const slug = typeof params?.slug === 'string' ? params.slug : '';
   const { lang } = useLang();
 
-  export default function TrendDetail() {
-  const params = useParams();
-  const slug = typeof params?.slug === 'string' ? params.slug : '';
-  const { lang } = useLang();
-
   const trend = trendData[slug];
 
   if (!trend) {
