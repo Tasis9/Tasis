@@ -550,31 +550,7 @@ export default function TrendDetail() {
   const trend = trendData[slug];
 
   if (!trend) {
-    return (
-      <main className="mx-auto max-w-4xl px-6 py-20">
-        <Link href="/trends" className="text-emerald-600 underline dark:text-emerald-400">
-          {lang === 'nl' ? 'Terug naar trends' : 'Back to trends'}
-        </Link>
-        <p className="mt-6">
-          {lang === 'nl' ? 'Deze kans bestaat niet.' : 'This opportunity does not exist.'}
-        </p>
-      </main>
-    );
-  }
-
-  const t = ui[lang];
-  const card =
-    'rounded-2xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/5 dark:border-slate-700 dark:bg-slate-900 dark:shadow-none';
-  const muted = 'text-slate-500 dark:text-slate-400';
-  const label = 'text-xs font-semibold uppercase tracking-wide ' + muted;
-  const badgeGold =
-    'rounded border border-amber-500/50 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-700 dark:border-amber-400/60 dark:text-amber-300';
-  const badgeGreen = 'rounded bg-emerald-500 px-2 py-1 text-xs font-semibold text-white';
-  const catClass = catLabel[trend.cat] || 'bg-slate-500/10 text-slate-700 dark:text-slate-300';
-  const money = trend.money[lang][0];
-  const sourceKeys = [money.source, money.source2, money.source3].filter(Boolean);
-
-  return (
+     return (
     <main className="mx-auto max-w-3xl px-6 py-12">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link href="/trends" className="text-sm text-emerald-600 underline dark:text-emerald-400">
@@ -603,39 +579,30 @@ export default function TrendDetail() {
 
       <p className={`mt-4 ${muted}`}>{trend.summary[lang]}</p>
 
+      {/* Kerncijfers, direct zichtbaar */}
       <div className={card + ' mt-8'}>
-        <div className="grid gap-6 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
           <div>
             <p className={label}>{t.score}</p>
-            <p className={`mt-2 text-3xl font-bold ${scoreColor(trend.score)}`}>
-              {trend.score}
-              <span className={`ml-1 text-base font-normal ${muted}`}>/100</span>
-            </p>
+            <p className={`mt-2 text-3xl font-bold ${scoreColor(trend.score)}`}>{trend.score}</p>
+            <p className={`mt-1 text-xs ${muted}`}>/100</p>
           </div>
-
           <div>
             <p className={label}>{t.growth}</p>
             <p className="mt-2 text-3xl font-bold text-emerald-600 dark:text-emerald-400">
               {trend.growth}
             </p>
-          </div>
-
-          <div>
-            <p className={label}>{t.phase}</p>
-            <p className={`mt-2 text-2xl font-bold ${phaseColor(trend.phaseKey)}`}>
-              {phaseLabel(trend.phaseKey, lang === 'nl')}
+            <p className={`mt-1 text-xs ${muted}`}>
+              {lang === 'nl' ? 'laatste periode' : 'last period'}
             </p>
           </div>
-        </div>
-
-        <div className="mt-6 grid gap-6 border-t border-slate-200 pt-5 sm:grid-cols-2 dark:border-slate-700">
           <div>
             <p className={label}>{t.cost}</p>
-            <p className="mt-2 text-lg font-bold">{money.cost}</p>
+            <p className="mt-2 text-lg font-bold leading-snug">{money.cost}</p>
           </div>
           <div>
             <p className={label}>{t.time}</p>
-            <p className="mt-2 text-sm font-medium">{money.time}</p>
+            <p className="mt-2 text-sm font-semibold leading-snug">{money.time}</p>
           </div>
         </div>
       </div>
@@ -654,6 +621,7 @@ export default function TrendDetail() {
         </div>
       )}
 
+      {/* Waar het geld vandaan komt: altijd open */}
       <section className="mt-12">
         <h2 className="text-xl font-bold">{t.money}</h2>
         <p className={`mt-2 text-sm ${muted}`}>{t.estimate}</p>
@@ -696,12 +664,35 @@ export default function TrendDetail() {
           <p className={`mt-5 ${label}`}>{t.difficulty}</p>
           <p className="mt-1 text-sm">{money.difficulty}</p>
         </div>
+      </section>
 
-        <div className="mt-8">
-          <p className={label}>{t.work}</p>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+      {/* De rest: inklapbaar */}
+      <div className="mt-12 space-y-4">
+        <details className={card + ' group'}>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
+            <span className="text-lg font-bold">{t.steps}</span>
+            <span className={`text-xl font-light transition group-open:rotate-45 ${muted}`}>+</span>
+          </summary>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            {money.steps.map((s: string, i: number) => (
+              <div key={s} className="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/15 text-sm font-bold text-emerald-700 dark:text-emerald-300">
+                  {i + 1}
+                </span>
+                <p className="mt-3 text-sm">{s}</p>
+              </div>
+            ))}
+          </div>
+        </details>
+
+        <details className={card + ' group'}>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
+            <span className="text-lg font-bold">{t.work}</span>
+            <span className={`text-xl font-light transition group-open:rotate-45 ${muted}`}>+</span>
+          </summary>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {trend.work[lang].map((w: any) => (
-              <div key={w.route} className={card}>
+              <div key={w.route} className="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <p className="text-base font-semibold">{w.route}</p>
                   <p className="whitespace-nowrap text-sm font-bold">{w.hours}</p>
@@ -711,34 +702,67 @@ export default function TrendDetail() {
               </div>
             ))}
           </div>
-        </div>
+        </details>
 
-        <div className="mt-8">
-          <ToolList
-            tools={toolSets[slug]?.[lang] || []}
-            nl={lang === 'nl'}
-            title={t.tools}
-            moreLabel={t.more}
-          />
-        </div>
-
-        <div className="mt-8">
-          <p className={label}>{t.steps}</p>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            {money.steps.map((s: string, i: number) => (
-              <div key={s} className={card}>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/15 text-sm font-bold text-emerald-700 dark:text-emerald-300">
-                  {i + 1}
-                </span>
-                <p className="mt-3 text-sm">{s}</p>
-              </div>
+        <details className={card + ' group'}>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
+            <span className="text-lg font-bold">{t.why}</span>
+            <span className={`text-xl font-light transition group-open:rotate-45 ${muted}`}>+</span>
+          </summary>
+          <ul className="mt-5 space-y-3">
+            {trend.why[lang].map((w: string) => (
+              <li key={w} className="flex gap-3">
+                <span className="text-emerald-500">&#10003;</span>
+                <span className="text-sm">{w}</span>
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        </details>
 
-        <div className="mt-8">
-          <p className={label}>{sourceKeys.length > 1 ? t.sources : t.source}</p>
-          <ul className="mt-3 space-y-2">
+        <details className={card + ' group'}>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
+            <span className="text-lg font-bold">{t.audience}</span>
+            <span className={`text-xl font-light transition group-open:rotate-45 ${muted}`}>+</span>
+          </summary>
+          <p className="mt-5 text-sm">{trend.audience[lang]}</p>
+        </details>
+
+        <details className={card + ' group'}>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
+            <span className="text-lg font-bold">{t.tools}</span>
+            <span className={`text-xl font-light transition group-open:rotate-45 ${muted}`}>+</span>
+          </summary>
+          <div className="mt-5">
+            <ToolList
+              tools={toolSets[slug]?.[lang] || []}
+              nl={lang === 'nl'}
+              title=""
+              moreLabel={t.more}
+            />
+          </div>
+        </details>
+
+        <details className={card + ' group'}>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
+            <span className="text-lg font-bold">{t.risks}</span>
+            <span className={`text-xl font-light transition group-open:rotate-45 ${muted}`}>+</span>
+          </summary>
+          <ul className="mt-5 space-y-3">
+            {trend.risks[lang].map((r: string) => (
+              <li key={r} className="flex gap-3">
+                <span className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-amber-500" />
+                <span className="text-sm">{r}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+
+        <details className={card + ' group'}>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
+            <span className="text-lg font-bold">{sourceKeys.length > 1 ? t.sources : t.source}</span>
+            <span className={`text-xl font-light transition group-open:rotate-45 ${muted}`}>+</span>
+          </summary>
+          <ul className="mt-5 space-y-2">
             {sourceKeys.map((key: string) =>
               sources[key] ? (
                 <li key={key} className="text-xs">
@@ -749,42 +773,8 @@ export default function TrendDetail() {
               ) : null
             )}
           </ul>
-        </div>
-      </section>
-
-      <section className="mt-12">
-        <h2 className="text-xl font-bold">{t.why}</h2>
-        <ul className="mt-4 space-y-3">
-          {trend.why[lang].map((w: string) => (
-            <li key={w} className="flex gap-3">
-              <span className="text-emerald-500">&#10003;</span>
-              <span>{w}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="text-xl font-bold">{t.audience}</h2>
-        <p className="mt-3">{trend.audience[lang]}</p>
-      </section>
-
-      <section className="mt-12">
-        <div className="rounded-2xl border border-amber-500/40 bg-amber-500/5 p-6">
-          <div className="flex items-center gap-2">
-            <span className="text-amber-600 dark:text-amber-400">&#9888;</span>
-            <h2 className="text-lg font-bold">{t.risks}</h2>
-          </div>
-          <ul className="mt-4 space-y-3">
-            {trend.risks[lang].map((r: string) => (
-              <li key={r} className="flex gap-3">
-                <span className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-amber-500" />
-                <span className="text-sm">{r}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+        </details>
+      </div>
 
       <p className={`mt-12 text-sm ${muted}`}>{t.demo}</p>
     </main>
