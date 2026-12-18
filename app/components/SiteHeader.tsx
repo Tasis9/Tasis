@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Logo from './Logo';
+import { useLang } from './LanguageProvider';
 
-type Lang = 'nl' | 'en';
 type Theme = 'light' | 'dark';
 
 function SunIcon() {
@@ -26,31 +26,16 @@ function MoonIcon() {
 }
 
 export default function SiteHeader() {
-  const [lang, setLang] = useState<Lang>('en');
+  const { lang, setLang, nl } = useLang();
   const [theme, setTheme] = useState<Theme>('light');
   const [ready, setReady] = useState(false);
   const path = usePathname();
 
   useEffect(() => {
-    const l = localStorage.getItem('tasis-lang') as Lang | null;
     const th = localStorage.getItem('tasis-theme') as Theme | null;
-    if (l) setLang(l);
     if (th) setTheme(th);
     setReady(true);
-
-    // luister naar een taalwissel uit een ander onderdeel
-    const onLang = (e: Event) => {
-      const next = (e as CustomEvent).detail as Lang;
-      if (next === 'nl' || next === 'en') setLang(next);
-    };
-    window.addEventListener('tasis-lang-change', onLang);
-    return () => window.removeEventListener('tasis-lang-change', onLang);
   }, []);
-
-  useEffect(() => {
-    if (!ready) return;
-    localStorage.setItem('tasis-lang', lang);
-  }, [lang, ready]);
 
   useEffect(() => {
     if (!ready) return;
@@ -58,13 +43,6 @@ export default function SiteHeader() {
     document.documentElement.classList.toggle('dark', theme === 'dark');
   }, [theme, ready]);
 
-  const changeLang = (next: Lang) => {
-    setLang(next);
-    localStorage.setItem('tasis-lang', next);
-    window.dispatchEvent(new CustomEvent('tasis-lang-change', { detail: next }));
-  };
-
-  const nl = lang === 'nl';
   const muted = 'text-slate-500 dark:text-slate-400';
   const select =
     'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100';
@@ -126,7 +104,7 @@ export default function SiteHeader() {
           <select
             aria-label="Language"
             value={lang}
-            onChange={(e) => changeLang(e.target.value as Lang)}
+            onChange={(e) => setLang(e.target.value as 'nl' | 'en')}
             className={select}
           >
             <option value="nl">NL</option>
