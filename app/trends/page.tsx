@@ -218,31 +218,32 @@ export default function TrendsPage() {
               tr.score >= 75 ? t.tiers.high : tr.score >= 50 ? t.tiers.mid : t.tiers.low;
             return (
               <div key={tr.slug} className={card}>
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span
-                      className={`rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${
-                        catLabel[tr.cat.nl] ||
-                        'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
-                      }`}
-                    >
-                      {tr.cat[lang]}
-                    </span>
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <span
+                    className={`rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${
+                      catLabel[tr.cat.nl] ||
+                      'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                    }`}
+                  >
+                    {tr.cat[lang]}
+                  </span>
+
+                  <div className="flex flex-none items-center gap-3">
+                    <div className="flex flex-col items-center">
+                      <div
+                        className="flex h-14 w-14 items-center justify-center rounded-full border-4"
+                        style={{ borderColor: tier.color, color: tier.color }}
+                      >
+                        <span className="text-lg font-bold">{tr.score}</span>
+                      </div>
+                      <span className="mt-1 text-xs font-semibold" style={{ color: tier.color }}>
+                        {tierLabel}
+                      </span>
+                    </div>
+
                     <Link href={`/pricing?plan=${plan}`} className={planClass[plan]}>
                       {planLabel[plan][lang]}
                     </Link>
-                  </div>
-
-                  <div className="flex flex-none flex-col items-center">
-                    <div
-                      className="flex h-14 w-14 items-center justify-center rounded-full border-4"
-                      style={{ borderColor: tier.color, color: tier.color }}
-                    >
-                      <span className="text-lg font-bold">{tr.score}</span>
-                    </div>
-                    <span className="mt-1 text-xs font-semibold" style={{ color: tier.color }}>
-                      {tierLabel}
-                    </span>
                   </div>
                 </div>
 
