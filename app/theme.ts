@@ -97,3 +97,40 @@ export function catLabel(name: string): string {
   };
   return map[name] || 'bg-slate-500/10 text-slate-700 dark:text-slate-300';
 }
+
+// --- Abonnement per trend, automatisch berekend ---
+
+export type Plan = 'free' | 'starter' | 'starterPlus' | 'pro';
+
+export function planFor(score: number, phase: string, sources = 1): Plan {
+  // De fase weegt het zwaarst: vroeg instappen betekent meer kans op geld.
+  const phaseWeight =
+    phase === 'front' ? 3 : phase === 'early' ? 3 : phase === 'growing' ? 2 : 1;
+
+  // Score als tweede factor.
+  const scorePart = score >= 90 ? 3 : score >= 85 ? 2 : score >= 80 ? 1 : 0;
+
+  // Bewijs: meerdere bronnen maken een kans geloofwaardiger.
+  const proof = sources >= 3 ? 1 : 0;
+
+  const total = phaseWeight * 2 + scorePart + proof;
+
+  if (total >= 9) return 'pro';
+  if (total >= 6) return 'starterPlus';
+  if (total >= 4) return 'starter';
+  return 'free';
+}
+
+export const planLabel: Record<Plan, { nl: string; en: string }> = {
+  free: { nl: 'Gratis', en: 'Free' },
+  starter: { nl: 'Starter', en: 'Starter' },
+  starterPlus: { nl: 'Starter Plus', en: 'Starter Plus' },
+  pro: { nl: 'Pro', en: 'Pro' },
+};
+
+export const planClass: Record<Plan, string> = {
+  free: 'rounded bg-slate-500/15 px-2 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300',
+  starter: 'rounded bg-sky-500/15 px-2 py-1 text-xs font-semibold text-sky-700 dark:text-sky-300',
+  starterPlus: 'rounded bg-emerald-500/15 px-2 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300',
+  pro: 'rounded border border-amber-500/50 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-700 dark:border-amber-400/60 dark:text-amber-300',
+};
