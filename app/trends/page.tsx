@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { scoreTier } from '../theme';
+import { useLang } from '../components/LanguageProvider';
 
 type Lang = 'nl' | 'en';
 
@@ -78,10 +79,7 @@ export default function TrendsPage() {
   const [minScore, setMinScore] = useState(0);
   const [onlyPro, setOnlyPro] = useState(false);
 
-  useEffect(() => {
-    const saved = localStorage.getItem('tasis-lang') as Lang | null;
-    if (saved) setLang(saved);
-  }, []);
+   const { lang } = useLang();
 
   const t = ui[lang];
   const muted = 'text-slate-500 dark:text-slate-400';
