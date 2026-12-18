@@ -57,6 +57,10 @@ const sources: Record<string, { label: string; url: string }> = {
   community_2026: { label: 'Podia: inkomsten uit communities en cursussen (nov 2026)', url: 'https://www.podia.com/articles/state-of-human-creators-report' },
   air_media_shorts_2026: { label: 'AIR Media-Tech, 274 kanalen (2026)', url: 'https://milx.app/en/cases/how-much-do-youtube-shorts-pay-to-successful-creators' },
   yt_monetization_2026: { label: 'YouTube Help: voorwaarden voor uitbetaling', url: 'https://support.google.com/youtube/answer/72851' },
+  treblo_2026: { label: 'Treblo: gratis AI-muziekgenerator en tarieven (2026)', url: 'https://treblo.com/pro' },
+  soundme_2026: { label: 'Sound.me: kosten per duizend views bij muziekpromotie (dec 2026)', url: 'https://sound.me/tiktok-music-promotion-cost-per-1000-views' },
+  musicpromo_2026: { label: 'Music Promo Clippers: wat duizend dollar aan besteding oplevert (dec 2026)', url: 'https://musicpromoclippers.com/blog/how-to-promote-music-on-tiktok' },
+  spotify_persona_2026: { label: 'Spotify: AI Persona-badges en uitsluiting van aanbevelingen (aug 2026)', url: 'https://newsroom.spotify.com/2026-08-11/ai-persona-badges-transparency/' },
   yt_sponsor_2026: { label: 'Sponsorbloom: sponsortarieven per kanaalgrootte (nov 2026)', url: 'https://sponsorbloom.com/guides/youtube-sponsorship-rates' },
   spain_ai_2026: { label: 'SpainAI prijsmonitor, 30 bureaus (dec 2026)', url: 'https://www.spainai.studio/observatorio-precios-video-ia' },
   inside_retail_2026: { label: 'Inside Retail: Harris Technology, 38,8% marge (2026)', url: 'https://insideretail.com.au/business/financial/harris-technology-continues-re-commerce-revolution-202609' },
@@ -231,6 +235,24 @@ const toolSets: Record<string, any> = {
     ],
   },
 };
+  'muziek-ai-persona': {
+    nl: [
+      { job: 'Muziek maken', name: 'Treblo', free: 'Gratis en onbeperkt liedjes op het nieuwste model, en je krijgt de rechten op wat je maakt.', paid: 'Pro kost 6,67 euro per maand bij jaarafrekening, 9,99 maandelijks. Voorrang in de wachtrij en geen advertenties.', detail: 'Dit is de hoofdtool. De gratis laag is de enige die commercieel gebruik toestaat zonder abonnement.', source: { label: 'treblo.com', url: 'https://treblo.com/' } },
+      { job: 'Betere geluidskwaliteit', name: 'Suno', free: '50 credits per dag, maar zeven downloads voor de hele levensduur van je account en geen commercieel recht.', paid: 'Pro 10 dollar per maand, 8 bij jaarafrekening, met 20 downloads en volledig commercieel recht.', detail: 'Gebruik dit pas als de kwaliteit van Treblo tekortschiet voor een release.', source: { label: 'suno.com/pricing', url: 'https://suno.com/pricing' } },
+      { job: 'Stem van de persona', name: 'ElevenLabs', free: 'Gratis laag is alleen voor persoonlijk gebruik, zonder downloads.', paid: 'Starter 6 dollar per maand voor commercieel gebruik in video, Creator 22 voor release op Spotify.', detail: 'Alleen nodig als je een eigen stem wilt die Treblo niet maakt.', source: { label: 'elevenlabs.io/music-rights', url: 'https://elevenlabs.io/music-rights' } },
+      { job: 'Release op Spotify', name: 'DistroKid of Amuse', free: 'Amuse heeft een gratis laag met beperkte releases per jaar.', paid: 'DistroKid rekent ongeveer 23 dollar per jaar voor onbeperkte releases.', detail: 'Zonder distributeur komt je nummer niet op Spotify, Apple Music of Deezer.', source: { label: 'distrokid.com', url: 'https://distrokid.com/' } },
+      { job: 'Video maken', name: 'CapCut', free: 'Gratis, met sjablonen die goed werken voor muziekclips.', paid: 'Pro voor extra effecten.', detail: 'Je hebt per nummer tien tot twintig korte videos nodig om te testen welke blijft hangen.', source: { label: 'capcut.com', url: 'https://www.capcut.com/' } },
+      { job: 'Betaald bereik', name: 'Sound.me of Content Rewards', free: 'Geen gratis laag.', paid: 'Campagnes vanaf 250 dollar, ongeveer 1 tot 1,50 dollar per duizend views.', detail: 'Hiermee gebruiken honderden creators jouw nummer, wat beter werkt dan een advertentie die mensen wegklikken.', source: { label: 'sound.me', url: 'https://sound.me/' } },
+    ],
+    en: [
+      { job: 'Making music', name: 'Treblo', free: 'Free and unlimited songs on the latest model, and you keep the rights to what you make.', paid: 'Pro is EUR 6.67 a month billed yearly, EUR 9.99 monthly. Queue priority and no ads.', detail: 'This is the main tool. Its free tier is the only one allowing commercial use without a subscription.', source: { label: 'treblo.com', url: 'https://treblo.com/' } },
+      { job: 'Better sound quality', name: 'Suno', free: '50 credits a day, but seven downloads for the lifetime of the account and no commercial rights.', paid: 'Pro USD 10 a month, USD 8 billed yearly, with 20 downloads and full commercial rights.', detail: 'Only use this once Treblo falls short for a release.', source: { label: 'suno.com/pricing', url: 'https://suno.com/pricing' } },
+      { job: 'Persona voice', name: 'ElevenLabs', free: 'Free tier is personal use only, no downloads.', paid: 'Starter USD 6 a month for commercial use in video, Creator USD 22 for Spotify release.', detail: 'Only needed if you want your own voice that Treblo does not make.', source: { label: 'elevenlabs.io/music-rights', url: 'https://elevenlabs.io/music-rights' } },
+      { job: 'Release to Spotify', name: 'DistroKid or Amuse', free: 'Amuse has a free tier with limited releases per year.', paid: 'DistroKid charges about USD 23 a year for unlimited releases.', detail: 'Without a distributor your track never reaches Spotify, Apple Music or Deezer.', source: { label: 'distrokid.com', url: 'https://distrokid.com/' } },
+      { job: 'Making video', name: 'CapCut', free: 'Free, with templates that work well for music clips.', paid: 'Pro for extra effects.', detail: 'You need ten to twenty short videos per track to test which one sticks.', source: { label: 'capcut.com', url: 'https://www.capcut.com/' } },
+      { job: 'Paid reach', name: 'Sound.me or Content Rewards', free: 'No free tier.', paid: 'Campaigns from USD 250, about USD 1 to 1.50 per thousand views.', detail: 'This gets hundreds of creators using your track, which works better than an ad people skip.', source: { label: 'sound.me', url: 'https://sound.me/' } },
+    ],
+  },
 const trendData: Record<string, any> = {
   'ai-automatisering': {
     score: 93, growth: '+187%', phaseKey: 'early',
@@ -513,6 +535,93 @@ const trendData: Record<string, any> = {
     risks: { nl: ['Gezondheidsclaims zijn aan regels gebonden.', 'Je moet zelf zichtbaar durven zijn.', 'De markt is vol met niet-opgeleide aanbieders.'], en: ['Health claims are bound by rules.', 'You have to be visible yourself.', 'The market is full of untrained providers.'] },
   },
 };
+  'muziek-ai-persona': {
+    score: 82, growth: '+58%', phaseKey: 'growing',
+    phase: { nl: 'Volop kans', en: 'Wide open' }, cat: 'Creators', exclusive: true,
+    cost: 'EUR 0 - 40 per maand',
+    momentum: { nl: 'De markt groeit, en het algoritme is vervangen door betaald bereik dat je zelf stuurt.', en: 'The market is growing, and the algorithm has been replaced by paid reach you control yourself.' },
+    barrier: { nl: 'Spotify houdt AI-persona\'s buiten de aanbevelingen, dus je eerste luisteraars komen uit betaald bereik. Reken op twee tot drie maanden voordat je iets terugziet.', en: 'Spotify keeps AI personas out of recommendations, so your first listeners come from paid reach. Expect two to three months before you see anything back.' },
+    name: { nl: 'Muziek AI persona', en: 'Music AI persona' },
+    hook: { nl: 'EUR 0,003 tot 0,005 per stream, plus advertentie-inkomsten', en: 'EUR 0.003 to 0.005 per stream, plus ad income' },
+    summary: { nl: 'Een AI-persona is een artiestennaam met een verzonnen gezicht en een eigen stem, waaronder je muziek uitbrengt die je met AI maakt. Lounge, jazz house en lo-fi werken het best: die muziek heeft geen tekst die een video overstemt en past onder reizen, koken en interieur, dus merken en creators gebruiken hem graag.', en: 'An AI persona is an artist name with a made-up face and its own voice, under which you release music you make with AI. Lounge, jazz house and lo-fi work best: that music has no lyrics competing with a video and fits travel, cooking and interior content, so brands and creators use it gladly.' },
+    why: { nl: ['AI-muziek is toegestaan op Spotify en wordt hetzelfde uitbetaald als menselijke muziek.', 'Het gratis algoritme is dicht, maar betaald bereik werkt nog: 1 tot 1,50 dollar per duizend views.', 'Het genre met weinig tekst is het makkelijkst te gebruiken in andermans videos.', 'De beste AI-muziektool van dit moment geeft de rechten ook op de gratis laag.'], en: ['AI music is allowed on Spotify and paid the same as human music.', 'The free algorithm is closed, but paid reach still works: USD 1 to 1.50 per thousand views.', 'The genre with little lyrics is easiest to use inside other people\'s videos.', 'The best AI music tool right now grants rights even on its free tier.'] },
+    audience: { nl: 'Creators die een muzieklabel in hun eentje willen runnen, en iedereen die een tweede inkomstenstroom zoekt naast video- of designwerk.', en: 'Creators who want to run a music label on their own, and anyone looking for a second income stream alongside video or design work.' },
+    moneyNote: { nl: 'Een stream levert 0,003 tot 0,005 euro op. 100.000 streams is dus 300 tot 500 euro, terwijl de promotie daarvan 250 tot 350 euro kost. De winst zit in de tweede laag: advertentie-inkomsten uit Shorts en verkoop van licenties aan merken die jouw nummer in hun content gebruiken.', en: 'A stream pays 0.003 to 0.005 euro. So 100,000 streams is 300 to 500 euro, while promoting them costs 250 to 350 euro. The profit sits in the second layer: ad income from Shorts and licensing your track to brands that use it in their content.' },
+    work: {
+      nl: [
+        { route: 'Gratis, zelf doen', hours: '12 tot 20 uur', note: 'Muziek maken in Treblo, videos monteren in CapCut en zelf posten kost je elke dag een uur of twee.' },
+        { route: 'Betaald, met tools', hours: '6 tot 12 uur', note: 'Een clip-campagne laat honderden creators je nummer gebruiken, en een distributiepartij zet je release op alle platformen. Je betaalt twintig tot veertig euro per maand.' },
+      ],
+      en: [
+        { route: 'Free, doing it yourself', hours: '12 to 20 hours', note: 'Making music in Treblo, editing videos in CapCut and posting yourself costs an hour or two daily.' },
+        { route: 'Paid, with tools', hours: '6 to 12 hours', note: 'A clip campaign gets hundreds of creators using your track, and a distributor puts your release on every platform. You pay twenty to forty euro a month.' },
+      ],
+    },
+    money: {
+      nl: [{
+        model: 'Eigen muzieklabel onder een AI-persona',
+        difficulty: 'Medium',
+        time: 'Twee tot drie maanden tot de eerste uitbetaling',
+        cost: 'EUR 0 - 40 per maand',
+        stages: [
+          { label: 'Maand 1', value: 'EUR 0', note: 'persona opbouwen en twintig nummers maken' },
+          { label: 'Maand 2 - 4', value: 'EUR 100 - 600', note: 'eerste advertentie-inkomsten uit Shorts' },
+          { label: 'Na een jaar', value: 'EUR 1.000 - 4.000', note: 'streams lopen door en licenties komen erbij' },
+        ],
+        potential: 'Een stream is 0,003 tot 0,005 euro. Advertentie-inkomsten en licenties verdienen het meest.',
+        steps: [
+          'Kies één genre met weinig tekst: lounge, jazz house, lo-fi of ambient jazz.',
+          'Maak twintig nummers in Treblo voordat je iets publiceert. Eén nummer is geen persona.',
+          'Maak een gezicht en een artiestennaam die duidelijk verzonnen is, niet een bestaande artiest.',
+          'Zet de release via een distributeur op Spotify, Apple Music en Deezer.',
+          'Open een TikTok- en een YouTube-account en post dagelijks een video bij je muziek.',
+          'Start met 250 euro een clip-campagne op TikTok en betaal ongeveer 1 euro per duizend views.',
+          'Kijk na vier weken welk nummer blijft hangen en zet daar je hele budget op.',
+          'Benader restaurants, hotels en reisaccounts met een licentie voor jouw nummer in hun content.',
+        ],
+        source: 'treblo_2026', source2: 'soundme_2026', source3: 'musicpromo_2026',
+      }],
+      en: [{
+        model: 'Your own music label under an AI persona',
+        difficulty: 'Medium',
+        time: 'Two to three months to the first payout',
+        cost: 'EUR 0 - 40 per month',
+        stages: [
+          { label: 'Month 1', value: 'EUR 0', note: 'building the persona and making twenty tracks' },
+          { label: 'Month 2 - 4', value: 'EUR 100 - 600', note: 'first ad income from Shorts' },
+          { label: 'After a year', value: 'EUR 1,000 - 4,000', note: 'streams keep running and licences add up' },
+        ],
+        potential: 'A stream is 0.003 to 0.005 euro. Ad income and licences earn the most.',
+        steps: [
+          'Pick one genre with little lyrics: lounge, jazz house, lo-fi or ambient jazz.',
+          'Make twenty tracks in Treblo before you publish anything. One track is not a persona.',
+          'Create a face and artist name that is clearly invented, not an existing artist.',
+          'Release through a distributor to Spotify, Apple Music and Deezer.',
+          'Open a TikTok and a YouTube account and post a video with your music daily.',
+          'Start a clip campaign on TikTok with EUR 250 and pay about EUR 1 per thousand views.',
+          'After four weeks, see which track sticks and put your whole budget on that one.',
+          'Approach restaurants, hotels and travel accounts with a licence for your track in their content.',
+        ],
+        source: 'treblo_2026', source2: 'soundme_2026', source3: 'musicpromo_2026',
+      }],
+    },
+    risks: {
+      nl: [
+        'Spotify houdt AI-persona\'s standaard buiten alle aanbevelingen. Het gratis algoritme dat de grote namen groot maakte, is voor jou dicht.',
+        'Daarom werk je met betaald bereik: 1 tot 1,50 dollar per duizend views, en dat geld moet je eerst zelf neerleggen.',
+        'Een stem die een bestaande artiest nabootst wordt verwijderd zodra die artiest daarom vraagt.',
+        'Streams verdienen bijna niet meer dan de promotie kost. Zonder advertentie-inkomsten of licenties blijft het verlies.',
+        'Spotify verwijdert massa-uploads en duplicaten. Publiceer daarom twintig goede nummers, niet tweehonderd varianten.',
+      ],
+      en: [
+        'Spotify keeps AI personas out of all recommendations. The free algorithm that made the big names big is closed to you.',
+        'That is why you work with paid reach: USD 1 to 1.50 per thousand views, and you must front that money yourself.',
+        'A voice that imitates an existing artist is removed as soon as that artist asks.',
+        'Streams barely earn more than promotion costs. Without ad income or licences, it stays a loss.',
+        'Spotify removes mass uploads and duplicates. Publish twenty good tracks, not two hundred variants.',
+      ],
+    },
+  },
 const ui = {
   nl: {
     back: 'Terug naar trends', score: 'Tasis Opportunity Score', growth: 'Groei', phase: 'Fase',
