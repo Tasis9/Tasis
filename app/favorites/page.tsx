@@ -3,8 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { supabase } from '../supabase';
-
-type Lang = 'nl' | 'en';
+import { useLang } from '../components/LanguageProvider';
 
 type SavedTrend = {
   trend_slug: string;
@@ -21,15 +20,12 @@ function scoreBar(score: number) {
 }
 
 export default function FavoritesPage() {
-  const [lang, setLang] = useState<Lang>('en');
+  const { lang } = useLang();
   const [items, setItems] = useState<SavedTrend[]>([]);
   const [loggedIn, setLoggedIn] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const saved = localStorage.getItem('tasis-lang') as Lang | null;
-    if (saved) setLang(saved);
-
     async function load() {
       const { data } = await supabase.auth.getUser();
       if (!data.user) {
