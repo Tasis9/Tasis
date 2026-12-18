@@ -1,5 +1,6 @@
 'use client';
 
+import { Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import Logo from '../components/Logo';
@@ -172,7 +173,7 @@ function cellClass(value: string) {
   return 'text-slate-700 dark:text-slate-200';
 }
 
-export default function PricingPage() {
+function PricingContent() {
   const { lang } = useLang();
   const params = useSearchParams();
   const wanted = params.get('plan');
@@ -312,5 +313,13 @@ export default function PricingPage() {
 
       <p className={`mt-10 text-sm ${muted}`}>{t.vat}</p>
     </main>
+  );
+}
+
+export default function PricingPage() {
+  return (
+    <Suspense fallback={null}>
+      <PricingContent />
+    </Suspense>
   );
 }
