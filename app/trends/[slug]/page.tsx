@@ -549,9 +549,38 @@ export default function TrendDetail() {
 
   const trend = trendData[slug];
 
-  if (!trend) {
-     return (
+   if (!trend) {
+    return (
+      <main className="mx-auto max-w-4xl px-6 py-20">
+        <Link href="/trends" className="text-emerald-600 underline dark:text-emerald-400">
+          {lang === 'nl' ? 'Terug naar trends' : 'Back to trends'}
+        </Link>
+        <p className="mt-6">
+          {lang === 'nl' ? 'Deze kans bestaat niet.' : 'This opportunity does not exist.'}
+        </p>
+      </main>
+    );
+  }
+
+  const t = ui[lang];
+  const card =
+    'rounded-2xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/5 dark:border-slate-700 dark:bg-slate-900 dark:shadow-none';
+  const muted = 'text-slate-500 dark:text-slate-400';
+  const label = 'text-xs font-semibold uppercase tracking-wide ' + muted;
+  const badgeGold =
+    'rounded border border-amber-500/50 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-700 dark:border-amber-400/60 dark:text-amber-300';
+  const badgeGreen = 'rounded bg-emerald-500 px-2 py-1 text-xs font-semibold text-white';
+  const catClass = catLabel[trend.cat] || 'bg-slate-500/10 text-slate-700 dark:text-slate-300';
+  const money = trend.money[lang][0];
+  const sourceKeys = [money.source, money.source2, money.source3].filter(Boolean);
+
+  return (
     <main className="mx-auto max-w-3xl px-6 py-12">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <Link href="/trends" className="text-sm text-emerald-600 underline dark:text-emerald-400">
+          &larr; {t.back}
+        </Link>
+
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link href="/trends" className="text-sm text-emerald-600 underline dark:text-emerald-400">
           &larr; {t.back}
