@@ -1,10 +1,9 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { scoreTier } from './theme';
-
-type Lang = 'nl' | 'en';
+import { useLang } from './components/LanguageProvider';
 
 const catLabel: Record<string, string> = {
   Creators: 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300',
@@ -30,255 +29,260 @@ const trends = [
 
 const ui = {
   nl: {
-    title: 'Trenddashboard',
-    intro: 'Zoek, filter en sorteer elke kans. De score loopt van 0 tot 100.',
-    premiumLine: '5 premium kansen beschikbaar',
-    premiumCta: 'Bekijk abonnementen',
-    all: 'Alle',
-    views: { all: 'Alles', popular: 'Populair', new: 'Nieuw', fastest: 'Snelst groeiend' },
-    search: 'Zoek een kans of onderwerp',
-    sort: 'Sorteren',
-    sortScore: 'Hoogste score',
-    minScore: 'Minimale score',
-    onlyPro: 'Alleen premium',
-    none: 'Geen kansen gevonden met deze filters.',
-    reset: 'Filters wissen',
-    tiers: { high: 'Sterk', mid: 'Gemiddeld', low: 'Zwak' },
+    badge: 'Nieuw',
+    title: 'Zie wat morgen groeit.',
+    intro: 'Tasis Europe volgt vroeg groeiende marktsignalen en vertaalt ze naar een concreet verdienmodel.',
+    ctaPrimary: 'Bekijk alle trends',
+    ctaSecondary: 'Hoe het werkt',
+    topTitle: 'Sterkste kansen nu',
+    topIntro: 'De trends met de hoogste Tasis Opportunity Score deze week.',
+    allTitle: 'Alle trends',
+    allIntro: 'Filter op categorie en zie wat er speelt.',
+    score: 'Score',
+    growth: 'Groei',
+    pro: 'Pro',
+    free: 'Free',
+    open: 'Bekijk kans',
     sourcesWord: 'bronnen',
     updated: 'bijgewerkt',
-    open: 'Bekijk kans',
+    proTitle: 'Premium kansen',
+    proText: 'Vijf kansen zijn alleen voor Pro. Met Pro zie je alle analyses zonder limiet.',
+    proCta: 'Bekijk abonnementen',
+    howTitle: 'Hoe Tasis werkt',
+    how: [
+      { title: 'Centraal onderzoek', text: 'We volgen openbare bronnen en meten groei op meerdere plekken tegelijk.' },
+      { title: 'Score en verificatie', text: 'Elke kans krijgt een score van 0 tot 100, met het bewijs eronder.' },
+      { title: 'Verdienmodel erbij', text: 'Je ziet wat het kost, hoeveel tijd het vraagt en wat het kan opleveren.' },
+    ],
+    newsletterTitle: 'Elke week de sterkste signalen',
+    newsletterText: 'Eén mail per week met de trends die het snelst groeien.',
+    newsletterPlaceholder: 'Je e-mailadres',
+    newsletterCta: 'Aanmelden',
+    newsletterDone: 'Bedankt, je staat op de lijst.',
+    tiers: { high: 'Sterk', mid: 'Gemiddeld', low: 'Zwak' },
   },
   en: {
-    title: 'Trend dashboard',
-    intro: 'Search, filter and sort every opportunity. The score runs from 0 to 100.',
-    premiumLine: '5 premium opportunities available',
-    premiumCta: 'View plans',
-    all: 'All',
-    views: { all: 'All', popular: 'Popular', new: 'New', fastest: 'Fastest growing' },
-    search: 'Search an opportunity or topic',
-    sort: 'Sort by',
-    sortScore: 'Highest score',
-    minScore: 'Minimum score',
-    onlyPro: 'Premium only',
-    none: 'No opportunities match these filters.',
-    reset: 'Clear filters',
-    tiers: { high: 'Strong', mid: 'Average', low: 'Weak' },
+    badge: 'New',
+    title: 'See what grows tomorrow.',
+    intro: 'Tasis Europe tracks early market signals and turns them into a concrete business model.',
+    ctaPrimary: 'Browse all trends',
+    ctaSecondary: 'How it works',
+    topTitle: 'Strongest opportunities now',
+    topIntro: 'The trends with the highest Tasis Opportunity Score this week.',
+    allTitle: 'All trends',
+    allIntro: 'Filter by category and see what is moving.',
+    score: 'Score',
+    growth: 'Growth',
+    pro: 'Pro',
+    free: 'Free',
+    open: 'View opportunity',
     sourcesWord: 'sources',
     updated: 'updated',
-    open: 'View opportunity',
+    proTitle: 'Premium opportunities',
+    proText: 'Five opportunities are Pro only. With Pro you see every analysis without a limit.',
+    proCta: 'View plans',
+    howTitle: 'How Tasis works',
+    how: [
+      { title: 'Central research', text: 'We track public sources and measure growth across several places at once.' },
+      { title: 'Score and verification', text: 'Every opportunity gets a score from 0 to 100, with the evidence underneath.' },
+      { title: 'The business model', text: 'You see what it costs, how much time it takes and what it can bring in.' },
+    ],
+    newsletterTitle: 'The strongest signals, every week',
+    newsletterText: 'One email a week with the fastest growing trends.',
+    newsletterPlaceholder: 'Your email address',
+    newsletterCta: 'Subscribe',
+    newsletterDone: 'Thank you, you are on the list.',
+    tiers: { high: 'Strong', mid: 'Average', low: 'Weak' },
   },
 };
 
-export default function TrendsPage() {
-  const [lang, setLang] = useState<Lang>('en');
-  const [filter, setFilter] = useState('all');
-  const [view, setView] = useState('all');
-  const [query, setQuery] = useState('');
-  const [sort, setSort] = useState('score');
-  const [minScore, setMinScore] = useState(0);
-  const [onlyPro, setOnlyPro] = useState(false);
-
-  useEffect(() => {
-    const saved = localStorage.getItem('tasis-lang') as Lang | null;
-    if (saved) setLang(saved);
-  }, []);
+export default function HomePage() {
+  const { lang } = useLang();
+  const [cat, setCat] = useState('all');
+  const [sent, setSent] = useState(false);
 
   const t = ui[lang];
   const muted = 'text-slate-500 dark:text-slate-400';
   const card =
     'group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/5 transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-xl dark:border-slate-700 dark:bg-slate-900 dark:shadow-none';
-  const field =
-    'rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100';
   const chipIdle =
     'rounded-full border border-slate-300 px-3 py-1 text-xs text-slate-600 dark:border-slate-600 dark:text-slate-300';
   const chipActive =
     'rounded-full border border-emerald-500 bg-emerald-500 px-3 py-1 text-xs font-semibold text-white';
   const badgeGold =
     'rounded border border-amber-500/50 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-700 dark:border-amber-400/60 dark:text-amber-300';
-  const badgeGreen =
-    'rounded bg-emerald-500 px-2 py-1 text-xs font-semibold text-white';
+  const badgeGreen = 'rounded bg-emerald-500 px-2 py-1 text-xs font-semibold text-white';
 
   const cats = ['all', ...Array.from(new Set(trends.map((tr) => tr.cat.nl)))];
+  const shown = useMemo(
+    () => (cat === 'all' ? trends : trends.filter((tr) => tr.cat.nl === cat)),
+    [cat]
+  );
+  const top3 = trends.slice(0, 3);
 
-  const shown = useMemo(() => {
-    let list = [...trends];
-    if (view !== 'all') list = list.filter((tr) => tr.tag === view);
-    if (filter !== 'all') list = list.filter((tr) => tr.cat.nl === filter);
-    if (onlyPro) list = list.filter((tr) => tr.exclusive);
-    list = list.filter((tr) => tr.score >= minScore);
-    if (query.trim()) {
-      const q = query.trim().toLowerCase();
-      list = list.filter(
-        (tr) =>
-          tr.name.nl.toLowerCase().includes(q) ||
-          tr.name.en.toLowerCase().includes(q) ||
-          tr.hook.nl.toLowerCase().includes(q) ||
-          tr.hook.en.toLowerCase().includes(q)
-      );
-    }
-    list.sort((a, b) => b.score - a.score);
-    return list;
-  }, [filter, view, onlyPro, minScore, query, sort]);
+  const cardView = (tr: (typeof trends)[number]) => {
+    const tier = scoreTier(tr.score);
+    const tierLabel =
+      tr.score >= 75 ? t.tiers.high : tr.score >= 50 ? t.tiers.mid : t.tiers.low;
+    return (
+      <Link key={tr.slug} href={`/trends/${tr.slug}`} className={card}>
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex flex-col gap-2">
+            <span
+              className={`self-start rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${
+                catLabel[tr.cat.nl] ||
+                'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+              }`}
+            >
+              {tr.cat[lang]}
+            </span>
+            {tr.exclusive ? (
+              <span className={`self-start ${badgeGold}`}>{t.pro}</span>
+            ) : (
+              <span className={`self-start ${badgeGreen}`}>{t.free}</span>
+            )}
+          </div>
+
+          <div className="flex flex-col items-center">
+            <div
+              className="flex h-14 w-14 items-center justify-center rounded-full border-4"
+              style={{ borderColor: tier.color, color: tier.color }}
+            >
+              <span className="text-lg font-bold">{tr.score}</span>
+            </div>
+            <span className="mt-1 text-xs font-semibold" style={{ color: tier.color }}>
+              {tierLabel}
+            </span>
+          </div>
+        </div>
+
+        <h3 className="mt-5 text-xl font-bold leading-snug tracking-tight">{tr.name[lang]}</h3>
+
+        <p className="mt-2 text-base font-medium text-emerald-700 dark:text-emerald-400">
+          {tr.hook[lang]}
+        </p>
+
+        <div
+          className={`mt-5 flex items-center justify-between border-t border-slate-200 pt-4 text-xs dark:border-slate-700 ${muted}`}
+        >
+          <span>
+            {tr.sources} {t.sourcesWord} &middot; {t.updated} {tr.freshness}
+          </span>
+          <span className="font-semibold text-emerald-600 opacity-0 transition group-hover:opacity-100 dark:text-emerald-400">
+            {t.open} &rarr;
+          </span>
+        </div>
+      </Link>
+    );
+  };
 
   return (
     <main className="mx-auto max-w-5xl px-6 py-12">
-      <h1 className="text-3xl font-bold tracking-tight">{t.title}</h1>
-      <p className={`mt-3 max-w-2xl ${muted}`}>{t.intro}</p>
-
-      <Link
-        href="/pricing"
-        className="mt-6 inline-flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/60 bg-amber-500/10 px-4 py-3 text-sm dark:border-amber-400/60"
-      >
-        <span className="text-amber-700 dark:text-amber-300">&#128274;</span>
-        <span className="font-semibold">{t.premiumLine}</span>
-        <span className={`${muted} underline`}>{t.premiumCta}</span>
-      </Link>
-
-      <div className="mt-8 flex flex-wrap gap-2">
-        {(['all', 'popular', 'new', 'fastest'] as const).map((v) => (
-          <button
-            key={v}
-            onClick={() => setView(v)}
-            className={
-              view === v
-                ? 'rounded-full bg-emerald-500 px-4 py-1.5 text-xs font-semibold text-white'
-                : 'rounded-full border border-slate-300 px-4 py-1.5 text-xs text-slate-600 dark:border-slate-600 dark:text-slate-300'
-            }
+      <section className="max-w-3xl">
+        <span className="inline-block rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
+          {t.badge}
+        </span>
+        <h1 className="mt-5 text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl">
+          {t.title}
+        </h1>
+        <p className={`mt-5 text-lg ${muted}`}>{t.intro}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link
+            href="/trends"
+            className="rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:bg-emerald-600"
           >
-            {t.views[v]}
-          </button>
-        ))}
-      </div>
-
-      <div className="mt-4 flex flex-wrap gap-2">
-        {cats.map((c) => (
-          <button
-            key={c}
-            onClick={() => setFilter(c)}
-            className={filter === c ? chipActive : chipIdle}
+            {t.ctaPrimary}
+          </Link>
+          <Link
+            href="/about"
+            className="rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-emerald-500 dark:border-slate-600 dark:text-slate-200"
           >
-            {c === 'all' ? t.all : c}
-          </button>
-        ))}
-      </div>
-
-      <div className="mt-6 grid gap-3 md:grid-cols-4">
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={t.search}
-          className={field + ' md:col-span-2'}
-        />
-        <select
-          value={sort}
-          onChange={(e) => setSort(e.target.value)}
-          className={field}
-          aria-label={t.sort}
-        >
-          <option value="score">{t.sortScore}</option>
-        </select>
-        <label className={`flex items-center gap-2 text-sm ${muted}`}>
-          <input
-            type="checkbox"
-            checked={onlyPro}
-            onChange={(e) => setOnlyPro(e.target.checked)}
-            className="h-4 w-4 accent-emerald-500"
-          />
-          {t.onlyPro}
-        </label>
-      </div>
-
-      <div className="mt-3 flex flex-wrap items-center gap-3">
-        <label className={`text-sm ${muted}`}>
-          {t.minScore}: <span className="font-semibold">{minScore}</span>
-        </label>
-        <input
-          type="range"
-          min={0}
-          max={100}
-          step={5}
-          value={minScore}
-          onChange={(e) => setMinScore(Number(e.target.value))}
-          className="w-48 accent-emerald-500"
-        />
-        <button
-          onClick={() => {
-            setFilter('all');
-            setView('all');
-            setQuery('');
-            setMinScore(0);
-            setOnlyPro(false);
-          }}
-          className={`text-xs underline ${muted}`}
-        >
-          {t.reset}
-        </button>
-      </div>
-
-      {shown.length === 0 ? (
-        <p className={`mt-10 text-sm ${muted}`}>{t.none}</p>
-      ) : (
-        <div className="mt-6 grid gap-5 md:grid-cols-3">
-          {shown.map((tr) => {
-            const tier = scoreTier(tr.score);
-            const tierLabel =
-              tr.score >= 75 ? t.tiers.high : tr.score >= 50 ? t.tiers.mid : t.tiers.low;
-            return (
-              <Link key={tr.slug} href={`/trends/${tr.slug}`} className={card}>
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex flex-col gap-2">
-                    <span
-                      className={`self-start rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${
-                        catLabel[tr.cat.nl] ||
-                        'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
-                      }`}
-                    >
-                      {tr.cat[lang]}
-                    </span>
-                    {tr.exclusive ? (
-                      <span className={`self-start ${badgeGold}`}>Pro</span>
-                    ) : (
-                      <span className={`self-start ${badgeGreen}`}>Free</span>
-                    )}
-                  </div>
-
-                  <div className="flex flex-col items-center">
-                    <div
-                      className="flex h-14 w-14 items-center justify-center rounded-full border-4"
-                      style={{ borderColor: tier.color, color: tier.color }}
-                    >
-                      <span className="text-lg font-bold">{tr.score}</span>
-                    </div>
-                    <span className="mt-1 text-xs font-semibold" style={{ color: tier.color }}>
-                      {tierLabel}
-                    </span>
-                  </div>
-                </div>
-
-                <h2 className="mt-5 text-xl font-bold leading-snug tracking-tight">
-                  {tr.name[lang]}
-                </h2>
-
-                <p className="mt-2 text-base font-medium text-emerald-700 dark:text-emerald-400">
-                  {tr.hook[lang]}
-                </p>
-
-                <div
-                  className={`mt-5 flex items-center justify-between border-t border-slate-200 pt-4 text-xs dark:border-slate-700 ${muted}`}
-                >
-                  <span>
-                    {tr.sources} {t.sourcesWord} &middot; {t.updated} {tr.freshness}
-                  </span>
-                  <span className="font-semibold text-emerald-600 opacity-0 transition group-hover:opacity-100 dark:text-emerald-400">
-                    {t.open} &rarr;
-                  </span>
-                </div>
-              </Link>
-            );
-          })}
+            {t.ctaSecondary}
+          </Link>
         </div>
-      )}
+      </section>
+
+      <section className="mt-16">
+        <h2 className="text-2xl font-bold tracking-tight">{t.topTitle}</h2>
+        <p className={`mt-2 ${muted}`}>{t.topIntro}</p>
+        <div className="mt-6 grid gap-5 md:grid-cols-3">{top3.map(cardView)}</div>
+      </section>
+
+      <section className="mt-16">
+        <h2 className="text-2xl font-bold tracking-tight">{t.allTitle}</h2>
+        <p className={`mt-2 ${muted}`}>{t.allIntro}</p>
+
+        <div className="mt-5 flex flex-wrap gap-2">
+          {cats.map((c) => (
+            <button key={c} onClick={() => setCat(c)} className={cat === c ? chipActive : chipIdle}>
+              {c === 'all' ? (lang === 'nl' ? 'Alle' : 'All') : c}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-6 grid gap-5 md:grid-cols-3">{shown.map(cardView)}</div>
+      </section>
+
+      <section className="mt-16">
+        <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-amber-500/50 bg-amber-500/10 p-6">
+          <span className="text-amber-700 dark:text-amber-300">&#128274;</span>
+          <div className="flex-1">
+            <p className="font-semibold">{t.proTitle}</p>
+            <p className={`mt-1 text-sm ${muted}`}>{t.proText}</p>
+          </div>
+          <Link
+            href="/pricing"
+            className="rounded-lg border border-amber-500/60 px-4 py-2 text-sm font-semibold text-amber-700 dark:border-amber-400/60 dark:text-amber-300"
+          >
+            {t.proCta}
+          </Link>
+        </div>
+      </section>
+
+      <section className="mt-16">
+        <h2 className="text-2xl font-bold tracking-tight">{t.howTitle}</h2>
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
+          {t.how.map((h) => (
+            <div key={h.title} className={card + ' hover:translate-y-0 hover:shadow-md'}>
+              <p className="text-lg font-semibold">{h.title}</p>
+              <p className={`mt-2 text-sm ${muted}`}>{h.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-16">
+        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-md shadow-slate-900/5 dark:border-slate-700 dark:bg-slate-900 dark:shadow-none">
+          <h2 className="text-2xl font-bold tracking-tight">{t.newsletterTitle}</h2>
+          <p className={`mt-2 ${muted}`}>{t.newsletterText}</p>
+          {sent ? (
+            <p className="mt-5 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+              {t.newsletterDone}
+            </p>
+          ) : (
+            <form
+              className="mt-6 flex flex-wrap justify-center gap-3"
+              onSubmit={(e) => {
+                e.preventDefault();
+                setSent(true);
+              }}
+            >
+              <input
+                type="email"
+                required
+                placeholder={t.newsletterPlaceholder}
+                className="w-full max-w-xs rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+              />
+              <button
+                type="submit"
+                className="rounded-xl bg-emerald-500 px-5 py-2 text-sm font-semibold text-white transition hover:bg-emerald-600"
+              >
+                {t.newsletterCta}
+              </button>
+            </form>
+          )}
+        </div>
+      </section>
     </main>
   );
 }
