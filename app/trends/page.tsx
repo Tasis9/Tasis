@@ -14,6 +14,11 @@ const catLabel: Record<string, string> = {
   Automatisering: 'bg-indigo-500/10 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300',
 };
 
+const phaseNames = {
+  nl: { front: 'Koploper', early: 'Nu instappen', growing: 'Volop kans', saturated: 'Te laat voor instap' },
+  en: { front: 'Front runner', early: 'Enter now', growing: 'Wide open', saturated: 'Too late to enter' },
+};
+
 const trends = [
   { slug: 'ai-automatisering', name: { nl: 'AI-automatisering voor bedrijven', en: 'AI automation for businesses' }, cat: { nl: 'Automatisering', en: 'Automatisering' }, score: 93, phaseKey: 'early', hook: { nl: 'EUR 1.800 tot 4.500 per opdracht', en: 'EUR 1,800 to 4,500 per project' }, sources: 3, freshness: 'dec 2026', tag: 'fastest' },
   { slug: 'gta-6-shorts', name: { nl: 'GTA 6 Shortskanaal', en: 'GTA 6 Shorts channel' }, cat: { nl: 'Creators', en: 'Creators' }, score: 92, phaseKey: 'early', hook: { nl: 'EUR 500 tot 2.500 per maand', en: 'EUR 500 to 2,500 per month' }, sources: 3, freshness: 'dec 2026', tag: 'new' },
@@ -43,7 +48,6 @@ const ui = {
     onlyPro: 'Alleen Pro',
     none: 'Geen kansen gevonden met deze filters.',
     reset: 'Filters wissen',
-    tiers: { high: 'Sterk', mid: 'Gemiddeld', low: 'Zwak' },
     sourcesWord: 'bronnen',
     updated: 'bijgewerkt',
     open: 'Bekijk kans',
@@ -62,7 +66,6 @@ const ui = {
     onlyPro: 'Pro only',
     none: 'No opportunities match these filters.',
     reset: 'Clear filters',
-    tiers: { high: 'Strong', mid: 'Average', low: 'Weak' },
     sourcesWord: 'sources',
     updated: 'updated',
     open: 'View opportunity',
@@ -214,8 +217,8 @@ export default function TrendsPage() {
           {shown.map((tr) => {
             const tier = scoreTier(tr.score);
             const plan = planFor(tr.score, tr.phaseKey, tr.sources);
-            const tierLabel =
-              tr.score >= 75 ? t.tiers.high : tr.score >= 50 ? t.tiers.mid : t.tiers.low;
+            const phaseName =
+              phaseNames[lang][tr.phaseKey as keyof typeof phaseNames['nl']] || tr.phaseKey;
             return (
               <div key={tr.slug} className={card}>
                 <div className="flex flex-wrap items-start justify-between gap-4">
@@ -229,15 +232,15 @@ export default function TrendsPage() {
                   </span>
 
                   <div className="flex flex-none items-center gap-3">
-                    <div className="flex flex-col items-center">
+                    <div className="flex w-20 flex-col items-center">
                       <div
                         className="flex h-14 w-14 items-center justify-center rounded-full border-4"
                         style={{ borderColor: tier.color, color: tier.color }}
                       >
                         <span className="text-lg font-bold">{tr.score}</span>
                       </div>
-                      <span className="mt-1 text-xs font-semibold" style={{ color: tier.color }}>
-                        {tierLabel}
+                      <span className="mt-1 text-center text-xs font-semibold" style={{ color: tier.color }}>
+                        {phaseName}
                       </span>
                     </div>
 
