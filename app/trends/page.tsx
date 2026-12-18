@@ -16,7 +16,7 @@ const catLabel: Record<string, string> = {
 
 const trends = [
   { slug: 'ai-automatisering', name: { nl: 'AI-automatisering voor bedrijven', en: 'AI automation for businesses' }, cat: { nl: 'Automatisering', en: 'Automatisering' }, score: 93, phaseKey: 'early', growth: '+187%', hook: { nl: 'EUR 1.800 tot 4.500 per opdracht', en: 'EUR 1,800 to 4,500 per project' }, sources: 3, freshness: 'dec 2026', tag: 'fastest' },
-  { slug: 'gta-6-shorts', name: { nl: 'GTA 6 Shortskanaal', en: 'GTA 6 Shorts channel' }, cat: { nl: 'Creators', en: 'Creators' }, score: 92, phaseKey: 'early', growth: '+148%', hook: { nl: 'EUR 500 tot 2.500 per maand na zes maanden', en: 'EUR 500 to 2,500 per month after six months' }, sources: 3, freshness: 'dec 2026', tag: 'new' },
+  { slug: 'gta-6-shorts', name: { nl: 'GTA 6 Shortskanaal', en: 'GTA 6 Shorts channel' }, cat: { nl: 'Creators', en: 'Creators' }, score: 92, phaseKey: 'early', growth: '+148%', hook: { nl: 'EUR 500 tot 2.500 per maand', en: 'EUR 500 to 2,500 per month' }, sources: 3, freshness: 'dec 2026', tag: 'new' },
   { slug: 'ai-video-verkopen', name: { nl: 'AI-video als dienst', en: 'AI video as a service' }, cat: { nl: 'Technologie', en: 'Technologie' }, score: 88, phaseKey: 'growing', growth: '+121%', hook: { nl: 'EUR 200 tot 400 per video', en: 'EUR 200 to 400 per video' }, sources: 5, freshness: 'dec 2026', tag: 'new' },
   { slug: 'tiktok-shop-europa', name: { nl: 'TikTok Shop verkopen', en: 'Selling on TikTok Shop' }, cat: { nl: 'E-commerce', en: 'E-commerce' }, score: 86, phaseKey: 'early', growth: '+76%', hook: { nl: 'Commissie van 9 tot 18 procent', en: 'Commission of 9 to 18 percent' }, sources: 2, freshness: 'nov 2026', tag: 'new' },
   { slug: 'tweedehands-mode', name: { nl: 'Tweedehands mode', en: 'Pre-owned fashion' }, cat: { nl: 'Duurzaamheid', en: 'Duurzaamheid' }, score: 84, phaseKey: 'growing', growth: '+18%', hook: { nl: 'EUR 2.380 netto per maand', en: 'EUR 2,380 net per month' }, sources: 1, freshness: 'jul 2026', tag: 'popular' },
@@ -81,7 +81,7 @@ export default function TrendsPage() {
   const t = ui[lang];
   const muted = 'text-slate-500 dark:text-slate-400';
   const card =
-    'flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/5 transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-xl dark:border-slate-700 dark:bg-slate-900 dark:shadow-none';
+    'flex h-full min-h-[340px] flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/5 transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-xl dark:border-slate-700 dark:bg-slate-900 dark:shadow-none';
   const field =
     'rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100';
   const chipIdle =
@@ -210,7 +210,7 @@ export default function TrendsPage() {
       {shown.length === 0 ? (
         <p className={`mt-10 text-sm ${muted}`}>{t.none}</p>
       ) : (
-        <div className="mt-6 grid gap-5 md:grid-cols-3">
+        <div className="mt-6 grid items-stretch gap-5 md:grid-cols-3">
           {shown.map((tr) => {
             const tier = scoreTier(tr.score);
             const plan = planFor(tr.score, tr.phaseKey, tr.sources);
