@@ -231,8 +231,8 @@ export default function TrendsPage() {
                     {tr.cat[lang]}
                   </span>
 
-                  <div className="flex flex-none items-center gap-3">
-                    <div className="flex w-20 flex-col items-center">
+                  <div className="flex flex-none items-start gap-3">
+                    <div className="flex w-24 flex-col items-center">
                       <div
                         className="flex h-14 w-14 items-center justify-center rounded-full border-4"
                         style={{ borderColor: tier.color, color: tier.color }}
