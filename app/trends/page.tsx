@@ -12,35 +12,37 @@ const catLabel: Record<string, string> = {
   'E-commerce': 'bg-violet-500/10 text-violet-700 dark:bg-violet-500/10 dark:text-violet-300',
   Duurzaamheid: 'bg-teal-500/10 text-teal-700 dark:bg-teal-500/10 dark:text-teal-300',
   Wellness: 'bg-rose-500/10 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300',
+  Automatisering: 'bg-indigo-500/10 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300',
 };
 
 const trends = [
-  { slug: 'gta-6-shorts', name: { nl: 'GTA 6 Shortskanaal', en: 'GTA 6 Shorts channel' }, cat: { nl: 'Creators', en: 'Creators' }, score: 92, hook: { nl: 'EUR 500 tot 2.500 per maand na zes maanden', en: 'EUR 500 to 2,500 per month after six months' }, exclusive: true, sources: 4, freshness: 'dec 2026', tag: 'new' },
-  { slug: 'ai-video-verkopen', name: { nl: 'AI-video als dienst', en: 'AI video as a service' }, cat: { nl: 'Technologie', en: 'Technologie' }, score: 88, hook: { nl: 'EUR 200 tot 400 per video', en: 'EUR 200 to 400 per video' }, exclusive: true, sources: 12, freshness: 'dec 2026', tag: 'fastest' },
-  { slug: 'tiktok-shop-europa', name: { nl: 'TikTok Shop verkopen', en: 'Selling on TikTok Shop' }, cat: { nl: 'E-commerce', en: 'E-commerce' }, score: 86, hook: { nl: 'Commissie van 9 tot 18 procent', en: 'Commission of 9 to 18 percent' }, exclusive: true, sources: 6, freshness: 'nov 2026', tag: 'new' },
-  { slug: 'tweedehands-mode', name: { nl: 'Tweedehands mode', en: 'Pre-owned fashion' }, cat: { nl: 'Duurzaamheid', en: 'Duurzaamheid' }, score: 84, hook: { nl: 'EUR 2.380 netto per maand', en: 'EUR 2,380 net per month' }, exclusive: true, sources: 8, freshness: 'jul 2026', tag: 'popular' },
-  { slug: 'hervulbare-schoonmaak', name: { nl: 'Hervulbare schoonmaak', en: 'Refillable cleaning' }, cat: { nl: 'Duurzaamheid', en: 'Duurzaamheid' }, score: 81, hook: { nl: 'Duitsland groeit 14,5 procent per jaar', en: 'Germany grows 14.5 percent a year' }, exclusive: false, sources: 5, freshness: 'sep 2026', tag: 'popular' },
-  { slug: 'refurbished-inkopen', name: { nl: 'Refurbished doorverkopen', en: 'Reselling refurbished' }, cat: { nl: 'E-commerce', en: 'E-commerce' }, score: 79, hook: { nl: 'Brutomarge rond 38 procent', en: 'Gross margin around 38 percent' }, exclusive: false, sources: 7, freshness: 'okt 2026', tag: 'popular' },
-  { slug: 'somatische-wellness', name: { nl: 'Somatische wellness', en: 'Somatic wellness' }, cat: { nl: 'Wellness', en: 'Wellness' }, score: 76, hook: { nl: 'EUR 60 tot 120 per sessie', en: 'EUR 60 to 120 per session' }, exclusive: false, sources: 4, freshness: 'dec 2026', tag: 'fastest' },
+  { slug: 'ai-automatisering', name: { nl: 'AI-automatisering voor bedrijven', en: 'AI automation for businesses' }, cat: { nl: 'Automatisering', en: 'Automatisering' }, score: 93, growth: '+187%', hook: { nl: 'EUR 1.800 tot 4.500 per opdracht', en: 'EUR 1,800 to 4,500 per project' }, exclusive: true, sources: 3, freshness: 'dec 2026', tag: 'fastest' },
+  { slug: 'gta-6-shorts', name: { nl: 'GTA 6 Shortskanaal', en: 'GTA 6 Shorts channel' }, cat: { nl: 'Creators', en: 'Creators' }, score: 92, growth: '+148%', hook: { nl: 'EUR 500 tot 2.500 per maand na zes maanden', en: 'EUR 500 to 2,500 per month after six months' }, exclusive: true, sources: 4, freshness: 'dec 2026', tag: 'new' },
+  { slug: 'ai-video-verkopen', name: { nl: 'AI-video als dienst', en: 'AI video as a service' }, cat: { nl: 'Technologie', en: 'Technologie' }, score: 88, growth: '+121%', hook: { nl: 'EUR 200 tot 400 per video', en: 'EUR 200 to 400 per video' }, exclusive: true, sources: 12, freshness: 'dec 2026', tag: 'fastest' },
+  { slug: 'tiktok-shop-europa', name: { nl: 'TikTok Shop verkopen', en: 'Selling on TikTok Shop' }, cat: { nl: 'E-commerce', en: 'E-commerce' }, score: 86, growth: '+76%', hook: { nl: 'Commissie van 9 tot 18 procent', en: 'Commission of 9 to 18 percent' }, exclusive: true, sources: 6, freshness: 'nov 2026', tag: 'new' },
+  { slug: 'tweedehands-mode', name: { nl: 'Tweedehands mode', en: 'Pre-owned fashion' }, cat: { nl: 'Duurzaamheid', en: 'Duurzaamheid' }, score: 84, growth: '+18%', hook: { nl: 'EUR 2.380 netto per maand', en: 'EUR 2,380 net per month' }, exclusive: true, sources: 8, freshness: 'jul 2026', tag: 'popular' },
+  { slug: 'kinderspeelgoed', name: { nl: 'Educatief kinderspeelgoed', en: 'Educational kids toys' }, cat: { nl: 'E-commerce', en: 'E-commerce' }, score: 83, growth: '+231%', hook: { nl: 'Tien tot twintig euro winst per bestelling', en: 'Ten to twenty euro profit per order' }, exclusive: true, sources: 1, freshness: 'nov 2026', tag: 'fastest' },
+  { slug: 'hervulbare-schoonmaak', name: { nl: 'Hervulbare schoonmaak', en: 'Refillable cleaning' }, cat: { nl: 'Duurzaamheid', en: 'Duurzaamheid' }, score: 81, growth: '+10,4%', hook: { nl: 'Duitsland groeit 14,5 procent per jaar', en: 'Germany grows 14.5 percent a year' }, exclusive: false, sources: 5, freshness: 'sep 2026', tag: 'popular' },
+  { slug: 'betaalde-nieuwsbrief', name: { nl: 'Betaalde nieuwsbrief', en: 'Paid newsletter' }, cat: { nl: 'Creators', en: 'Creators' }, score: 80, growth: '+96%', hook: { nl: 'EUR 4.500 per maand bij 300 betalers', en: 'EUR 4,500 a month with 300 paying readers' }, exclusive: false, sources: 3, freshness: 'jun 2026', tag: 'popular' },
+  { slug: 'refurbished-inkopen', name: { nl: 'Refurbished doorverkopen', en: 'Reselling refurbished' }, cat: { nl: 'E-commerce', en: 'E-commerce' }, score: 79, growth: '+42%', hook: { nl: 'Brutomarge rond 38 procent', en: 'Gross margin around 38 percent' }, exclusive: false, sources: 1, freshness: 'okt 2026', tag: 'popular' },
+  { slug: 'somatische-wellness', name: { nl: 'Somatische wellness', en: 'Somatic wellness' }, cat: { nl: 'Wellness', en: 'Wellness' }, score: 76, growth: '+64%', hook: { nl: 'EUR 60 tot 120 per sessie', en: 'EUR 60 to 120 per session' }, exclusive: false, sources: 1, freshness: 'dec 2026', tag: 'fastest' },
 ];
 
 const ui = {
   nl: {
     title: 'Trenddashboard',
     intro: 'Zoek, filter en sorteer elke kans. De score loopt van 0 tot 100.',
-    premiumLine: '4 premium kansen beschikbaar',
+    premiumLine: '5 premium kansen beschikbaar',
     premiumCta: 'Bekijk abonnementen',
     all: 'Alle',
     views: { all: 'Alles', popular: 'Populair', new: 'Nieuw', fastest: 'Snelst groeiend' },
     search: 'Zoek een kans of onderwerp',
     sort: 'Sorteren',
     sortScore: 'Hoogste score',
-    sortGrowth: 'Snelste groei',
     minScore: 'Minimale score',
     onlyPro: 'Alleen premium',
     none: 'Geen kansen gevonden met deze filters.',
     reset: 'Filters wissen',
-    scoreLabel: 'Score',
     tiers: { high: 'Sterk', mid: 'Gemiddeld', low: 'Zwak' },
     sourcesWord: 'bronnen',
     updated: 'bijgewerkt',
@@ -49,19 +51,17 @@ const ui = {
   en: {
     title: 'Trend dashboard',
     intro: 'Search, filter and sort every opportunity. The score runs from 0 to 100.',
-    premiumLine: '4 premium opportunities available',
+    premiumLine: '5 premium opportunities available',
     premiumCta: 'View plans',
     all: 'All',
     views: { all: 'All', popular: 'Popular', new: 'New', fastest: 'Fastest growing' },
     search: 'Search an opportunity or topic',
     sort: 'Sort by',
     sortScore: 'Highest score',
-    sortGrowth: 'Fastest growth',
     minScore: 'Minimum score',
     onlyPro: 'Premium only',
     none: 'No opportunities match these filters.',
     reset: 'Clear filters',
-    scoreLabel: 'Score',
     tiers: { high: 'Strong', mid: 'Average', low: 'Weak' },
     sourcesWord: 'sources',
     updated: 'updated',
@@ -116,7 +116,7 @@ export default function TrendsPage() {
           tr.hook.en.toLowerCase().includes(q)
       );
     }
-    if (sort === 'score') list.sort((a, b) => b.score - a.score);
+    list.sort((a, b) => b.score - a.score);
     return list;
   }, [filter, view, onlyPro, minScore, query, sort]);
 
@@ -177,7 +177,6 @@ export default function TrendsPage() {
           aria-label={t.sort}
         >
           <option value="score">{t.sortScore}</option>
-          <option value="growth">{t.sortGrowth}</option>
         </select>
         <label className={`flex items-center gap-2 text-sm ${muted}`}>
           <input
@@ -231,7 +230,8 @@ export default function TrendsPage() {
                   <div className="flex flex-col gap-2">
                     <span
                       className={`self-start rounded px-2 py-1 text-xs font-semibold uppercase tracking-wide ${
-                        catLabel[tr.cat.nl] || 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                        catLabel[tr.cat.nl] ||
+                        'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
                       }`}
                     >
                       {tr.cat[lang]}
@@ -250,10 +250,7 @@ export default function TrendsPage() {
                     >
                       <span className="text-lg font-bold">{tr.score}</span>
                     </div>
-                    <span
-                      className="mt-1 text-xs font-semibold"
-                      style={{ color: tier.color }}
-                    >
+                    <span className="mt-1 text-xs font-semibold" style={{ color: tier.color }}>
                       {tierLabel}
                     </span>
                   </div>
