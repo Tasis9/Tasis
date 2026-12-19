@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { toolUrl } from '../theme';
 
 type Tool = {
   job: string;
@@ -56,7 +57,18 @@ export default function ToolList({ tools, nl, title, moreLabel }: Props) {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className={label}>{tool.job}</p>
-                  <p className="mt-1 text-base font-semibold">{tool.name}</p>
+                  {tool.source ? (
+                    <a
+                      href={toolUrl(tool.source.url)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-1 inline-block text-base font-semibold text-emerald-600 underline decoration-emerald-500/40 underline-offset-2 transition hover:decoration-emerald-500 dark:text-emerald-400"
+                    >
+                      {tool.name}
+                    </a>
+                  ) : (
+                    <p className="mt-1 text-base font-semibold">{tool.name}</p>
+                  )}
                 </div>
                 <button
                   type="button"
@@ -96,7 +108,7 @@ export default function ToolList({ tools, nl, title, moreLabel }: Props) {
                       {nl ? 'Prijs en voorwaarden' : 'Price and terms'}:{' '}
                       <a
                         className="text-emerald-600 underline dark:text-emerald-400"
-                        href={tool.source.url}
+                        href={toolUrl(tool.source.url)}
                         target="_blank"
                         rel="noreferrer"
                       >
