@@ -143,3 +143,17 @@ export const planClass: Record<Plan, string> = {
   starterPlus: 'rounded bg-emerald-500/15 px-2 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300',
   pro: 'rounded border border-amber-500/50 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-700 dark:border-amber-400/60 dark:text-amber-300',
 };
+
+// --- Affiliate-links op één plek ---
+// Zolang deze lijst leeg is, werken je gewone links. Zodra een programma is
+// goedgekeurd zet je hier één regel bij, en dan gaat elke link naar die tool
+// op de hele site automatisch via jouw affiliate-link.
+
+const affiliate: Record<string, string> = {
+  // 'https://www.canva.com/': 'https://partner.canva.com/jouw-id',
+  // 'https://www.capcut.com/': 'https://jouw-affiliate-link',
+};
+
+export function toolUrl(url: string): string {
+  return affiliate[url] || url;
+}
