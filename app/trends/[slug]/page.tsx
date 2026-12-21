@@ -823,9 +823,7 @@ export default function TrendDetail() {
             <span className="text-lg font-bold">{t.steps}</span>
             <span className={`text-xl font-light transition group-open:rotate-45 ${muted}`}>+</span>
           </summary>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                     <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                                <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                    <div className="mt-5 grid gap-4 sm:grid-cols-2">
             {money.steps.map((s: any, i: number) => (
               <div key={s.n || i} className={card}>
                 <div className="flex items-start gap-4">
