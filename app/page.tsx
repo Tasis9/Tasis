@@ -35,10 +35,26 @@ const ui = {
     howTitle: 'Hoe Tasis werkt',
     howIntro: 'Van signaal naar een verdienmodel waar je iets mee kunt, in vier stappen. De kaart hiernaast is een echt voorbeeld.',
     how: [
-      { n: '1', title: 'Wij vinden de kansen', text: 'We volgen Europese bronnen, marktplaatsen, webshops en communities, en laten losse pieken vallen. Elke kans krijgt een score uit fase, groei, moeite, startkosten en bronnen.' },
-      { n: '2', title: 'Wij rekenen het verdienmodel uit', text: 'Wat het kost, hoeveel uur per week het vraagt, wat het per maand kan opleveren en een stappenplan van acht stappen.' },
-      { n: '3', title: 'Wij leveren het gereedschap', text: 'Per kans de tools met de gratis en de betaalde versie naast elkaar, dus je ziet waar je niets betaalt en waar wel.' },
-      { n: '4', title: 'Wij tonen ons bewijs', text: 'Elke kans noemt zijn bronnen met een link, zodat je het zelf kunt natrekken, met de cijfers achter de score.' },
+      {
+        n: '1',
+        title: 'Wij zoeken de kansen voor je uit',
+        text: 'We volgen Europese bronnen, marktplaatsen, webshops en communities, en laten eenmalige pieken vallen. Elke kans krijgt een score van 0 tot 100, opgebouwd uit fase, groei, moeite, startkosten en het aantal bronnen. Je ziet precies hoe die score tot stand komt.',
+      },
+      {
+        n: '2',
+        title: 'Wij rekenen het verdienmodel door',
+        text: 'Bij elke kans staat wat je vooraf moet investeren, hoeveel uur per week het je kost, wat het per maand kan opleveren en in welke drie fasen dat opbouwt. Daar hoort een stappenplan van acht stappen bij, in de volgorde waarin je het aanpakt.',
+      },
+      {
+        n: '3',
+        title: 'Wij leveren de gereedschappen erbij',
+        text: 'Je kunt elke kans op twee manieren starten. De gratis route gebruikt alleen gratis programma\'s, zoals teken- en montageprogramma\'s, en kost je meer tijd per week. De betaalde route gebruikt programma\'s die geld kosten, zoals een eigen webshop of een betaald abonnement, en scheelt je meestal vijf tot tien uur per week. Ons advies is om altijd met de gratis route te beginnen en de betaalde pas aan te schaffen uit je eerste opbrengsten — zo blijf je zonder risico bezig. Bij elke tool staat wat hij kost, wat je ermee doet en of er een gratis versie is.',
+      },
+      {
+        n: '4',
+        title: 'Wij laten ons bewijs zien',
+        text: 'Geen cijfer zonder herkomst. Bij elke kans staan de bronnen met een link en de datum waarop we ze voor het laatst bijwerkten, zodat je het zelf kunt natrekken in plaats van ons op ons woord te geloven.',
+      },
     ],
     example: 'Voorbeeld',
     exampleNote: 'Zo ziet elke kaart eruit. De score komt uit fase, groei, moeite, startkosten en bronnen.',
@@ -63,10 +79,26 @@ const ui = {
     howTitle: 'How Tasis works',
     howIntro: 'From signal to a business model you can act on, in four steps. The card beside it is a real example.',
     how: [
-      { n: '1', title: 'We find the opportunities', text: 'We follow European sources, marketplaces, webshops and communities, and drop one-off spikes. Every opportunity gets a score from phase, growth, effort, startup cost and sources.' },
-      { n: '2', title: 'We work out the money model', text: 'What it costs, how many hours a week it takes, what it can bring in per month and a playbook of eight steps.' },
-      { n: '3', title: 'We hand you the tools', text: 'Per opportunity the tools with the free and the paid version side by side, so you see where you pay nothing and where you pay.' },
-      { n: '4', title: 'We show our evidence', text: 'Every opportunity names its sources with a link, so you can check it yourself, with the numbers behind the score.' },
+      {
+        n: '1',
+        title: 'We find the opportunities for you',
+        text: 'We follow European sources, marketplaces, webshops and communities, and drop one-off spikes. Every opportunity gets a score from 0 to 100, built from phase, growth, effort, startup cost and the number of sources. You see exactly how that score is made.',
+      },
+      {
+        n: '2',
+        title: 'We work out the money model',
+        text: 'Every opportunity shows what you invest upfront, how many hours a week it takes, what it can bring in per month and how that builds up in three phases. It comes with a playbook of eight steps, in the order you do them.',
+      },
+      {
+        n: '3',
+        title: 'We include the tools',
+        text: 'You can start every opportunity two ways. The free route uses only free tools, such as design and editing programmes, and takes more hours per week. The paid route uses tools that cost money, such as your own webshop or a paid subscription, and usually saves you five to ten hours a week. Our advice is to always start on the free route and only buy the paid tools out of your first earnings — that way you stay active without risk. Every tool lists what it costs, what you do with it and whether there is a free version.',
+      },
+      {
+        n: '4',
+        title: 'We show our evidence',
+        text: 'No figure without its origin. Every opportunity lists its sources with a link and the date we last updated them, so you can check it yourself instead of taking our word for it.',
+      },
     ],
     example: 'Example',
     exampleNote: 'This is what every card looks like. The score comes from phase, growth, effort, cost and sources.',
