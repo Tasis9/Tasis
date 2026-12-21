@@ -35,10 +35,10 @@ const ui = {
     howTitle: 'Hoe Tasis werkt',
     howIntro: 'Van signaal naar een verdienmodel waar je iets mee kunt, in vier stappen. De kaart hiernaast is een echt voorbeeld.',
     how: [
-      { n: '1', title: 'Wij vinden de kansen', level: 'Gratis', text: 'We volgen Europese bronnen, marktplaatsen, webshops en communities, en laten losse pieken vallen. Elke kans krijgt een score uit fase, groei, moeite, startkosten en bronnen.' },
-      { n: '2', title: 'Wij rekenen het verdienmodel uit', level: 'Starter', text: 'Wat het kost, hoeveel uur per week het vraagt, wat het per maand kan opleveren en een stappenplan van acht stappen.' },
-      { n: '3', title: 'Wij leveren het gereedschap', level: 'Starter Plus', text: 'Per kans de tools met de gratis en de betaalde versie naast elkaar, dus je ziet waar je niets betaalt en waar wel.' },
-      { n: '4', title: 'Wij tonen ons bewijs', level: 'Pro', text: 'Elke kans noemt zijn bronnen met een link, zodat je het zelf kunt natrekken, met de cijfers achter de score.' },
+      { n: '1', title: 'Wij vinden de kansen', text: 'We volgen Europese bronnen, marktplaatsen, webshops en communities, en laten losse pieken vallen. Elke kans krijgt een score uit fase, groei, moeite, startkosten en bronnen.' },
+      { n: '2', title: 'Wij rekenen het verdienmodel uit', text: 'Wat het kost, hoeveel uur per week het vraagt, wat het per maand kan opleveren en een stappenplan van acht stappen.' },
+      { n: '3', title: 'Wij leveren het gereedschap', text: 'Per kans de tools met de gratis en de betaalde versie naast elkaar, dus je ziet waar je niets betaalt en waar wel.' },
+      { n: '4', title: 'Wij tonen ons bewijs', text: 'Elke kans noemt zijn bronnen met een link, zodat je het zelf kunt natrekken, met de cijfers achter de score.' },
     ],
     example: 'Voorbeeld',
     exampleNote: 'Zo ziet elke kaart eruit. De score komt uit fase, groei, moeite, startkosten en bronnen.',
@@ -63,10 +63,10 @@ const ui = {
     howTitle: 'How Tasis works',
     howIntro: 'From signal to a business model you can act on, in four steps. The card beside it is a real example.',
     how: [
-      { n: '1', title: 'We find the opportunities', level: 'Free', text: 'We follow European sources, marketplaces, webshops and communities, and drop one-off spikes. Every opportunity gets a score from phase, growth, effort, startup cost and sources.' },
-      { n: '2', title: 'We work out the money model', level: 'Starter', text: 'What it costs, how many hours a week it takes, what it can bring in per month and a playbook of eight steps.' },
-      { n: '3', title: 'We hand you the tools', level: 'Starter Plus', text: 'Per opportunity the tools with the free and the paid version side by side, so you see where you pay nothing and where you pay.' },
-      { n: '4', title: 'We show our evidence', level: 'Pro', text: 'Every opportunity names its sources with a link, so you can check it yourself, with the numbers behind the score.' },
+      { n: '1', title: 'We find the opportunities', text: 'We follow European sources, marketplaces, webshops and communities, and drop one-off spikes. Every opportunity gets a score from phase, growth, effort, startup cost and sources.' },
+      { n: '2', title: 'We work out the money model', text: 'What it costs, how many hours a week it takes, what it can bring in per month and a playbook of eight steps.' },
+      { n: '3', title: 'We hand you the tools', text: 'Per opportunity the tools with the free and the paid version side by side, so you see where you pay nothing and where you pay.' },
+      { n: '4', title: 'We show our evidence', text: 'Every opportunity names its sources with a link, so you can check it yourself, with the numbers behind the score.' },
     ],
     example: 'Example',
     exampleNote: 'This is what every card looks like. The score comes from phase, growth, effort, cost and sources.',
@@ -201,12 +201,7 @@ export default function HomePage() {
                     {h.n}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <p className="text-lg font-semibold">{h.title}</p>
-                      <span className="rounded bg-slate-500/15 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
-                        {h.level}
-                      </span>
-                    </div>
+                    <p className="text-lg font-semibold">{h.title}</p>
                     <p className={`mt-2 text-sm ${muted}`}>{h.text}</p>
                   </div>
                 </div>
