@@ -33,30 +33,21 @@ const ui = {
     ctaPrimary: 'Bekijk alle trends',
     ctaSecondary: 'Hoe het werkt',
     howTitle: 'Hoe Tasis werkt',
-    howIntro: 'Van signaal naar een verdienmodel waar je iets mee kunt, in vier stappen.',
+    howIntro: 'Van signaal naar een verdienmodel waar je iets mee kunt, in vier stappen. De kaart hiernaast is een echt voorbeeld.',
     how: [
-      { n: '1', title: 'Wij vinden de kansen', text: 'We volgen Europese bronnen, marktplaatsen, webshops en communities, en laten losse pieken vallen. Elke kans krijgt een score uit fase, groei, moeite, startkosten en bronnen. Dit is gratis.', level: 'Gratis' },
-      { n: '2', title: 'Wij rekenen het verdienmodel uit', text: 'Wat het kost, hoeveel uur per week het vraagt, wat het per maand kan opleveren en een stappenplan van acht stappen.', level: 'Starter' },
-      { n: '3', title: 'Wij leveren het gereedschap', text: 'Per kans de tools met de gratis en de betaalde versie naast elkaar, dus je ziet waar je niets betaalt en waar wel.', level: 'Starter Plus' },
-      { n: '4', title: 'Wij tonen ons bewijs', text: 'Elke kans noemt zijn bronnen met een link, zodat je het zelf kunt natrekken, met de cijfers achter de score.', level: 'Pro' },
+      { n: '1', title: 'Wij vinden de kansen', level: 'Gratis', text: 'We volgen Europese bronnen, marktplaatsen, webshops en communities, en laten losse pieken vallen. Elke kans krijgt een score uit fase, groei, moeite, startkosten en bronnen.' },
+      { n: '2', title: 'Wij rekenen het verdienmodel uit', level: 'Starter', text: 'Wat het kost, hoeveel uur per week het vraagt, wat het per maand kan opleveren en een stappenplan van acht stappen.' },
+      { n: '3', title: 'Wij leveren het gereedschap', level: 'Starter Plus', text: 'Per kans de tools met de gratis en de betaalde versie naast elkaar, dus je ziet waar je niets betaalt en waar wel.' },
+      { n: '4', title: 'Wij tonen ons bewijs', level: 'Pro', text: 'Elke kans noemt zijn bronnen met een link, zodat je het zelf kunt natrekken, met de cijfers achter de score.' },
     ],
-    example: 'Voorbeeld van een kans',
-    exampleNote: 'Zo ziet elke kaart eruit. De score komt uit fase, groei, moeite, kosten en bronnen.',
-    topTitle: 'Sterkste kansen nu',
-    topIntro: 'De drie trends met de hoogste Tasis Opportunity Score. Alle elf staan op het dashboard.',
-    allCta: 'Bekijk alle elf trends',
+    example: 'Voorbeeld',
+    exampleNote: 'Zo ziet elke kaart eruit. De score komt uit fase, groei, moeite, startkosten en bronnen.',
     open: 'Bekijk kans',
     sourcesWord: 'bronnen',
     updated: 'bijgewerkt',
     proTitle: 'Gratis is de hele trend',
     proText: 'Je ziet altijd de score, de fase, het waarom en de risico\'s. Je betaalt voor het werk dat je anders zelf doet: het verdienmodel, het stappenplan, de tools en de bronnen.',
     proCta: 'Vergelijk de abonnementen',
-    whyTitle: 'Waarom Tasis',
-    why: [
-      { title: 'Wij kijken naar Europa', text: 'De grote platforms komen uit Amerika en dekken onze markt dun. Wij volgen wat hier speelt.' },
-      { title: 'Wij noemen onze bronnen', text: 'Geen cijfer zonder herkomst. Je kunt alles zelf controleren in plaats van ons op ons woord te geloven.' },
-      { title: 'Wij beloven niets wat we niet weten', text: 'Bedragen zijn bandbreedtes, geen garantie. Waar iets onzeker is, zeggen we dat.' },
-    ],
     newsletterTitle: 'Elke week de sterkste signalen',
     newsletterText: 'Eén mail per week met de trends die het snelst groeien.',
     newsletterPlaceholder: 'Je e-mailadres',
@@ -70,30 +61,21 @@ const ui = {
     ctaPrimary: 'Browse all trends',
     ctaSecondary: 'How it works',
     howTitle: 'How Tasis works',
-    howIntro: 'From signal to a business model you can act on, in four steps.',
+    howIntro: 'From signal to a business model you can act on, in four steps. The card beside it is a real example.',
     how: [
-      { n: '1', title: 'We find the opportunities', text: 'We follow European sources, marketplaces, webshops and communities, and drop one-off spikes. Every opportunity gets a score from phase, growth, effort, startup cost and sources. This is free.', level: 'Free' },
-      { n: '2', title: 'We work out the money model', text: 'What it costs, how many hours a week it takes, what it can bring in per month and a playbook of eight steps.', level: 'Starter' },
-      { n: '3', title: 'We hand you the tools', text: 'Per opportunity the tools with the free and the paid version side by side, so you see where you pay nothing and where you pay.', level: 'Starter Plus' },
-      { n: '4', title: 'We show our evidence', text: 'Every opportunity names its sources with a link, so you can check it yourself, with the numbers behind the score.', level: 'Pro' },
+      { n: '1', title: 'We find the opportunities', level: 'Free', text: 'We follow European sources, marketplaces, webshops and communities, and drop one-off spikes. Every opportunity gets a score from phase, growth, effort, startup cost and sources.' },
+      { n: '2', title: 'We work out the money model', level: 'Starter', text: 'What it costs, how many hours a week it takes, what it can bring in per month and a playbook of eight steps.' },
+      { n: '3', title: 'We hand you the tools', level: 'Starter Plus', text: 'Per opportunity the tools with the free and the paid version side by side, so you see where you pay nothing and where you pay.' },
+      { n: '4', title: 'We show our evidence', level: 'Pro', text: 'Every opportunity names its sources with a link, so you can check it yourself, with the numbers behind the score.' },
     ],
-    example: 'Example of an opportunity',
+    example: 'Example',
     exampleNote: 'This is what every card looks like. The score comes from phase, growth, effort, cost and sources.',
-    topTitle: 'Strongest opportunities now',
-    topIntro: 'The three trends with the highest Tasis Opportunity Score. All eleven are on the dashboard.',
-    allCta: 'View all eleven trends',
     open: 'View opportunity',
     sourcesWord: 'sources',
     updated: 'updated',
     proTitle: 'Free is the full trend',
     proText: 'You always see the score, the phase, the reasoning and the risks. You pay for the work you would otherwise do yourself: the money model, the playbook, the tools and the sources.',
     proCta: 'Compare the plans',
-    whyTitle: 'Why Tasis',
-    why: [
-      { title: 'We look at Europe', text: 'The big platforms come from the US and cover our market thinly. We follow what happens here.' },
-      { title: 'We name our sources', text: 'No figure without its origin. You can check it all yourself instead of taking our word for it.' },
-      { title: 'We promise nothing we do not know', text: 'Amounts are ranges, not a guarantee. Where something is uncertain, we say so.' },
-    ],
     newsletterTitle: 'The strongest signals, every week',
     newsletterText: 'One email a week with the fastest growing trends.',
     newsletterPlaceholder: 'Your email address',
@@ -207,10 +189,13 @@ export default function HomePage() {
         <h2 className="text-2xl font-bold tracking-tight">{t.howTitle}</h2>
         <p className={`mt-2 max-w-2xl ${muted}`}>{t.howIntro}</p>
 
-        <div className="mt-6 grid gap-5 lg:grid-cols-5">
-          <div className="space-y-4 lg:col-span-3">
+        <div className="mt-8 grid gap-10 lg:grid-cols-5">
+          <div className="lg:col-span-3">
             {t.how.map((h) => (
-              <div key={h.n} className={card + ' flex-row'}>
+              <div
+                key={h.n}
+                className="border-t border-slate-200 py-5 first:border-t-0 first:pt-0 dark:border-slate-700"
+              >
                 <div className="flex items-start gap-4">
                   <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-emerald-500/15 text-sm font-bold text-emerald-700 dark:text-emerald-300">
                     {h.n}
@@ -237,20 +222,17 @@ export default function HomePage() {
             <p className={`mt-3 text-xs ${muted}`}>{t.exampleNote}</p>
           </div>
         </div>
-      </section>
 
-      <section className="mt-16">
-        <h2 className="text-2xl font-bold tracking-tight">{t.topTitle}</h2>
-        <p className={`mt-2 ${muted}`}>{t.topIntro}</p>
-        <div className="mt-6 grid items-stretch gap-5 md:grid-cols-3">
+        <div className="mt-12 grid items-stretch gap-5 md:grid-cols-3">
           {trends.slice(1).map(cardView)}
         </div>
+
         <div className="mt-6">
           <Link
             href="/trends"
             className="inline-block rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-emerald-500 dark:border-slate-600 dark:text-slate-200"
           >
-            {t.allCta} &rarr;
+            {t.ctaPrimary} &rarr;
           </Link>
         </div>
       </section>
@@ -268,18 +250,6 @@ export default function HomePage() {
           >
             {t.proCta}
           </Link>
-        </div>
-      </section>
-
-      <section className="mt-16">
-        <h2 className="text-2xl font-bold tracking-tight">{t.whyTitle}</h2>
-        <div className="mt-6 grid items-stretch gap-5 md:grid-cols-3">
-          {t.why.map((w) => (
-            <div key={w.title} className={card}>
-              <p className="text-lg font-semibold">{w.title}</p>
-              <p className={`mt-2 text-sm ${muted}`}>{w.text}</p>
-            </div>
-          ))}
         </div>
       </section>
 
