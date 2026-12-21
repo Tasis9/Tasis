@@ -72,7 +72,7 @@ export default function SiteHeader() {
               </span>
             </span>
             <span className={`text-xs ${muted}`}>
-              {nl ? 'Zie wat morgen groeit.' : 'See what grows tomorrow.'}
+              {nl ? 'Van trend naar verdienmodel.' : 'From trend to business model.'}
             </span>
           </span>
         </Link>
