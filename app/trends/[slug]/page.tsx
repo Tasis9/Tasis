@@ -805,7 +805,7 @@ export default function TrendDetail() {
 
       {/* De rest: inklapbaar */}
       <div className="mt-12 space-y-4">
-        <details className={card + ' group'}>
+        <details open className={card + ' group'}>
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
             <span className="text-lg font-bold">{t.steps}</span>
             <span className={`text-xl font-light transition group-open:rotate-45 ${muted}`}>+</span>
@@ -864,7 +864,7 @@ export default function TrendDetail() {
           <p className="mt-5 text-sm">{trend.audience[lang]}</p>
         </details>
 
-        <details className={card + ' group'}>
+        <details open className={card + ' group'}>
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
             <span className="text-lg font-bold">{t.tools}</span>
             <span className={`text-xl font-light transition group-open:rotate-45 ${muted}`}>+</span>
