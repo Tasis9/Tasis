@@ -2,7 +2,7 @@ export const theme = {
   brand: {
     name: 'Tasis',
     suffix: 'Europe',
-    tagline: { nl: 'Zie wat morgen groeit.', en: 'See what grows tomorrow.' },
+    tagline: { nl: 'Van trend naar verdienmodel.', en: 'From trend to business model.' },
   },
 
   colors: {
