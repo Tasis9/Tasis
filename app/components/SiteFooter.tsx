@@ -28,7 +28,7 @@ export default function SiteFooter() {
               </span>
             </p>
             <p className={`mt-2 text-sm ${muted}`}>
-              {nl ? 'Van trend naar verdienmodel.' : 'From trend to business model.'}
+              {nl ? 'Van trend naar verdienmodel' : 'From trend to business model'}
             </p>
             <p className={`mt-4 text-sm ${muted}`}>
               {nl
