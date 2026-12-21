@@ -28,7 +28,7 @@ const trends = [
 const ui = {
   nl: {
     badge: 'Nieuw',
-    title: 'Van trend naar verdienmodel.',
+    title: 'Van trend naar verdienmodel',
     intro: 'Tasis Europe volgt vroeg groeiende marktsignalen en vertaalt ze naar een concreet verdienmodel. Elf kansen, met het bewijs eronder.',
     ctaPrimary: 'Bekijk alle trends',
     ctaSecondary: 'Hoe het werkt',
@@ -72,7 +72,7 @@ const ui = {
   },
   en: {
     badge: 'New',
-    title: 'From trend to business model.',
+    title: 'From trend to business model',
     intro: 'Tasis Europe tracks early market signals and turns them into a concrete business model. Eleven opportunities, with the evidence underneath.',
     ctaPrimary: 'Browse all trends',
     ctaSecondary: 'How it works',
