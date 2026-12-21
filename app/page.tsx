@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { scoreTier, planFor, planLabel, planClass } from './theme';
 import { useLang } from './components/LanguageProvider';
@@ -23,38 +23,39 @@ const trends = [
   { slug: 'ai-automatisering', name: { nl: 'AI-automatisering voor bedrijven', en: 'AI automation for businesses' }, cat: { nl: 'Automatisering', en: 'Automatisering' }, score: 93, phaseKey: 'early', hook: { nl: 'EUR 1.800 tot 4.500 per opdracht', en: 'EUR 1,800 to 4,500 per project' }, sources: 3, freshness: 'dec 2026', tag: 'fastest' },
   { slug: 'gta-6-shorts', name: { nl: 'GTA 6 Shortskanaal', en: 'GTA 6 Shorts channel' }, cat: { nl: 'Creators', en: 'Creators' }, score: 92, phaseKey: 'early', hook: { nl: 'EUR 500 tot 2.500 per maand', en: 'EUR 500 to 2,500 per month' }, sources: 3, freshness: 'dec 2026', tag: 'new' },
   { slug: 'ai-video-verkopen', name: { nl: 'AI-video als dienst', en: 'AI video as a service' }, cat: { nl: 'Technologie', en: 'Technologie' }, score: 88, phaseKey: 'growing', hook: { nl: 'EUR 200 tot 400 per video', en: 'EUR 200 to 400 per video' }, sources: 5, freshness: 'dec 2026', tag: 'new' },
-  { slug: 'tiktok-shop-europa', name: { nl: 'TikTok Shop verkopen', en: 'Selling on TikTok Shop' }, cat: { nl: 'E-commerce', en: 'E-commerce' }, score: 86, phaseKey: 'early', hook: { nl: 'Commissie van 9 tot 18 procent', en: 'Commission of 9 to 18 percent' }, sources: 2, freshness: 'nov 2026', tag: 'new' },
-  { slug: 'tweedehands-mode', name: { nl: 'Tweedehands mode', en: 'Pre-owned fashion' }, cat: { nl: 'Duurzaamheid', en: 'Duurzaamheid' }, score: 84, phaseKey: 'growing', hook: { nl: 'EUR 2.380 netto per maand', en: 'EUR 2,380 net per month' }, sources: 1, freshness: 'jul 2026', tag: 'popular' },
-  { slug: 'kinderspeelgoed', name: { nl: 'Educatief kinderspeelgoed', en: 'Educational kids toys' }, cat: { nl: 'E-commerce', en: 'E-commerce' }, score: 83, phaseKey: 'growing', hook: { nl: 'Tien tot twintig euro winst per bestelling', en: 'Ten to twenty euro profit per order' }, sources: 1, freshness: 'nov 2026', tag: 'fastest' },
-  { slug: 'muziek-ai-persona', name: { nl: 'Muziek AI persona', en: 'Music AI persona' }, cat: { nl: 'Creators', en: 'Creators' }, score: 82, phaseKey: 'growing', hook: { nl: 'EUR 0,003 tot 0,005 per stream', en: 'EUR 0.003 to 0.005 per stream' }, sources: 3, freshness: 'dec 2026', tag: 'new' },
-  { slug: 'hervulbare-schoonmaak', name: { nl: 'Hervulbare schoonmaak', en: 'Refillable cleaning' }, cat: { nl: 'Duurzaamheid', en: 'Duurzaamheid' }, score: 81, phaseKey: 'growing', hook: { nl: 'Duitsland groeit 14,5 procent per jaar', en: 'Germany grows 14.5 percent a year' }, sources: 1, freshness: 'sep 2026', tag: 'popular' },
-  { slug: 'betaalde-nieuwsbrief', name: { nl: 'Betaalde nieuwsbrief', en: 'Paid newsletter' }, cat: { nl: 'Creators', en: 'Creators' }, score: 80, phaseKey: 'growing', hook: { nl: 'EUR 4.500 per maand bij 300 betalers', en: 'EUR 4,500 a month with 300 paying readers' }, sources: 3, freshness: 'jun 2026', tag: 'popular' },
-  { slug: 'refurbished-inkopen', name: { nl: 'Refurbished doorverkopen', en: 'Reselling refurbished' }, cat: { nl: 'E-commerce', en: 'E-commerce' }, score: 79, phaseKey: 'saturated', hook: { nl: 'Brutomarge rond 38 procent', en: 'Gross margin around 38 percent' }, sources: 1, freshness: 'okt 2026', tag: 'popular' },
-  { slug: 'somatische-wellness', name: { nl: 'Somatische wellness', en: 'Somatic wellness' }, cat: { nl: 'Wellness', en: 'Wellness' }, score: 76, phaseKey: 'early', hook: { nl: 'EUR 60 tot 120 per sessie', en: 'EUR 60 to 120 per session' }, sources: 1, freshness: 'dec 2026', tag: 'fastest' },
 ];
 
 const ui = {
   nl: {
     badge: 'Nieuw',
     title: 'Zie wat morgen groeit.',
-    intro: 'Tasis Europe volgt vroeg groeiende marktsignalen en vertaalt ze naar een concreet verdienmodel.',
+    intro: 'Tasis Europe volgt vroeg groeiende marktsignalen en vertaalt ze naar een concreet verdienmodel. Elf kansen, met het bewijs eronder.',
     ctaPrimary: 'Bekijk alle trends',
     ctaSecondary: 'Hoe het werkt',
+    howTitle: 'Hoe Tasis werkt',
+    howIntro: 'Van signaal naar een verdienmodel waar je iets mee kunt, in vier stappen.',
+    how: [
+      { n: '1', title: 'Wij vinden de kansen', text: 'We volgen Europese bronnen, marktplaatsen, webshops en communities, en laten losse pieken vallen. Elke kans krijgt een score uit fase, groei, moeite, startkosten en bronnen. Dit is gratis.', level: 'Gratis' },
+      { n: '2', title: 'Wij rekenen het verdienmodel uit', text: 'Wat het kost, hoeveel uur per week het vraagt, wat het per maand kan opleveren en een stappenplan van acht stappen.', level: 'Starter' },
+      { n: '3', title: 'Wij leveren het gereedschap', text: 'Per kans de tools met de gratis en de betaalde versie naast elkaar, dus je ziet waar je niets betaalt en waar wel.', level: 'Starter Plus' },
+      { n: '4', title: 'Wij tonen ons bewijs', text: 'Elke kans noemt zijn bronnen met een link, zodat je het zelf kunt natrekken, met de cijfers achter de score.', level: 'Pro' },
+    ],
+    example: 'Voorbeeld van een kans',
+    exampleNote: 'Zo ziet elke kaart eruit. De score komt uit fase, groei, moeite, kosten en bronnen.',
     topTitle: 'Sterkste kansen nu',
-    topIntro: 'De trends met de hoogste Tasis Opportunity Score deze week.',
-    allTitle: 'Alle trends',
-    allIntro: 'Filter op categorie en zie wat er speelt.',
+    topIntro: 'De drie trends met de hoogste Tasis Opportunity Score. Alle elf staan op het dashboard.',
+    allCta: 'Bekijk alle elf trends',
     open: 'Bekijk kans',
     sourcesWord: 'bronnen',
     updated: 'bijgewerkt',
-    proTitle: 'Premium kansen',
-    proText: 'Zes kansen zijn alleen voor Pro. Met Pro zie je alle analyses zonder limiet.',
-    proCta: 'Bekijk abonnementen',
-    howTitle: 'Hoe Tasis werkt',
-    how: [
-      { title: 'Centraal onderzoek', text: 'We volgen openbare bronnen en meten groei op meerdere plekken tegelijk.' },
-      { title: 'Score en verificatie', text: 'Elke kans krijgt een score van 0 tot 100, met het bewijs eronder.' },
-      { title: 'Verdienmodel erbij', text: 'Je ziet wat het kost, hoeveel tijd het vraagt en wat het kan opleveren.' },
+    proTitle: 'Gratis is de hele trend',
+    proText: 'Je ziet altijd de score, de fase, het waarom en de risico\'s. Je betaalt voor het werk dat je anders zelf doet: het verdienmodel, het stappenplan, de tools en de bronnen.',
+    proCta: 'Vergelijk de abonnementen',
+    whyTitle: 'Waarom Tasis',
+    why: [
+      { title: 'Wij kijken naar Europa', text: 'De grote platforms komen uit Amerika en dekken onze markt dun. Wij volgen wat hier speelt.' },
+      { title: 'Wij noemen onze bronnen', text: 'Geen cijfer zonder herkomst. Je kunt alles zelf controleren in plaats van ons op ons woord te geloven.' },
+      { title: 'Wij beloven niets wat we niet weten', text: 'Bedragen zijn bandbreedtes, geen garantie. Waar iets onzeker is, zeggen we dat.' },
     ],
     newsletterTitle: 'Elke week de sterkste signalen',
     newsletterText: 'Eén mail per week met de trends die het snelst groeien.',
@@ -65,24 +66,33 @@ const ui = {
   en: {
     badge: 'New',
     title: 'See what grows tomorrow.',
-    intro: 'Tasis Europe tracks early market signals and turns them into a concrete business model.',
+    intro: 'Tasis Europe tracks early market signals and turns them into a concrete business model. Eleven opportunities, with the evidence underneath.',
     ctaPrimary: 'Browse all trends',
     ctaSecondary: 'How it works',
+    howTitle: 'How Tasis works',
+    howIntro: 'From signal to a business model you can act on, in four steps.',
+    how: [
+      { n: '1', title: 'We find the opportunities', text: 'We follow European sources, marketplaces, webshops and communities, and drop one-off spikes. Every opportunity gets a score from phase, growth, effort, startup cost and sources. This is free.', level: 'Free' },
+      { n: '2', title: 'We work out the money model', text: 'What it costs, how many hours a week it takes, what it can bring in per month and a playbook of eight steps.', level: 'Starter' },
+      { n: '3', title: 'We hand you the tools', text: 'Per opportunity the tools with the free and the paid version side by side, so you see where you pay nothing and where you pay.', level: 'Starter Plus' },
+      { n: '4', title: 'We show our evidence', text: 'Every opportunity names its sources with a link, so you can check it yourself, with the numbers behind the score.', level: 'Pro' },
+    ],
+    example: 'Example of an opportunity',
+    exampleNote: 'This is what every card looks like. The score comes from phase, growth, effort, cost and sources.',
     topTitle: 'Strongest opportunities now',
-    topIntro: 'The trends with the highest Tasis Opportunity Score this week.',
-    allTitle: 'All trends',
-    allIntro: 'Filter by category and see what is moving.',
+    topIntro: 'The three trends with the highest Tasis Opportunity Score. All eleven are on the dashboard.',
+    allCta: 'View all eleven trends',
     open: 'View opportunity',
     sourcesWord: 'sources',
     updated: 'updated',
-    proTitle: 'Premium opportunities',
-    proText: 'Six opportunities are Pro only. With Pro you see every analysis without a limit.',
-    proCta: 'View plans',
-    howTitle: 'How Tasis works',
-    how: [
-      { title: 'Central research', text: 'We track public sources and measure growth across several places at once.' },
-      { title: 'Score and verification', text: 'Every opportunity gets a score from 0 to 100, with the evidence underneath.' },
-      { title: 'The business model', text: 'You see what it costs, how much time it takes and what it can bring in.' },
+    proTitle: 'Free is the full trend',
+    proText: 'You always see the score, the phase, the reasoning and the risks. You pay for the work you would otherwise do yourself: the money model, the playbook, the tools and the sources.',
+    proCta: 'Compare the plans',
+    whyTitle: 'Why Tasis',
+    why: [
+      { title: 'We look at Europe', text: 'The big platforms come from the US and cover our market thinly. We follow what happens here.' },
+      { title: 'We name our sources', text: 'No figure without its origin. You can check it all yourself instead of taking our word for it.' },
+      { title: 'We promise nothing we do not know', text: 'Amounts are ranges, not a guarantee. Where something is uncertain, we say so.' },
     ],
     newsletterTitle: 'The strongest signals, every week',
     newsletterText: 'One email a week with the fastest growing trends.',
@@ -94,24 +104,12 @@ const ui = {
 
 export default function HomePage() {
   const { lang } = useLang();
-  const [cat, setCat] = useState('all');
   const [sent, setSent] = useState(false);
 
   const t = ui[lang];
   const muted = 'text-slate-500 dark:text-slate-400';
   const card =
     'flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-md shadow-slate-900/5 transition hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-xl dark:border-slate-700 dark:bg-slate-900 dark:shadow-none';
-  const chipIdle =
-    'rounded-full border border-slate-300 px-3 py-1 text-xs text-slate-600 dark:border-slate-600 dark:text-slate-300';
-  const chipActive =
-    'rounded-full border border-emerald-500 bg-emerald-500 px-3 py-1 text-xs font-semibold text-white';
-
-  const cats = ['all', ...Array.from(new Set(trends.map((tr) => tr.cat.nl)))];
-  const shown = useMemo(
-    () => (cat === 'all' ? trends : trends.filter((tr) => tr.cat.nl === cat)),
-    [cat]
-  );
-  const top3 = trends.slice(0, 3);
 
   const cardView = (tr: (typeof trends)[number]) => {
     const tier = scoreTier(tr.score);
@@ -197,7 +195,7 @@ export default function HomePage() {
             {t.ctaPrimary}
           </Link>
           <Link
-            href="/about"
+            href="#hoe"
             className="rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-emerald-500 dark:border-slate-600 dark:text-slate-200"
           >
             {t.ctaSecondary}
@@ -205,25 +203,56 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mt-16">
-        <h2 className="text-2xl font-bold tracking-tight">{t.topTitle}</h2>
-        <p className={`mt-2 ${muted}`}>{t.topIntro}</p>
-        <div className="mt-6 grid items-stretch gap-5 md:grid-cols-3">{top3.map(cardView)}</div>
+      <section id="hoe" className="mt-16">
+        <h2 className="text-2xl font-bold tracking-tight">{t.howTitle}</h2>
+        <p className={`mt-2 max-w-2xl ${muted}`}>{t.howIntro}</p>
+
+        <div className="mt-6 grid gap-5 lg:grid-cols-5">
+          <div className="space-y-4 lg:col-span-3">
+            {t.how.map((h) => (
+              <div key={h.n} className={card + ' flex-row'}>
+                <div className="flex items-start gap-4">
+                  <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-emerald-500/15 text-sm font-bold text-emerald-700 dark:text-emerald-300">
+                    {h.n}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="text-lg font-semibold">{h.title}</p>
+                      <span className="rounded bg-slate-500/15 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                        {h.level}
+                      </span>
+                    </div>
+                    <p className={`mt-2 text-sm ${muted}`}>{h.text}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="lg:col-span-2">
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              {t.example}
+            </p>
+            <div className="mt-3">{cardView(trends[0])}</div>
+            <p className={`mt-3 text-xs ${muted}`}>{t.exampleNote}</p>
+          </div>
+        </div>
       </section>
 
       <section className="mt-16">
-        <h2 className="text-2xl font-bold tracking-tight">{t.allTitle}</h2>
-        <p className={`mt-2 ${muted}`}>{t.allIntro}</p>
-
-        <div className="mt-5 flex flex-wrap gap-2">
-          {cats.map((c) => (
-            <button key={c} onClick={() => setCat(c)} className={cat === c ? chipActive : chipIdle}>
-              {c === 'all' ? (lang === 'nl' ? 'Alle' : 'All') : c}
-            </button>
-          ))}
+        <h2 className="text-2xl font-bold tracking-tight">{t.topTitle}</h2>
+        <p className={`mt-2 ${muted}`}>{t.topIntro}</p>
+        <div className="mt-6 grid items-stretch gap-5 md:grid-cols-3">
+          {trends.slice(1).map(cardView)}
         </div>
-
-        <div className="mt-6 grid items-stretch gap-5 md:grid-cols-3">{shown.map(cardView)}</div>
+        <div className="mt-6">
+          <Link
+            href="/trends"
+            className="inline-block rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-emerald-500 dark:border-slate-600 dark:text-slate-200"
+          >
+            {t.allCta} &rarr;
+          </Link>
+        </div>
       </section>
 
       <section className="mt-16">
@@ -243,12 +272,12 @@ export default function HomePage() {
       </section>
 
       <section className="mt-16">
-        <h2 className="text-2xl font-bold tracking-tight">{t.howTitle}</h2>
+        <h2 className="text-2xl font-bold tracking-tight">{t.whyTitle}</h2>
         <div className="mt-6 grid items-stretch gap-5 md:grid-cols-3">
-          {t.how.map((h) => (
-            <div key={h.title} className={card}>
-              <p className="text-lg font-semibold">{h.title}</p>
-              <p className={`mt-2 text-sm ${muted}`}>{h.text}</p>
+          {t.why.map((w) => (
+            <div key={w.title} className={card}>
+              <p className="text-lg font-semibold">{w.title}</p>
+              <p className={`mt-2 text-sm ${muted}`}>{w.text}</p>
             </div>
           ))}
         </div>
