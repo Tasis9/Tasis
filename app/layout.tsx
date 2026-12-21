@@ -5,7 +5,7 @@ import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
 
 export const metadata: Metadata = {
-  title: 'Tasis Europe - From trend to business model.',
+  title: 'Tasis Europe - From trend to business model',
   description:
     'Tasis Europe brengt vroeg groeiende marktsignalen uit Europa, commerciele kansen en het verdienmodel erachter samen.',
 };
