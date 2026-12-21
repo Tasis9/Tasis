@@ -2,7 +2,7 @@ export const theme = {
   brand: {
     name: 'Tasis',
     suffix: 'Europe',
-    tagline: { nl: 'Van trend naar verdienmodel.', en: 'From trend to business model.' },
+    tagline: { nl: 'Van trend naar verdienmodel', en: 'From trend to business model' },
   },
 
   colors: {
