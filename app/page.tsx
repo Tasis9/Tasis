@@ -48,7 +48,7 @@ const ui = {
       {
         n: '3',
         title: 'Wij leveren de gereedschappen erbij',
-        text: 'Je kunt elke kans op twee manieren starten. De gratis route gebruikt alleen gratis programma\'s, zoals teken- en montageprogramma\'s, en kost je meer tijd per week. De betaalde route gebruikt programma\'s die geld kosten, zoals een eigen webshop of een betaald abonnement, en scheelt je meestal vijf tot tien uur per week. Ons advies is om altijd met de gratis route te beginnen en de betaalde pas aan te schaffen uit je eerste opbrengsten — zo blijf je zonder risico bezig. Bij elke tool staat wat hij kost, wat je ermee doet en of er een gratis versie is.',
+        text: 'Je kunt elke kans op twee manieren starten. De gratis route gebruikt alleen gratis programma\'s, zoals Canva en CapCut, en kost je meer tijd per week. De betaalde route gebruikt programma\'s die geld kosten, zoals een eigen webshop of een betaald abonnement, en scheelt je meestal vijf tot tien uur per week. Ons advies is om altijd met de gratis route te beginnen en de betaalde pas aan te schaffen uit je eerste opbrengsten — zo blijf je zonder risico bezig. Bij elke tool staat wat hij kost, wat je ermee doet en of er een gratis versie is.',
       },
       {
         n: '4',
@@ -92,7 +92,7 @@ const ui = {
       {
         n: '3',
         title: 'We include the tools',
-        text: 'You can start every opportunity two ways. The free route uses only free tools, such as design and editing programmes, and takes more hours per week. The paid route uses tools that cost money, such as your own webshop or a paid subscription, and usually saves you five to ten hours a week. Our advice is to always start on the free route and only buy the paid tools out of your first earnings — that way you stay active without risk. Every tool lists what it costs, what you do with it and whether there is a free version.',
+        text: 'You can start every opportunity two ways. The free route uses only free programmes, such as Canva and CapCut, and takes more hours per week. The paid route uses programmes that cost money, such as your own webshop or a paid subscription, and usually saves you five to ten hours a week. Our advice is to always start on the free route and only buy the paid programmes out of your first earnings — that way you stay active without risk. Every tool lists what it costs, what you do with it and whether there is a free version.',
       },
       {
         n: '4',
