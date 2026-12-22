@@ -267,7 +267,6 @@ const trendData: Record<string, any> = {
     summary: { nl: 'Bedrijven willen hun administratie, leadopvolging en rapportage automatiseren, maar hebben niemand die het bouwt. Een solo-uitvoerder rekent 95 tot 235 euro per uur.', en: 'Businesses want to automate admin, lead follow-up and reporting, but have nobody to build it. A solo operator charges EUR 95 to 235 an hour.' },
     why: { nl: ['Een complete klantautomatisering kost 1.800 tot 4.500 euro als vast bedrag.', 'Maandelijkse onderhoudscontracten lopen van 1.200 tot 3.800 euro.', 'Begin 2026 groeide de vraag naar AI-agent-koppelingen het hardst.'], en: ['A complete client automation costs EUR 1,800 to 4,500 as a flat fee.', 'Monthly maintenance retainers run from EUR 1,200 to 3,800.', 'Early 2026 saw the fastest growth in AI agent integrations.'] },
     audience: { nl: 'Kleine en middelgrote bedrijven met terugkerend handwerk.', en: 'Small and medium businesses with recurring manual work.' },
-    moneyNote: { nl: 'Je verkoopt een besparing in uren in plaats van een product. Reken op nul tot achthonderd euro in de eerste drie maanden, daarna 1.500 tot 4.000 euro per maand zodra je vier tot acht vaste klanten hebt.', en: 'You sell saved hours rather than a product. Expect zero to eight hundred euro in the first three months, then EUR 1,500 to 4,000 a month once you have four to eight regular clients.' },
     work: {
       nl: [
         { route: 'Gratis, zelf doen', hours: '20 tot 30 uur', note: 'Je leert n8n of Make zelf en bouwt je eerste workflows zonder hulp.' },
